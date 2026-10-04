@@ -13,113 +13,209 @@
 
 ---
 
-## `detection` 브랜치: YOLO11s-seg × Foundation Model 인코더 실험
+## `detection` 브랜치: YOLO11s-seg × Foundation Model 실험 결과 보고서
 
-> **인수인계 보고서: [`HANDOVER.md`](HANDOVER.md)** — 데이터, 실험 결과, 되는 것/안 되는 것과 이유, 재현 방법, 겪은 문제를 한 문서에 정리.
+> PDF 버전([`docs/report/report.pdf`](docs/report/report.pdf))과 같은 내용. 재현 방법·겪은 문제 등 자세한 기술 내용은 [`HANDOVER.md`](HANDOVER.md).
 
-### 목적
+### 한눈에 보기
 
-AI Hub 189 인도 보행 영상(Polygon)을 10개 클래스로 재라벨링한 데이터에서, Foundation Model(FM) 인코더를 YOLO11s-seg에 붙이면 분할 성능이 오르는지, 특히 데이터가 부족한 클래스(킥보드 등)가 개선되는지 확인한다.
+| 질문 | 답 |
+|---|---|
+| 무엇을 했나 | 보행 영상 분할 모델 **YOLO11s-seg**에 Foundation Model 인코더 **C-RADIOv3**를 붙이면(A5) 성능과 속도가 어떻게 되는지, 붙이지 않은 기본 모델(E0)과 비교 |
+| 성능 | mask mAP50-95 **E0 0.308 → A5 0.331 (+0.023)**. 10개 클래스 중 9개에서 A5가 높음 |
+| 속도 (GPU) | 실제 이미지 1장 처리 **E0 13.4ms (75 FPS) → A5 22.5ms (44 FPS)**. 둘 다 실시간 가능 |
+| 속도 (CPU) | **E0 0.29초 → A5 2.87초** (약 10배). CPU에서는 A5를 실시간으로 쓸 수 없음 |
+| 점수가 낮은 이유 | ① 정답 라벨이 빠진 물체를 맞게 찾아도 오답 처리 ② 아주 작은 물체 ③ scooter 데이터 부족 ④ stairs 원본 라벨 오류 |
+| 다음 할 일 | 노트북 CPU에서 속도 실측 → stairs 재라벨링 → scooter 데이터 보강 |
 
-**클래스 (10):** person, bicycle, scooter, motorcycle, car, bus, other_vehicle, obstacle, stairs, traffic_light
+### 1. 실험 구성
 
-### 두 가지 방식
-
-| 트랙 | 방식 | 추론 시 FM | 용도 |
-|---|---|---|---|
-| **A. Fusion** | FM feature를 YOLO 백본 P3/P4/P5에 더함 (zero-init adapter) | 사용 | 성능 상한 확인 |
-| **B. Distill** | FM을 teacher로만 쓰고, YOLO feature가 FM feature를 닮도록 학습 | **미사용** (순수 YOLO11s-seg) | 실제 배포 (노트북 CPU) |
-
-### 비교 인코더
-
-실험 ID는 **트랙 알파벳 + 인코더 번호**. 예: `A2a` = DINOv2-B를 fusion으로 붙인 모델, `B6` = C-RADIOv4-SO400M을 distill teacher로 쓴 모델, `E0` = FM 없는 baseline.
-
-| ID (A/B) | 인코더 | 비고 |
+| 모델 | 구성 | 추론 시 사용 |
 |---|---|---|
-| E0 | – | YOLO11s-seg baseline |
-| 1 | SigLIP2-B/16 | vision-language, dense feature 개선판 |
-| 2a / 2b | DINOv2-B / DINOv3-B | 자기지도, 공간 정보에 강함 |
-| 3a / 3b | DINOv2-B + SigLIP2-B / DINOv3-B + SigLIP2-B | 두 인코더 채널 결합 |
-| 4 | RADIOv2.5-B | CLIP + DINOv2 + SAM 증류 (비상업 라이선스) |
-| 5 | C-RADIOv3-B | 상업 이용 가능 |
-| 6 | C-RADIOv4-SO400M | Tier 2 |
+| **E0** | YOLO11s-seg (COCO 사전학습) | YOLO만 |
+| **A5** | YOLO11s-seg + C-RADIOv3-B 특징을 백본에 더함 (fusion) | YOLO + C-RADIOv3 |
 
-모든 FM은 frozen. 데이터는 **영상(폴더) 단위**로 train/val/test = 70/15/15 분할.
+| 항목 | 내용 |
+|---|---|
+| 데이터 | AI Hub 「인도보행 영상」, 10개 클래스 |
+| 학습 | scooter·stairs·traffic_light가 들어간 train 사진 **전부 8,120장**. 다른 클래스도 이 사진들에 함께 들어 있음 |
+| 평가 | 학습에 한 번도 쓰지 않은 **test 13,721장** |
+| 학습 길이 | E0 100 epoch (가장 좋았던 시점: 73), A5 70 epoch 설정 → 61에서 자동 종료 (가장 좋았던 시점: 56) |
+| 장비 | NVIDIA RTX A5000 (24GB) |
 
-### 실험 단계
+클래스 (10개): person, bicycle, scooter, motorcycle, car, bus, other_vehicle(트럭·손수레·유모차·휠체어), obstacle(기둥·나무·볼라드 등 15종), stairs, traffic_light
 
-`sanity`(동작 확인) → `pilot`(scooter·stairs·traffic_light 사진 전부 + 나머지 클래스당 사진 약 200장, 30 epoch, 15개 실험) → `tier2` → `full`(E0 + pilot 상위 fusion 2개 + distill 2개, 전체 데이터, 100 epoch, seed 3개, test 평가)
+### 2. 데이터
 
-### 실행 (몬드리안 RTX A5000)
+| 항목 | 값 |
+|---|---|
+| 라벨된 사진 | 92,772장 (영상 1,955개) |
+| 라벨된 물체 | 581,529개 (사진당 평균 6.3개) |
+| 분할 | 영상 단위로 train 64,952 / val 14,099 / test 13,721장 (같은 영상이 train과 test에 섞이지 않음) |
+| 카메라 | 스마트폰 57% (가슴 높이 추정), ZED 스테레오 43% (허리~가슴 높이 추정) |
 
-```bash
-git clone -b detection https://github.com/sangjune2001/A-Proactive-Egocentric-Streaming-Video-Assistant-for-Blind-Navigation.git repo
-tmux new -s exp                              # 여기까지 붙여넣고, 아래는 tmux 세션 안에서 실행
-```
+"물체 수"와 "사진 수"는 다르다. 신호등 3개가 찍힌 사진 1장은 물체 3개, 사진 1장으로 센다.
 
-```bash
-cd ~/repo/insight_fm
-read -s -p "HF token: " HF_TOKEN && export HF_TOKEN; echo   # DINOv3는 HF에서 라이선스 동의 필요. history에 안 남음
-bash setup.sh                                # 설치 → Drive zip에서 640px 이미지 추출 → 가중치 → 셀프테스트 → 데이터셋 빌드
-export RCLONE_REMOTE_RUNS=gdrive:sideguide/runs
-python run_all.py --phase all 2>&1 | tee -a results/all.log
-#   Ctrl+B, D 로 빠져나오기 / tmux attach -t exp 로 다시 보기
-```
+![클래스별 물체 수와 사진 수](docs/report/class_counts.png)
 
-토큰을 `export HF_TOKEN=hf_...`로 직접 치면 `~/.bash_history`에 평문으로 남으니 쓰지 말 것.
-
-중단되어도 같은 명령을 다시 실행하면 끝난 실험은 건너뛰고, 중단된 실험은 이어서 학습한다.
-
-### 데이터 분석
-
-사진·객체 수, split별·클래스별 분포, 객체 크기, 실험별로 실제 쓴 데이터: [`insight_fm/analysis/data_analysis.md`](insight_fm/analysis/data_analysis.md)
-
-### 1차 Pilot 결과 (2026-10-01)
-
-1차 pilot: train 사진 996장(클래스당 사진 약 200장), 30 epoch, seed 1개, pilot val 443장 기준. 다음 pilot부터는 scooter·stairs·traffic_light 사진을 전부 넣음(train 8,120장). 전체 표와 클래스별 AP는 [`insight_fm/README.md`](insight_fm/README.md#pilot--tier-2-결과-2026-10-01-rtx-a5000).
-
-| | 인코더 | mask mAP50-95 | E0 대비 | 지연 (ms, A5000) |
+| 클래스 | 물체 | 사진 | 학습(train) 사진 | 평가(test) 물체 |
 |---|---|---|---|---|
-| A6 (fusion) | C-RADIOv4-SO400M | 0.358 | +0.074 | 47.8 |
-| A2a (fusion) | DINOv2-B | 0.336 | +0.052 | 22.3 |
-| A5 (fusion) | C-RADIOv3-B | 0.327 | +0.043 | 20.8 |
-| E0 (baseline) | – | 0.283 | 0 | 10.4 |
-| B5 (distill) | C-RADIOv3-B | 0.286 | +0.003 | 13.1 |
-| B6 (distill) | C-RADIOv4-SO400M | 0.280 | -0.004 | 12.9 |
+| obstacle | 293,918 | 82,745 | 57,977 | 43,540 |
+| car | 147,131 | 55,957 | 39,117 | 22,566 |
+| person | 47,192 | 26,149 | 18,008 | 7,174 |
+| other_vehicle | 35,379 | 21,516 | 14,984 | 5,317 |
+| traffic_light | 26,796 | 11,106 | 7,750 | 4,193 |
+| bus | 11,321 | 6,484 | 4,331 | 1,978 |
+| bicycle | 10,003 | 6,581 | 4,566 | 1,600 |
+| motorcycle | 9,039 | 6,731 | 4,692 | 1,394 |
+| **stairs** | **399** | **372** | **247** | **79** |
+| **scooter** | **351** | **224** | **144** | **94** |
 
-- fusion 7개 모두 E0보다 +0.03~+0.07. 실용 후보는 A2a(DINOv2), A5(C-RADIOv3, 상업 이용 가능), 지연 약 2배.
-- distill 8개는 모두 E0와 ±0.008 이내로 효과 없음.
-- full 단계는 아직 실행 전.
+**작은 물체가 많다.** 640px 화면 기준으로 traffic_light는 89%, obstacle은 48%가 짧은 변 16px 미만이다.
 
-**추천과 다음 단계**
+![클래스별 물체 크기](docs/report/object_sizes.png)
 
-- **1순위: A2a (DINOv2-B fusion)**, 공동 후보 A5 (C-RADIOv3-B fusion). 둘의 차이(0.009)는 seed 1개 기준 노이즈 범위. 성능 최고는 A6이지만 지연 4.6배라 실시간용으로는 무거움.
-- fusion은 추론 때도 FM이 돌아서 그램 CPU에서는 훨씬 느려질 수 있음 → **먼저 그램에서 E0 / A2a / A5 FPS 측정**.
-- 속도가 충분하면 full을 **E0 + A2a + A5**로 축소(원래 설계는 남은 크레딧 초과). 너무 느리면 **distill 개선 pilot**이 먼저.
-- 자세한 근거: [`insight_fm/README.md`](insight_fm/README.md)
+### 3. 성능 결과
 
-### 결과물
+| 클래스 | E0 | A5 | 차이 |
+|---|---|---|---|
+| car | 0.577 | 0.586 | +0.009 |
+| person | 0.437 | 0.463 | +0.026 |
+| bus | 0.390 | 0.428 | +0.038 |
+| other_vehicle | 0.379 | 0.414 | +0.035 |
+| obstacle | 0.363 | 0.376 | +0.013 |
+| motorcycle | 0.302 | 0.378 | **+0.075** |
+| bicycle | 0.209 | 0.236 | +0.027 |
+| stairs | 0.219 | 0.210 | −0.009 |
+| traffic_light | 0.165 | 0.176 | +0.011 |
+| scooter | 0.037 | 0.040 | +0.003 |
+| **전체 (mask mAP50-95)** | **0.308** | **0.331** | **+0.023** |
+| 전체 (mask mAP50) | 0.534 | 0.568 | +0.034 |
 
-- `insight_fm/results/pilot_summary.csv`, `full_summary.csv`: mask mAP50-95(평균±표준편차), baseline 대비 증감, 클래스별 AP, 추론 지연
-- 배포용 모델 (distill → 순수 YOLO11s-seg):
-  ```bash
-  python export_plain.py runs/full/B3b_s0/weights/best.pt deploy/model.pt
-  yolo export model=deploy/model.pt format=openvino imgsz=640
-  ```
+![클래스별 성능](docs/report/ap_by_class.png)
 
-### 폴더 구조
+- C-RADIOv3를 붙이면 **거의 모든 클래스에서 오른다.** 특히 motorcycle, bus, other_vehicle.
+- stairs, scooter, traffic_light는 **두 모델 모두 낮다.** 모델보다 데이터 문제다 (5장).
 
-```
-insight_fm/
-├── setup.sh            # 서버 세팅 전체
-├── extract_images.py   # Drive 원본 zip → 라벨된 프레임만 640px 이미지로 추출
-├── build_dataset.py    # jsonl + 이미지 → YOLO-seg 데이터셋 (영상 단위 분할)
-├── encoders.py         # FM 인코더 로더
-├── fm_yolo.py          # YOLO11s-seg + fusion / distill 모델
-├── train_one.py        # 실험 1개: 학습 → 평가 → 속도 측정
-├── run_all.py          # 전체 실험 자동 실행 + 결과표
-├── export_plain.py     # distill 모델 → 순수 YOLO11s-seg
-└── selftest.py         # 합성 데이터로 코드 검증
-```
+![학습 곡선](docs/report/learning_curve.png)
 
-자세한 설명과 주의사항은 [`insight_fm/README.md`](insight_fm/README.md) 참고.
+A5는 처음부터 E0보다 점수가 높고 더 빨리 최고점에 도달한다. E0는 73 epoch 이후 과적합이 시작되지만, 평가에는 가장 좋았던 시점의 모델을 썼으므로 결과에는 영향이 없다.
+
+### 4. 추론 속도
+
+학습이 끝난 뒤 GPU가 빈 상태에서 모델을 하나씩 측정했다 (640×640, 이미지 1장씩).
+
+![추론 속도](docs/report/speed.png)
+
+| 항목 | E0 | A5 | 배수 |
+|---|---|---|---|
+| **GPU, 실제 이미지 1장 (전처리+추론+후처리)** | **13.4 ms (75 FPS)** | **22.5 ms (44 FPS)** | 1.7배 |
+| GPU, 모델 계산만 (FP16) | 11.1 ms | 21.1 ms | 1.9배 |
+| **CPU 4스레드, 모델 계산만** | **294 ms (3.4 FPS)** | **2,867 ms (0.35 FPS)** | **9.8배** |
+| CPU 8스레드, 모델 계산만 | 195 ms | 1,615 ms | 8.3배 |
+| 파라미터 수 | 1,010만 | 1억 830만 | 10.7배 |
+| 연산량 (1장) | 33 GFLOPs | 408 GFLOPs | 12.4배 |
+
+- A5의 GPU 시간 중 **절반(10.1ms)이 C-RADIOv3 인코더**다.
+- **GPU에서는 A5도 44 FPS로 실시간 처리가 된다.**
+- **CPU에서는 A5가 1초에 1장도 처리하지 못한다.** 노트북 CPU에서 돌려야 한다면 E0만 현실적이며, E0도 OpenVINO 변환이 필요하다.
+- CPU 수치는 서버 CPU의 스레드 수를 제한해 잰 값이다. 실제 노트북에서는 다를 수 있어 다시 재야 한다.
+
+### 5. 점수가 낮은 이유
+
+test 전체에서 정답 물체 하나하나를 모델이 찾았는지, 모델이 찾은 것이 정답이었는지를 확인했다 (기준: 확신도 0.25 이상, 위치 겹침 50% 이상).
+
+| 클래스 | 찾은 비율 (recall) | 찾은 것 중 맞은 비율 (precision) |
+|---|---|---|
+| car | 83% | 73% |
+| traffic_light | 79% | 47% |
+| person | 75% | 78% |
+| obstacle | 65% | 66% |
+| other_vehicle | 58% | 65% |
+| stairs | 43% | 30% |
+| scooter | 36% | **10%** |
+
+#### ① 정답 라벨이 빠진 물체를 맞게 찾아도 오답이 된다
+
+모델이 "오답"으로 처리된 예측을 직접 보면, **상당수가 실제로 맞는 물체인데 정답 라벨이 없는 경우**다.
+
+- **obstacle**: 라바콘, 고가 기둥, 벤치, 분전함, 입간판 (라바콘은 AI Hub 원본 라벨 종류에 아예 없음)
+
+![obstacle 오답 예시](docs/report/fp_obstacle.jpg)
+
+- **traffic_light**: 라벨이 안 된 신호등 옆면·뒷면, 횡단보도 표지판
+
+![traffic_light 오답 예시](docs/report/fp_traffic_light.jpg)
+
+→ **실제 성능은 숫자보다 좋다.** 정확히 재려면 test 라벨을 보완해야 한다.
+
+#### ② 아주 작은 물체는 못 찾는다
+
+![크기별 recall](docs/report/recall_by_size.png)
+
+- car와 person은 16px 이상이면 80~97%를 찾지만, 8px 이하는 16~26%만 찾는다.
+- traffic_light는 위치는 잘 찾는다(8px 이하도 75%). 하지만 4~8px 물체는 윤곽(마스크)이 1~2px만 어긋나도 점수가 크게 깎여서 mask 점수가 낮다.
+- → **입력 해상도를 960~1280px로 올리면** 직접 좋아질 부분이다.
+
+#### ③ scooter: 데이터가 너무 적고, 오토바이·자전거와 헷갈린다
+
+- 학습 사진이 **144장**뿐이다 (motorcycle 476장, bicycle 593장).
+- scooter라고 잘못 부른 것의 절반(49%)이 **오토바이·자전거·사람** 위에 있다. 나머지는 손수레·유모차·어린이 탈것이다.
+- test 정답이 94개뿐이라 점수 자체도 크게 흔들린다.
+- → 모델을 바꿔도 안 된다 (A5도 0.040). **scooter 데이터를 늘려야 한다.**
+
+![scooter 오답 예시](docs/report/fp_scooter.jpg)
+
+#### ④ stairs: 원본 라벨이 틀렸다
+
+stairs 라벨은 전부 Surface 데이터(S1.zip)에서 왔다. 원본 라벨을 원본 이미지에 그려 보면 **실제 계단은 3분의 1 정도**이고, 나머지는 가로수 보호판·맨홀·연석에 stairs가 붙어 있다. 보행 영상(Polygon)에는 계단 라벨이 아예 없어서, 거기 찍힌 계단은 배경으로 학습된다.
+
+![stairs 원본 라벨 (빨간 선)](docs/report/stairs_label_noise.jpg)
+
+→ **재라벨링이 먼저다.** 372장이라 몇 시간이면 된다.
+
+#### 원인이 아닌 것
+
+- **흐림**: 흐린 물체 0.2% (대부분 야간 장면)
+- **조명**: 어두운 프레임 0.4%. "어두운 물체"는 대부분 원래 색이 검은 기둥
+- **화면 밖으로 잘림**: 잘린 물체를 오히려 더 잘 찾음 (잘린 것은 대부분 큰 물체)
+- **카메라 종류**: 스마트폰과 ZED의 차이가 작음
+
+### 6. 참고: 1차 pilot (인코더 비교)
+
+본 실험 전에, 적은 데이터(사진 996장, 30 epoch)로 인코더 8종을 두 방식으로 비교했다.
+
+![1차 pilot](docs/report/pilot.png)
+
+- **fusion** (추론에도 인코더 사용): 8개 모두 E0보다 상승 (+0.03 ~ +0.07)
+- **distill** (학습에만 인코더 사용, 추론은 YOLO만): 8개 모두 효과 없음 (±0.008)
+- 그래서 최종 실험은 fusion 중 **상업 이용이 가능하면서 가장 빠른 C-RADIOv3 (A5)** 로 진행했다.
+
+### 7. 결론과 다음 할 일
+
+| | 판단 |
+|---|---|
+| ✅ C-RADIOv3 fusion | 성능이 오른다 (+0.023, 9/10 클래스) |
+| ✅ GPU 실시간 | E0 75 FPS, A5 44 FPS 모두 가능 |
+| ❌ CPU에서 A5 | 2.9초/장, 실시간 불가 |
+| ❌ distill | 효과 없음 |
+| ⚠️ 평가 점수 | 라벨 누락 때문에 실제보다 낮게 나옴 |
+| ❌ stairs / scooter / traffic_light | 라벨 오류 / 데이터 부족 / 작은 물체 |
+
+**다음 할 일 (우선순위)**
+
+1. 실제 사용할 노트북 CPU에서 E0·A5 속도 실측 (OpenVINO 포함) → A5를 쓸지 결정
+2. stairs 재라벨링 (372장)
+3. scooter 데이터 추가
+4. test 라벨 보완 (라바콘·신호등 뒷면 등)
+5. traffic_light 개선을 위해 입력 해상도 960~1280px 실험
+
+### 부록: 파일 위치
+
+| 무엇 | 어디 |
+|---|---|
+| 상세 인수인계 문서 (재현 방법, 겪은 문제 등) | [`HANDOVER.md`](HANDOVER.md) |
+| 최종 결과·속도·오류 분석 원본 | `insight_fm/analysis/final/` |
+| 데이터 분석 | `insight_fm/analysis/data_analysis.md`, `insight_fm/analysis/objects/object_quality.md` |
+| 최종 모델 가중치 | Google Drive `sideguide/runs_final10/<E0_s0, A5_s0>/weights/best.pt` |
+| 코드 | `insight_fm/` (`setup.sh` → `run_all.py`, 최종 실행 `tools/run_final10.sh`) |
