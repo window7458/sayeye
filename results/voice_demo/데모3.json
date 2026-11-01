@@ -1,0 +1,97 @@
+[
+ {
+  "key": "00",
+  "scene": "Demo 3 · 실내와 애매한 말",
+  "image": "results/voice_demo/live/cdcdf45b/007.jpg",
+  "said": "지금 실내가 어떻게 되어 있는지 알려줄래?",
+  "voice": "본인",
+  "snr": null,
+  "heard": "지금 실내가 어떻게 되어 있는지 알려줄래?",
+  "intent": "describe",
+  "by": "qwen",
+  "answer": "이미지는 호텔 방 내부로, 왼쪽과 오른쪽에 각각 침대가 있고 중앙에는 야간 조명과 전화기가 있는 사이드 테이블이 있습니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 786,
+   "intent_ms": 479,
+   "vlm_ms": 1647,
+   "total_ms": 2913
+  }
+ },
+ {
+  "key": "01",
+  "scene": "Demo 3 · 실내와 애매한 말",
+  "image": "results/voice_demo/live/cdcdf45b/008.jpg",
+  "said": "좀 더 자세하게",
+  "voice": "본인",
+  "snr": null,
+  "heard": "좀 더 자세하게.",
+  "intent": "more",
+  "by": "qwen",
+  "answer": "방 내부로, 왼쪽 10 시 방향에 침대가 있고, 중앙 12 시 방향에 사이드 테이블과 조명이 있으며, 오른쪽 2 시 방향에 커튼이 걸린 창문이 있습니다.",
+  "level": "medium",
+  "timing": {
+   "asr_ms": 201,
+   "intent_ms": 464,
+   "vlm_ms": 0,
+   "total_ms": 666
+  }
+ },
+ {
+  "key": "02",
+  "scene": "Demo 3 · 실내와 애매한 말",
+  "image": "results/voice_demo/live/cdcdf45b/009.jpg",
+  "said": "짧게 말해줘",
+  "voice": "본인",
+  "snr": null,
+  "heard": "짧게 말해줘.",
+  "intent": "shorter",
+  "by": "rule",
+  "answer": "이미지는 호텔 방 내부로, 왼쪽과 오른쪽에 각각 침대가 있고 중앙에는 야간 조명과 전화기가 있는 사이드 테이블이 있습니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 218,
+   "intent_ms": 0,
+   "vlm_ms": 0,
+   "total_ms": 219
+  }
+ },
+ {
+  "key": "03",
+  "scene": "Demo 3 · 실내와 애매한 말",
+  "image": "results/voice_demo/live/cdcdf45b/010.jpg",
+  "said": "안 짧은데?",
+  "voice": "본인",
+  "snr": null,
+  "heard": "안 짧은데?",
+  "intent": "shorter",
+  "by": "qwen",
+  "answer": "이미지는 호텔 방 내부로, 왼쪽과 오른쪽에 각각 침대가 있고 중앙에는 야간 조명과 전화기가 있는 사이드 테이블이 있습니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 196,
+   "intent_ms": 769,
+   "vlm_ms": 0,
+   "total_ms": 966
+  }
+ },
+ {
+  "key": "04",
+  "scene": "Demo 3 · 실내와 애매한 말",
+  "image": "results/voice_demo/live/cdcdf45b/011.jpg",
+  "said": "상세하게 묘사",
+  "voice": "본인",
+  "snr": null,
+  "heard": "상세하게 묘사.",
+  "intent": "describe",
+  "by": "rule",
+  "answer": "이 이미지는 호텔 방 내부로, 두 개의 침대와 야간 조명, 커튼이 보입니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 196,
+   "intent_ms": 0,
+   "vlm_ms": 846,
+   "total_ms": 1042
+  }
+ }
+]

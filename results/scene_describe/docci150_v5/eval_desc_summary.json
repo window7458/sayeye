@@ -1,0 +1,24 @@
+{
+ "n_images": 150,
+ "all": {
+  "recall": 0.643,
+  "extra_per_img": 4.85,
+  "clock": 0.847,
+  "no_banned": 1.0,
+  "sent_6_8": 0.507
+ },
+ "outdoor_urban": {
+  "recall": 0.624,
+  "extra_per_img": 5.29,
+  "clock": 0.92,
+  "no_banned": 1.0,
+  "sent_6_8": 0.507
+ },
+ "indoor": {
+  "recall": 0.661,
+  "extra_per_img": 4.4,
+  "clock": 0.773,
+  "no_banned": 1.0,
+  "sent_6_8": 0.507
+ }
+}

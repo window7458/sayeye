@@ -1,0 +1,97 @@
+[
+ {
+  "key": "00",
+  "scene": "Demo 1 · 거리 풍경과 간판",
+  "image": "results/voice_demo/live/79e57d7a/000.jpg",
+  "said": "풍경 묘사해줘",
+  "voice": "본인",
+  "snr": null,
+  "heard": "풍경 묘사해줘",
+  "intent": "describe",
+  "by": "rule",
+  "answer": "그린색 전기 스쿠터와 검은색 'WHEELS' 전기 자전거가 인도에 세워져 있으며, 앞에는 'ROAD WORK AHEAD' 경고 표지판과 'Big Balls on Screens' 광고판이 보입니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 1178,
+   "intent_ms": 1,
+   "vlm_ms": 3614,
+   "total_ms": 4794
+  }
+ },
+ {
+  "key": "01",
+  "scene": "Demo 1 · 거리 풍경과 간판",
+  "image": "results/voice_demo/live/79e57d7a/001.jpg",
+  "said": "내 바로 앞에는 뭐가 있어?",
+  "voice": "본인",
+  "snr": null,
+  "heard": "내 바로 앞에는 뭐가 있어?",
+  "intent": "describe",
+  "by": "qwen",
+  "answer": "도로공사 경고 표지판과 'POKE BOWL' 식당이 보이는 길가 보도에 세 개의 전기 스쿠터와 'BUSCAR' 낙서가 있는 기둥이 있습니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 218,
+   "intent_ms": 584,
+   "vlm_ms": 1581,
+   "total_ms": 2384
+  }
+ },
+ {
+  "key": "02",
+  "scene": "Demo 1 · 거리 풍경과 간판",
+  "image": "results/voice_demo/live/79e57d7a/002.jpg",
+  "said": "더 자세히 알려줘",
+  "voice": "본인",
+  "snr": null,
+  "heard": "더 자세히 알려줘.",
+  "intent": "more",
+  "by": "rule",
+  "answer": "도로공사 경고 표지판이 중앙에 있고, 오른쪽 2 시 방향에 'POKE BOWL' 식당이 있으며, 왼쪽 10 시 방향에는 건물이 보입니다. 보도에는 세 개의 전기 스쿠터와 'BUSCAR' 낙서가 있는 기둥이 있습니다.",
+  "level": "medium",
+  "timing": {
+   "asr_ms": 209,
+   "intent_ms": 0,
+   "vlm_ms": 0,
+   "total_ms": 210
+  }
+ },
+ {
+  "key": "03",
+  "scene": "Demo 1 · 거리 풍경과 간판",
+  "image": "results/voice_demo/live/79e57d7a/003.jpg",
+  "said": "간판에는 뭐라고 써져 있어?",
+  "voice": "본인",
+  "snr": null,
+  "heard": "간판에는 뭐라고 써져 있어?",
+  "intent": "question",
+  "by": "qwen",
+  "answer": "'POKE BOWL'과 'Reagan'이라는 간판이 보입니다.",
+  "level": null,
+  "timing": {
+   "asr_ms": 289,
+   "intent_ms": 787,
+   "vlm_ms": 1026,
+   "total_ms": 2102
+  }
+ },
+ {
+  "key": "04",
+  "scene": "Demo 1 · 거리 풍경과 간판",
+  "image": "results/voice_demo/live/79e57d7a/004.jpg",
+  "said": "다시 찍어줘",
+  "voice": "본인",
+  "snr": null,
+  "heard": "다시 찍어줘.",
+  "intent": "retake",
+  "by": "rule",
+  "answer": "도로 공사 안내판이 있는 길가 보도에 'WHEELS' 전기 자전거와 'Lime' 킥보드, 그리고 'Reagan' 빌보드와 'Poke Bowl' 식당이 보입니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 211,
+   "intent_ms": 0,
+   "vlm_ms": 1840,
+   "total_ms": 2052
+  }
+ }
+]

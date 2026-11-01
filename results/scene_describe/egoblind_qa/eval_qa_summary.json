@@ -1,0 +1,37 @@
+{
+ "n": 222,
+ "acc": 0.333,
+ "score": 1.89,
+ "by_type": {
+  "communication and interaction": {
+   "n": 6,
+   "acc": 0.167,
+   "score": 0.833
+  },
+  "information reading": {
+   "n": 175,
+   "acc": 0.36,
+   "score": 2.014
+  },
+  "local navigation and positioning": {
+   "n": 6,
+   "acc": 0.167,
+   "score": 1.25
+  },
+  "resource acquisition and others": {
+   "n": 15,
+   "acc": 0.333,
+   "score": 1.867
+  },
+  "safety warnings": {
+   "n": 18,
+   "acc": 0.222,
+   "score": 1.417
+  },
+  "tool use": {
+   "n": 2,
+   "acc": 0.0,
+   "score": 0.25
+  }
+ }
+}

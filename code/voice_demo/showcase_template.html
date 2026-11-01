@@ -1,0 +1,140 @@
+<title>말로 듣는 풍경</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 위에 흐름 줄과 요약 숫자, 아래 장면마다 사진 | 대화 차례(말 → 들은 말 → 요청 → 답). 폰에서는 한 칸 */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#16201D; --muted:#56635F; --line:#D3DCD8;
+  --accent:#0C7A64; --accent-soft:#DDF0EA; --warn:#A65A17; --warn-soft:#F6E6D6; --bad:#B23A2E; --bad-soft:#F6DEDA;
+  --c-asr:#4F7FA8; --c-int:#A07B2E;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#101514;--surface:#18201E;--ink:#E5ECE9;--muted:#9AA8A3;--line:#2B3532;--accent:#3CC29F;--accent-soft:#163A31;--warn:#E3A266;--warn-soft:#3A2919;--bad:#EE7A6E;--bad-soft:#3D1F1A;--c-asr:#7FB0D8;--c-int:#D6B060;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#101514;--surface:#18201E;--ink:#E5ECE9;--muted:#9AA8A3;--line:#2B3532;--accent:#3CC29F;--accent-soft:#163A31;--warn:#E3A266;--warn-soft:#3A2919;--bad:#EE7A6E;--bad-soft:#3D1F1A;--c-asr:#7FB0D8;--c-int:#D6B060;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+h1{font-size:30px;line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:70ch;margin:6px 0 0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.flow .step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;line-height:1.3}
+.flow .step b{font-weight:700}
+.flow .step span{font-size:12px;color:var(--muted)}
+.flow .arr{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat .k{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.stat .v{font-family:var(--mono);font-size:24px;font-weight:500}
+.stat .d{font-size:13px;color:var(--muted)}
+.scene{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:start}
+.scene .pic{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:8px}
+.scene img{width:100%;max-width:100%;border-radius:10px;display:block}
+.turns{display:flex;flex-direction:column;gap:12px;min-width:0}
+.turn{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px}
+.turn .k{font-size:12px;color:var(--muted);padding-top:3px;letter-spacing:.02em}
+.turn .v{min-width:0;display:flex;flex-direction:column;gap:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.who{font-size:12px;font-weight:500;border-radius:6px;padding:1px 8px;background:var(--bg);border:1px solid var(--line)}
+.who.noise{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+audio{height:32px;max-width:100%}
+.said{font-size:16px;font-weight:500}
+.heard{font-size:16px}
+.heard .w{border-bottom:2px solid transparent}
+.heard .w.mid{border-bottom-color:var(--warn)}
+.heard .w.low{border-bottom-color:var(--bad);color:var(--bad)}
+.ok{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+.no{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--bad-soft);color:var(--bad)}
+.intent{font-size:13px;font-weight:700;border-radius:6px;padding:1px 9px;background:var(--accent-soft);color:var(--accent)}
+.intent.unknown,.intent.stop{background:var(--warn-soft);color:var(--warn)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.answer{font-size:16px;max-width:66ch}
+.lvl{font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:0 6px;margin-left:6px}
+.btn{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;width:100%;max-width:340px;background:var(--bg)}
+.bar span{display:block;height:100%}
+.c-asr{background:var(--c-asr)}.c-int{background:var(--c-int)}.c-vlm{background:var(--accent)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.note{font-size:13px;color:var(--muted);max-width:76ch;margin:0}
+@media (max-width:760px){.scene{grid-template-columns:1fr}.scene .pic{position:static}.turn{grid-template-columns:1fr}.turn .k{padding-top:0}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>말로 듣는 풍경</h1>
+    <p class="lede">앞이 보이지 않는 사람이 멈춰 서서 “풍경 묘사해줘”라고 말하면, 사진 한 장을 보고 눈으로만 알 수 있는 것을 말해 주고 이어지는 질문에도 답하는 기능입니다. 아래는 실제 데모 서버에 녹음을 넣어 돌린 기록입니다. 녹음을 재생해 들어 보고, 무엇을 알아들었고 어떻게 답했는지 확인해 보세요.</p>
+  </header>
+
+  <div class="flow" aria-label="처리 순서">
+    <div class="step"><b>말</b><span>마이크</span></div><span class="arr">→</span>
+    <div class="step"><b>음성 인식</b><span>Whisper large-v3-turbo</span></div><span class="arr">→</span>
+    <div class="step"><b>요청 구분</b><span>규칙, 애매하면 Qwen</span></div><span class="arr">→</span>
+    <div class="step"><b>사진 보고 답</b><span>Qwen3.5-9B · SceneScout + GuideDog 지시문</span></div><span class="arr">→</span>
+    <div class="step"><b>읽어 주기</b><span>음성 합성</span></div>
+  </div>
+
+  <section class="stats" id="stats" aria-label="요약"></section>
+  <div class="legend"><span><i class="c-asr"></i>음성 인식</span><span><i class="c-int"></i>요청 구분</span><span><i class="c-vlm"></i>Qwen 답</span><span>밑줄: 확신 80 % 미만(주황) · 50 % 미만(빨강)</span></div>
+
+  <div id="scenes" style="display:flex;flex-direction:column;gap:34px"></div>
+
+  <p class="note" id="foot"></p>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const h = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='class') e.className=v; else if (v!=null) e.setAttribute(k,v); } for (const c of kids.flat()) if (c!=null) e.append(c.nodeType?c:document.createTextNode(c)); return e; };
+const INTENT = {describe:'풍경 묘사', more:'더 자세히', shorter:'더 짧게', question:'질문', retake:'다시 찍기', stop:'그만', unknown:'못 알아들음'};
+const LEVEL = {short:'짧게', medium:'보통', long:'자세히'};
+const norm = s => (s||'').replace(/[\s.,?!~]/g,'');
+const med = a => { const b=[...a].sort((x,y)=>x-y); return b.length ? b[Math.floor((b.length-1)/2)] : 0; };
+function say(text){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko')); if(v) u.voice=v; speechSynthesis.speak(u); }catch(e){} }
+function stat(k,v,d){ return h('div',{class:'stat'}, h('span',{class:'k'},k), h('span',{class:'v'},v), h('span',{class:'d'},d)); }
+
+if (D){
+  const T = D.scenes.flatMap(s=>s.turns);
+  const heardOk = T.filter(t=>norm(t.said)===norm(t.asr.text)).length;
+  const intentOk = T.filter(t=>t.intent.intent===t.expect).length;
+  const noisy = T.filter(t=>t.snr!=null), noisyOk = noisy.filter(t=>norm(t.said)===norm(t.asr.text)).length;
+  const first = T.filter(t=>t.intent.intent==='describe').map(t=>t.timing.total_ms);
+  const qs = T.filter(t=>t.intent.intent==='question').map(t=>t.timing.total_ms);
+  $('#stats').append(
+    stat('말한 그대로 알아들음', `${heardOk} / ${T.length}`, `잡음 섞인 말 ${noisyOk} / ${noisy.length} · 띄어쓰기·문장부호 무시`),
+    stat('요청을 맞게 구분', `${intentOk} / ${T.length}`, '미리 정해 둔 기대 요청과 비교'),
+    stat('음성 인식 시간', `${(med(T.map(t=>t.timing.asr_ms))/1000).toFixed(1)}초`, '중앙값 · GPU'),
+    stat('“풍경 묘사해줘” → 첫 답', `${(med(first)/1000).toFixed(1)}초`, `중앙값 · ${first.length}번 · 짧은 묘사부터 바로 읽음`),
+    stat('질문 → 답', `${(med(qs)/1000).toFixed(1)}초`, `중앙값 · ${qs.length}번`));
+
+  D.scenes.forEach(sc=>{
+    const turns = h('div',{class:'turns'}, ...sc.turns.map(t=>{
+      const a=t.asr, T=t.timing, it=t.intent, same=norm(t.said)===norm(a.text);
+      const heard = h('div',{class:'heard'}, ...(a.words&&a.words.length ? a.words.map(w=>h('span',{class:'w '+(w.p<0.5?'low':w.p<0.8?'mid':''),title:`확신 ${Math.round(w.p*100)}% · ${w.s}–${w.e}초`}, w.w)) : [a.text||'(들린 말 없음)']));
+      const total = (T.asr_ms+T.intent_ms+T.vlm_ms)||1;
+      const read = t.answer ? h('button',{class:'btn'},'답 읽기') : null; if (read) read.addEventListener('click',()=>say(t.answer));
+      return h('article',{class:'turn'},
+        h('div',{class:'k'},'말'), h('div',{class:'v'},
+          h('div',{class:'row'}, h('span',{class:'said'}, '“'+t.said+'”'), h('span',{class:'who'+(t.snr!=null?' noise':'')}, (t.voice==='여'?'여자 목소리':'남자 목소리')+(t.snr!=null?` · 잡음 ${t.snr} dB`:' · 조용함'))),
+          h('audio',{controls:'',preload:'none',src:t.audio})),
+        h('div',{class:'k'},'① 들음'), h('div',{class:'v'}, h('div',{class:'row'}, heard, h('span',{class:same?'ok':'no'}, same?'그대로':'다름')),
+          h('div',{class:'meta'}, `녹음 ${a.duration}초 · 인식 ${T.asr_ms} ms · 말 없음 확률 ${Math.round((a.no_speech||0)*100)}%`)),
+        h('div',{class:'k'},'② 요청'), h('div',{class:'v'}, h('div',{class:'row'}, h('span',{class:'intent '+it.intent}, INTENT[it.intent]||it.intent),
+          h('span',{class:it.intent===t.expect?'ok':'no'}, it.intent===t.expect?'맞음':'기대: '+(INTENT[t.expect]||t.expect)),
+          h('span',{class:'meta'}, `${it.by==='rule'?'규칙':'Qwen'} · ${T.intent_ms} ms`))),
+        h('div',{class:'k'},'③ 답'), h('div',{class:'v'},
+          h('div',{class:'answer'}, t.answer || '(읽기를 멈춤)', t.level ? h('span',{class:'lvl'}, LEVEL[t.level]) : null),
+          h('div',{class:'row'}, read, h('span',{class:'meta'}, `전체 ${(T.total_ms/1000).toFixed(1)}초`), h('div',{class:'bar','aria-hidden':'true'},
+            h('span',{class:'c-asr',style:`width:${T.asr_ms/total*100}%`}), h('span',{class:'c-int',style:`width:${T.intent_ms/total*100}%`}), h('span',{class:'c-vlm',style:`width:${T.vlm_ms/total*100}%`})))));
+    }));
+    $('#scenes').append(h('section',{class:'scene'}, h('div',{class:'pic'}, h('h2',{}, sc.title), h('img',{src:sc.image,alt:sc.title+' 사진'})), turns));
+  });
+  $('#foot').textContent = `녹음은 한국어 음성 합성(edge-tts 여자·남자 목소리)으로 만들었고, 잡음은 분홍 잡음을 정해진 세기(dB가 낮을수록 시끄러움)로 섞었습니다. 사람이 직접 녹음한 목소리가 아닙니다. 서버는 RTX 3090 한 장에서 Qwen3.5-9B와 Whisper를 함께 돌렸고, 걸린 시간은 서버 기준입니다. 사진은 DOCCI 공개 데이터입니다. “답 읽기”는 브라우저 음성을 쓰며 실제 앱은 Heami 음성으로 읽습니다. 기록 ${D.made}.`;
+}
+</script>

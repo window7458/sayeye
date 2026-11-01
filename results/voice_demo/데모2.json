@@ -1,0 +1,78 @@
+[
+ {
+  "key": "00",
+  "scene": "Demo 2 · 밤거리",
+  "image": "results/voice_demo/live/cdcdf45b/000.jpg",
+  "said": "풍경 묘사해줘",
+  "voice": "본인",
+  "snr": null,
+  "heard": "풍경 묘사해줘.",
+  "intent": "describe",
+  "by": "rule",
+  "answer": "야경으로 비춰진 자유과 대형 사자상, 그리고 그 뒤로 우뚝 솟은 고층 빌딩들이 어우러진 번화한 거리 풍경입니다.",
+  "level": "short",
+  "timing": {
+   "asr_ms": 1471,
+   "intent_ms": 0,
+   "vlm_ms": 3288,
+   "total_ms": 4759
+  }
+ },
+ {
+  "key": "01",
+  "scene": "Demo 2 · 밤거리",
+  "image": "results/voice_demo/live/cdcdf45b/001.jpg",
+  "said": "좀 더 자세히 알려줘",
+  "voice": "본인",
+  "snr": null,
+  "heard": "좀 더 자세히 알려줘.",
+  "intent": "more",
+  "by": "rule",
+  "answer": "왼쪽 10 시 방향의 자유상과 오른쪽 2 시 방향의 대형 사자상이 길을 가로지르며, 그 뒤로는 12 시 방향의 고층 빌딩들이 밤하늘을 배경으로 빛나고 있습니다. 거리의 차량과 조명들이 시선을 사로잡습니다.",
+  "level": "medium",
+  "timing": {
+   "asr_ms": 458,
+   "intent_ms": 0,
+   "vlm_ms": 0,
+   "total_ms": 459
+  }
+ },
+ {
+  "key": "02",
+  "scene": "Demo 2 · 밤거리",
+  "image": "results/voice_demo/live/cdcdf45b/002.jpg",
+  "said": "간판에 뭐라고 써져 있어?",
+  "voice": "본인",
+  "snr": null,
+  "heard": "간판에 뭐라고 써져 있어?",
+  "intent": "question",
+  "by": "qwen",
+  "answer": "간판에 'Hershey's'와 'PARK' 같은 글자가 보입니다.",
+  "level": null,
+  "timing": {
+   "asr_ms": 316,
+   "intent_ms": 772,
+   "vlm_ms": 1028,
+   "total_ms": 2116
+  }
+ },
+ {
+  "key": "03",
+  "scene": "Demo 2 · 밤거리",
+  "image": "results/voice_demo/live/cdcdf45b/003.jpg",
+  "said": "왼쪽에는 뭐가 있어?",
+  "voice": "본인",
+  "snr": null,
+  "heard": "왼쪽에는 뭐가 있어?",
+  "intent": "question",
+  "by": "qwen",
+  "answer": "왼쪽 10 시 방향에 자유상과 롤러코스터가 있습니다.",
+  "level": null,
+  "timing": {
+   "asr_ms": 223,
+   "intent_ms": 685,
+   "vlm_ms": 802,
+   "total_ms": 1710
+  }
+ }
+]

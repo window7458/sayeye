@@ -1,12 +1,13 @@
 __pycache__/
 *.pyc
-results/
-benchmarks/
-labels/evidence/
+# 실제 사용 녹음 · 사진 (개인 목소리) — 올리지 않음
+results/voice_demo/live/
+results/voice_demo/video_work/
+# 모델 가중치
 *.pt
 *.pth
 *.onnx
 *.safetensors
-*.wav
-*.mp4
 *.pem
+assets/fonts/
+data/

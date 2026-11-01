@@ -1,0 +1,717 @@
+{
+ "health": {
+  "vlm": true,
+  "whisper": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+  "device": "cuda"
+ },
+ "scenes": [
+  {
+   "title": "도시 거리 · 낮",
+   "image": null,
+   "turns": [
+    {
+     "said": "풍경 묘사해줘",
+     "voice": "여",
+     "snr": null,
+     "expect": "describe",
+     "audio": null,
+     "asr": {
+      "text": "풍경 묘사해줘.",
+      "words": [
+       {
+        "w": " 풍경",
+        "s": 0.27,
+        "e": 0.95,
+        "p": 0.992
+       },
+       {
+        "w": " 묘사해줘.",
+        "s": 0.95,
+        "e": 1.69,
+        "p": 0.883
+       }
+      ],
+      "duration": 3.03,
+      "speech": 1.42,
+      "no_speech": 0.0,
+      "logprob": -0.183
+     },
+     "intent": {
+      "intent": "describe",
+      "question": "",
+      "by": "rule"
+     },
+     "level": "short",
+     "answer": "CVS 약국과 NYSC 체육관이 보이는 거리에, 붉은색 밴이 주차되어 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 867,
+      "intent_ms": 1,
+      "vlm_ms": 2376,
+      "total_ms": 3244,
+      "round_ms": 3251
+     }
+    },
+    {
+     "said": "조금 더 자세히 알려줘",
+     "voice": "남",
+     "snr": null,
+     "expect": "more",
+     "audio": null,
+     "asr": {
+      "text": "조금 더 자세히 알려줘.",
+      "words": [
+       {
+        "w": " 조금",
+        "s": 0.43,
+        "e": 1.05,
+        "p": 0.978
+       },
+       {
+        "w": " 더",
+        "s": 1.05,
+        "e": 1.23,
+        "p": 1.0
+       },
+       {
+        "w": " 자세히",
+        "s": 1.23,
+        "e": 1.77,
+        "p": 0.999
+       },
+       {
+        "w": " 알려줘.",
+        "s": 1.77,
+        "e": 2.23,
+        "p": 0.983
+       }
+      ],
+      "duration": 3.7,
+      "speech": 1.8,
+      "no_speech": 0.0,
+      "logprob": -0.153
+     },
+     "intent": {
+      "intent": "more",
+      "question": "",
+      "by": "rule"
+     },
+     "level": "medium",
+     "answer": "거리 왼쪽 10 시 방향에 NYSC 체육관, 오른쪽 2 시 방향에 CVS 약국이 있습니다. 중앙 12 시 방향 도로에 붉은색 밴이 주차되어 있으며, 차량에는 낙서가 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 509,
+      "intent_ms": 0,
+      "vlm_ms": 400,
+      "total_ms": 910,
+      "round_ms": 916
+     }
+    },
+    {
+     "said": "간판에 뭐라고 써 있어?",
+     "voice": "여",
+     "snr": 10,
+     "expect": "question",
+     "audio": null,
+     "asr": {
+      "text": "간판에 뭐라고 써 있어?",
+      "words": [
+       {
+        "w": " 간판에",
+        "s": 0.27,
+        "e": 1.07,
+        "p": 0.971
+       },
+       {
+        "w": " 뭐라고",
+        "s": 1.07,
+        "e": 1.49,
+        "p": 0.997
+       },
+       {
+        "w": " 써",
+        "s": 1.49,
+        "e": 1.69,
+        "p": 0.98
+       },
+       {
+        "w": " 있어?",
+        "s": 1.69,
+        "e": 2.03,
+        "p": 0.335
+       }
+      ],
+      "duration": 3.42,
+      "speech": 1.76,
+      "no_speech": 0.0,
+      "logprob": -0.26
+     },
+     "intent": {
+      "intent": "question",
+      "question": "간판에 뭐라고 써 있어?",
+      "by": "qwen"
+     },
+     "answer": "간판에 'NYSC new york sports clubs'와 'CVS pharmacy'라고 써 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 512,
+      "intent_ms": 4332,
+      "vlm_ms": 1119,
+      "total_ms": 5964,
+      "round_ms": 5970
+     }
+    },
+    {
+     "said": "차는 무슨 색이야?",
+     "voice": "남",
+     "snr": 5,
+     "expect": "question",
+     "audio": null,
+     "asr": {
+      "text": "차는 무슨 색이야?",
+      "words": [
+       {
+        "w": " 차는",
+        "s": 0.46,
+        "e": 1.06,
+        "p": 0.976
+       },
+       {
+        "w": " 무슨",
+        "s": 1.06,
+        "e": 1.42,
+        "p": 0.984
+       },
+       {
+        "w": " 색이야?",
+        "s": 1.42,
+        "e": 1.8,
+        "p": 0.952
+       }
+      ],
+      "duration": 3.49,
+      "speech": 1.34,
+      "no_speech": 0.0,
+      "logprob": -0.285
+     },
+     "intent": {
+      "intent": "question",
+      "question": "차는 무슨 색이야?",
+      "by": "qwen"
+     },
+     "answer": "사진에서 차는 붉은색입니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 476,
+      "intent_ms": 727,
+      "vlm_ms": 465,
+      "total_ms": 1668,
+      "round_ms": 1674
+     }
+    },
+    {
+     "said": "그만",
+     "voice": "여",
+     "snr": null,
+     "expect": "stop",
+     "audio": null,
+     "asr": {
+      "text": "그만.",
+      "words": [
+       {
+        "w": " 그만.",
+        "s": 0.21,
+        "e": 0.93,
+        "p": 0.991
+       }
+      ],
+      "duration": 2.67,
+      "speech": 0.72,
+      "no_speech": 0.0,
+      "logprob": -0.534
+     },
+     "intent": {
+      "intent": "stop",
+      "question": "",
+      "by": "rule"
+     },
+     "answer": "",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 181,
+      "intent_ms": 0,
+      "vlm_ms": 0,
+      "total_ms": 181,
+      "round_ms": 187
+     }
+    }
+   ]
+  },
+  {
+   "title": "실내 · 영화관 매표소",
+   "image": null,
+   "turns": [
+    {
+     "said": "앞에 뭐 있어?",
+     "voice": "남",
+     "snr": null,
+     "expect": "describe",
+     "audio": null,
+     "asr": {
+      "text": "앞에 뭐 있어?",
+      "words": [
+       {
+        "w": " 앞에",
+        "s": 0.37,
+        "e": 0.99,
+        "p": 0.934
+       },
+       {
+        "w": " 뭐",
+        "s": 0.99,
+        "e": 1.23,
+        "p": 0.985
+       },
+       {
+        "w": " 있어?",
+        "s": 1.23,
+        "e": 1.53,
+        "p": 0.974
+       }
+      ],
+      "duration": 3.2,
+      "speech": 1.16,
+      "no_speech": 0.0,
+      "logprob": -0.34
+     },
+     "intent": {
+      "intent": "describe",
+      "question": "",
+      "by": "rule"
+     },
+     "level": "short",
+     "answer": "티켓 창구 앞에 'TICKETS'라는 네온 사인이 있고, 그 아래에는 영화 포스터와 장난감이 진열된 선반이 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 186,
+      "intent_ms": 0,
+      "vlm_ms": 1988,
+      "total_ms": 2174,
+      "round_ms": 2180
+     }
+    },
+    {
+     "said": "위에 있는 글씨 읽어줘",
+     "voice": "여",
+     "snr": 10,
+     "expect": "question",
+     "audio": null,
+     "asr": {
+      "text": "위에 있는 글씨 읽어줘.",
+      "words": [
+       {
+        "w": " 위에",
+        "s": 0.21,
+        "e": 0.81,
+        "p": 0.888
+       },
+       {
+        "w": " 있는",
+        "s": 0.81,
+        "e": 1.05,
+        "p": 0.989
+       },
+       {
+        "w": " 글씨",
+        "s": 1.05,
+        "e": 1.53,
+        "p": 0.995
+       },
+       {
+        "w": " 읽어줘.",
+        "s": 1.53,
+        "e": 2.17,
+        "p": 0.717
+       }
+      ],
+      "duration": 3.44,
+      "speech": 1.96,
+      "no_speech": 0.0,
+      "logprob": -0.311
+     },
+     "intent": {
+      "intent": "question",
+      "question": "위에 있는 글씨에 뭐라고 써 있어?",
+      "by": "qwen"
+     },
+     "answer": "사진의 상단 중앙에 'TICKETS'라고 쓰인 네온 사인이 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 508,
+      "intent_ms": 824,
+      "vlm_ms": 1089,
+      "total_ms": 2421,
+      "round_ms": 2426
+     }
+    },
+    {
+     "said": "오늘 저녁 뭐 먹지",
+     "voice": "남",
+     "snr": null,
+     "expect": "unknown",
+     "audio": null,
+     "asr": {
+      "text": "오늘 저녁 뭐 먹지?",
+      "words": [
+       {
+        "w": " 오늘",
+        "s": 0.4,
+        "e": 1.06,
+        "p": 0.984
+       },
+       {
+        "w": " 저녁",
+        "s": 1.06,
+        "e": 1.44,
+        "p": 0.999
+       },
+       {
+        "w": " 뭐",
+        "s": 1.44,
+        "e": 1.62,
+        "p": 0.943
+       },
+       {
+        "w": " 먹지?",
+        "s": 1.62,
+        "e": 2.0,
+        "p": 0.999
+       }
+      ],
+      "duration": 3.58,
+      "speech": 1.6,
+      "no_speech": 0.0,
+      "logprob": -0.129
+     },
+     "intent": {
+      "intent": "unknown",
+      "question": "",
+      "by": "qwen"
+     },
+     "answer": "잘 못 알아들었어요. 풍경 묘사해 줘, 또는 궁금한 것을 물어봐 주세요.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 513,
+      "intent_ms": 499,
+      "vlm_ms": 0,
+      "total_ms": 1013,
+      "round_ms": 1019
+     }
+    },
+    {
+     "said": "짧게 말해줘",
+     "voice": "여",
+     "snr": null,
+     "expect": "shorter",
+     "audio": null,
+     "asr": {
+      "text": "짧게 말해줘.",
+      "words": [
+       {
+        "w": " 짧게",
+        "s": 0.24,
+        "e": 0.94,
+        "p": 0.996
+       },
+       {
+        "w": " 말해줘.",
+        "s": 0.94,
+        "e": 1.5,
+        "p": 0.972
+       }
+      ],
+      "duration": 2.79,
+      "speech": 1.26,
+      "no_speech": 0.0,
+      "logprob": -0.201
+     },
+     "intent": {
+      "intent": "shorter",
+      "question": "",
+      "by": "rule"
+     },
+     "level": "short",
+     "answer": "티켓 창구 앞에 'TICKETS'라는 네온 사인이 있고, 그 아래에는 영화 포스터와 장난감이 진열된 선반이 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 457,
+      "intent_ms": 0,
+      "vlm_ms": 0,
+      "total_ms": 457,
+      "round_ms": 463
+     }
+    }
+   ]
+  },
+  {
+   "title": "밤거리",
+   "image": null,
+   "turns": [
+    {
+     "said": "주변 좀 알려줘",
+     "voice": "여",
+     "snr": 0,
+     "expect": "describe",
+     "audio": null,
+     "asr": {
+      "text": "주변 좀 알려줘.",
+      "words": [
+       {
+        "w": " 주변",
+        "s": 0.27,
+        "e": 0.89,
+        "p": 0.607
+       },
+       {
+        "w": " 좀",
+        "s": 0.89,
+        "e": 1.03,
+        "p": 0.549
+       },
+       {
+        "w": " 알려줘.",
+        "s": 1.03,
+        "e": 1.65,
+        "p": 0.99
+       }
+      ],
+      "duration": 3.01,
+      "speech": 1.38,
+      "no_speech": 0.0,
+      "logprob": -0.234
+     },
+     "intent": {
+      "intent": "describe",
+      "question": "",
+      "by": "rule"
+     },
+     "level": "short",
+     "answer": "밤에 불이 켜진 거리로, 'Bourbon'이라는 이름의 거리 표지판과 여러 건물, 가로등, 그리고 보행자들이 보입니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 482,
+      "intent_ms": 0,
+      "vlm_ms": 1954,
+      "total_ms": 2437,
+      "round_ms": 2443
+     }
+    },
+    {
+     "said": "사람 많아?",
+     "voice": "남",
+     "snr": 5,
+     "expect": "question",
+     "audio": null,
+     "asr": {
+      "text": "사람 많아갑니다.",
+      "words": [
+       {
+        "w": " 사람",
+        "s": 0.46,
+        "e": 1.08,
+        "p": 0.926
+       },
+       {
+        "w": " 많아갑니다.",
+        "s": 1.08,
+        "e": 1.82,
+        "p": 0.553
+       }
+      ],
+      "duration": 2.67,
+      "speech": 1.36,
+      "no_speech": 0.0,
+      "logprob": -0.557
+     },
+     "intent": {
+      "intent": "question",
+      "question": "사람이 많이 갑니까?",
+      "by": "qwen"
+     },
+     "answer": "사진에는 보행자 몇 명이 보이지만, 사람이 많지는 않습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 474,
+      "intent_ms": 685,
+      "vlm_ms": 921,
+      "total_ms": 2080,
+      "round_ms": 2085
+     }
+    },
+    {
+     "said": "이 길 건너도 돼?",
+     "voice": "여",
+     "snr": null,
+     "expect": "question",
+     "audio": null,
+     "asr": {
+      "text": "이 길 건너도 돼?",
+      "words": [
+       {
+        "w": " 이",
+        "s": 0.21,
+        "e": 0.75,
+        "p": 0.912
+       },
+       {
+        "w": " 길",
+        "s": 0.75,
+        "e": 0.99,
+        "p": 0.95
+       },
+       {
+        "w": " 건너도",
+        "s": 0.99,
+        "e": 1.47,
+        "p": 0.997
+       },
+       {
+        "w": " 돼?",
+        "s": 1.47,
+        "e": 1.69,
+        "p": 0.993
+       }
+      ],
+      "duration": 3.06,
+      "speech": 1.48,
+      "no_speech": 0.0,
+      "logprob": -0.229
+     },
+     "intent": {
+      "intent": "question",
+      "question": "이 길 건너도 돼?",
+      "by": "qwen"
+     },
+     "answer": "안전 판단은 하지 않아요.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 481,
+      "intent_ms": 685,
+      "vlm_ms": 394,
+      "total_ms": 1560,
+      "round_ms": 1565
+     }
+    },
+    {
+     "said": "더 자세히",
+     "voice": "남",
+     "snr": null,
+     "expect": "more",
+     "audio": null,
+     "asr": {
+      "text": "더 자세히.",
+      "words": [
+       {
+        "w": " 더",
+        "s": 0.43,
+        "e": 0.93,
+        "p": 0.993
+       },
+       {
+        "w": " 자세히.",
+        "s": 0.93,
+        "e": 1.63,
+        "p": 1.0
+       }
+      ],
+      "duration": 3.22,
+      "speech": 1.2,
+      "no_speech": 0.0,
+      "logprob": -0.254
+     },
+     "intent": {
+      "intent": "more",
+      "question": "",
+      "by": "rule"
+     },
+     "level": "medium",
+     "answer": "거리 중앙에 'Bourbon'이라는 이름의 거리 표지판이 있고, 양쪽에는 건물과 가로등이 있습니다. 오른쪽에는 보행자들이 서 있고, 왼쪽에는 경찰차가 보입니다. 거리는 밤에 불이 켜져 있습니다.",
+     "levels": {
+      "short": "짧게",
+      "medium": "보통",
+      "long": "자세히"
+     },
+     "has_image": true,
+     "timing": {
+      "asr_ms": 444,
+      "intent_ms": 0,
+      "vlm_ms": 0,
+      "total_ms": 444,
+      "round_ms": 449
+     }
+    }
+   ]
+  }
+ ],
+ "made": "2026-10-31 17:57"
+}
