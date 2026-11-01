@@ -1,4 +1,4 @@
-"""README 그림 Fig. 1–7 → assets/*.png (숫자는 docs/12 · results/vlm/_eval, c09 실행 결과에서 옮김)
+"""README 그림 Fig. 1–7 → assets/*.png (숫자는 docs/6주차-05_VLM5개비교_결과.md · results/vlm/_eval, c09 실행 결과에서 옮김)
 
     ~/egoenv/Scripts/python.exe code/week6_figures/make_figs.py
 """
@@ -77,7 +77,7 @@ ax.annotate("", (6.7, 0.37), (11.875, 0.37), arrowprops=dict(arrowstyle="-|>", c
 ax.text(7.2, 0.05, "설명 ~1.4 s", fontsize=9, color=S2, fontweight="bold")
 save(fig, "fig1_architecture.png")
 
-# ---------- data (docs/12) ----------
+# ---------- data (docs/6주차-05_VLM5개비교_결과.md) ----------
 models = ["Qwen2.5-VL-7B", "Qwen2.5-VL-3B", "InternVL3.5-4B", "Qwen3-VL-8B", "InternVL3.5-8B"]
 full4 = [0.09, 0.00, 0.17, 0.09, 0.09]
 hyb = [0.39, 0.26, 0.26, 0.22, 0.22]

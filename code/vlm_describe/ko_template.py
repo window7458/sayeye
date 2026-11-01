@@ -1,4 +1,4 @@
-"""JSON 4칸 → 한국어 문장 (모든 비교군 공통), 즉시 경고 템플릿, VLM 없는 기준선 PT (docs/09 §6-1)."""
+"""JSON 4칸 → 한국어 문장 (모든 비교군 공통), 즉시 경고 템플릿, VLM 없는 기준선 PT (docs/6주차-02_VLM설명_평가지표_실험절차.md §6-1)."""
 from __future__ import annotations
 
 KO_TARGET = {
@@ -18,7 +18,7 @@ KO_ACTION = {
     "wait": "기다리세요.", "cross": "건너가세요.", "caution": "조심해서 가세요.",
 }
 
-# 규칙표 (docs/09 §3-3) — PT의 행동, 채점의 허용 행동 집합에 같이 쓴다
+# 규칙표 (docs/6주차-02_VLM설명_평가지표_실험절차.md §3-3) — PT의 행동, 채점의 허용 행동 집합에 같이 쓴다
 def action_ok(scenario: str, direction: str, motion: str) -> list[str]:
     if scenario == "S1":
         if motion == "crossing":
@@ -36,7 +36,7 @@ def action_ok(scenario: str, direction: str, motion: str) -> list[str]:
 
 
 def direction_of(box, W: float) -> str:
-    """bbox 중심 x가 화면 폭의 1/3 미만 left, 2/3 초과 right (docs/09 §3-2)."""
+    """bbox 중심 x가 화면 폭의 1/3 미만 left, 2/3 초과 right (docs/6주차-02_VLM설명_평가지표_실험절차.md §3-2)."""
     cx = (box[0] + box[2]) / 2 / W
     return "left" if cx < 1 / 3 else "right" if cx > 2 / 3 else "front"
 

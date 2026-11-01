@@ -1,4 +1,4 @@
-"""TTS 비교 문장 세트 → results/tts_compare/sentences.json  (docs/13 3단계)
+"""TTS 비교 문장 세트 → results/tts_compare/sentences.json  (docs/6주차-06_실행시스템_구조_다음단계.md 3단계)
 
   W : 즉시 경고 템플릿 전부 (클래스 × 방향 + 신호 2) — 실제로 미리 합성해 쓰는 문장 그대로
   D : VLM 설명 문장 (ko_template.sentence) 층화 추출 — 대상 · 움직임은 전부 한 번 이상, 방향 · 행동은 하이브리드 규칙대로

@@ -33,7 +33,7 @@ LABELS = HERE.parents[1] / "labels" / "what_to_say"
 
 def load_events(src: str, key: str) -> list[dict]:
     """b0_E0 등 = results/events/<src>/<clip>.json (트리거 출력)
-       oracle  = labels/what_to_say/<clip>.json 의 경고 정답, 시각 = t_start (docs/09 §5-1).
+       oracle  = labels/what_to_say/<clip>.json 의 경고 정답, 시각 = t_start (docs/6주차-02_VLM설명_평가지표_실험절차.md §5-1).
                  cls = 정답 coarse 클래스(검출기가 줄 수 있는 정보), track_id = 라벨의 대상 트랙 (없으면 박스 없이)."""
     if src == "oracle":
         lab = json.load(open(LABELS / f"{key}.json", encoding="utf-8"))
@@ -54,7 +54,7 @@ def main():
     ap.add_argument("--frames", default="F8", choices=list(FRAMES))
     ap.add_argument("--bbox", default="draw", choices=BBOX_MODES)
     ap.add_argument("--base-url", default="http://localhost:8000/v1", help="vLLM 서버")
-    ap.add_argument("--repeat", type=int, default=1, help="지연 측정 반복 (docs/09 §5-7: 3)")
+    ap.add_argument("--repeat", type=int, default=1, help="지연 측정 반복 (docs/6주차-02_VLM설명_평가지표_실험절차.md §5-7: 3)")
     ap.add_argument("--tts-url", default=None, help="로컬 TTS 서버 (예: supertonic serve). 없으면 TTS 생략")
     ap.add_argument("--tts-model", default="supertonic")
     ap.add_argument("--tts-voice", default="F3")
@@ -123,7 +123,7 @@ def main():
                 _, rec["tts_warn"] = tts.synth(rec["warn_text"])
                 if rec["sentence"]:
                     _, rec["tts_desc"] = tts.synth(rec["sentence"])
-                # 설명 지연 = VLM 전체 + TTS 첫 소리 (docs/09 §5-2). 경고 지연 = 경고 wav (미리 합성 시 0)
+                # 설명 지연 = VLM 전체 + TTS 첫 소리 (docs/6주차-02_VLM설명_평가지표_실험절차.md §5-2). 경고 지연 = 경고 wav (미리 합성 시 0)
                 rec["warn_latency_s"] = rec["tts_warn"]["first_audio_s"]
                 rec["desc_latency_s"] = rec["lat"]["total_s"] + rec.get("tts_desc", {}).get("first_audio_s", 0.0)
             fout.write(json.dumps(rec, ensure_ascii=False, default=float) + "\n")

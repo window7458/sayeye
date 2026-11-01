@@ -1,4 +1,4 @@
-"""vLLM 서버 실행 (A5000). 모든 후보를 같은 vLLM 버전 · 같은 공통 인자로 띄운다 (docs/11 §3).
+"""vLLM 서버 실행 (A5000). 모든 후보를 같은 vLLM 버전 · 같은 공통 인자로 띄운다 (docs/6주차-04_VLM모델_프레임수_선택근거.md §3).
 
   python serve_vllm.py qwen2_5-vl-7b            # 실행
   python serve_vllm.py internvl3_5-8b --print   # 명령만 출력

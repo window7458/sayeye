@@ -1,4 +1,4 @@
-"""VIABench 정답 문장 → 4칸(대상 · 움직임 · 방향) 규칙 기반 자동 추출 (docs/14 §2 ①).
+"""VIABench 정답 문장 → 4칸(대상 · 움직임 · 방향) 규칙 기반 자동 추출 (docs/6주차-07_VIABench정답_자동추출.md §2 ①).
 
   python viabench_extract.py            # → benchmarks/viabench_fields.jsonl, 요약 출력, 검수 표본 CSV
 

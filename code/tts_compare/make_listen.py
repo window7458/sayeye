@@ -1,7 +1,7 @@
 """받아쓰기가 틀린 문장 듣기 페이지 → results/tts_compare/listen.html (브라우저로 열기)
 
 문장마다 해당 엔진 소리 + 같은 문장의 Supertonic M1 소리(비교용)를 나란히 두고,
-"TTS가 잘못 읽음 / 받아쓰기가 잘못 들음 / 애매" 판정을 고르면 CSV로 저장한다 (→ docs/15 6절).
+"TTS가 잘못 읽음 / 받아쓰기가 잘못 들음 / 애매" 판정을 고르면 CSV로 저장한다 (→ docs/6주차-08_TTS5개비교_결과.md 6절).
 
     ~/egoenv/Scripts/python.exe code/tts_compare/make_listen.py
 """

@@ -1,4 +1,4 @@
-# 26. ProAssist (EMNLP'25) — MLLM 원리 코드 분석 (2026-10-23)
+# ProAssist (EMNLP'25) — MLLM 원리 코드 분석 (2026-10-23)
 
 출처: https://github.com/pro-assist/ProAssist (main, 얕은 클론 10/23) · 공개 가중치 `594zyc/ProAssist-Model-L4096-I1` 의 `config.json` / `adapter_config.json` (HF, 10/23 확인) · 논문 arXiv 2506.05904
 

@@ -1,5 +1,5 @@
 """VLM 단계 경계: describe(event, images, ...) → JSON 4칸 + 지연.
-모든 비교군(P0–P4)이 이 함수 모양을 맞춘다 (docs/08 §2-1). 서버는 vLLM OpenAI 호환 API — 외부 API를 부르지 않는다."""
+모든 비교군(P0–P4)이 이 함수 모양을 맞춘다 (docs/6주차-01_VLM호출_효율화_비교군_설계.md §2-1). 서버는 vLLM OpenAI 호환 API — 외부 API를 부르지 않는다."""
 from __future__ import annotations
 
 import json

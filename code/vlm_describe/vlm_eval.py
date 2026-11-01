@@ -1,4 +1,4 @@
-"""채점: results/vlm/<run>/*.jsonl  ×  labels/what_to_say  →  표 · 경고별 CSV · 짝 비교 검정. 판정 모델 없음 (docs/09, 10, 11).
+"""채점: results/vlm/<run>/*.jsonl  ×  labels/what_to_say  →  표 · 경고별 CSV · 짝 비교 검정. 판정 모델 없음 (docs/6주차-02_VLM설명_평가지표_실험절차.md, 10, 11).
 
   python vlm_eval.py pt_oracle vlm_qwen2_5-vl-7b_F8_draw_oracle            # 여러 run을 같은 표에
   python vlm_eval.py --ref vlm_qwen2_5-vl-7b_F8_draw_oracle <다른 run들>      # ref 대비 McNemar · Wilcoxon (Holm 보정)
@@ -97,7 +97,7 @@ def estp_f1(rows) -> float:
 
 
 def boot_ci(rows, fn, n=1000, seed=0):
-    """영상 단위 부트스트랩 95 % (docs/09 §5-7)."""
+    """영상 단위 부트스트랩 95 % (docs/6주차-02_VLM설명_평가지표_실험절차.md §5-7)."""
     by = defaultdict(list)
     for r in rows:
         by[r["clip"]].append(r)

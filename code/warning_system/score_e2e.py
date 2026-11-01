@@ -1,4 +1,4 @@
-"""G1 · G2 채점: run_demo 결과(log.jsonl) × 정답 라벨 → 이벤트별 표 + 요약 (docs/16).
+"""G1 · G2 채점: run_demo 결과(log.jsonl) × 정답 라벨 → 이벤트별 표 + 요약 (docs/6주차-09_실제GPU실험_계획과결과.md).
 
   python score_e2e.py g1_e2e_10clips          → results/runtime/<run>/_score.md, _events.csv
 

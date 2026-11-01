@@ -1,9 +1,9 @@
-"""P0 설정 — 모델 후보 · 프레임 설정 · 출력 어휘. 근거는 docs/11_VLM비교_설계근거.md."""
+"""P0 설정 — 모델 후보 · 프레임 설정 · 출력 어휘. 근거는 docs/6주차-04_VLM모델_프레임수_선택근거.md."""
 from __future__ import annotations
 
 # ── 모델 후보 (S-M) ─────────────────────────────────────────────
 # viabench_t4 = VIABench Table 4 (정답 트리거 직전 32프레임 → 문장 생성, MPS) 평균 / OA 열 (원문)
-# serve      = vLLM 서버 인자. 프레임당 시각 토큰을 약 256개로 맞춘다 (docs/11 §3)
+# serve      = vLLM 서버 인자. 프레임당 시각 토큰을 약 256개로 맞춘다 (docs/6주차-04_VLM모델_프레임수_선택근거.md §3)
 MODELS = {
     "internvl3_5-8b": dict(
         hf="OpenGVLab/InternVL3_5-8B", viabench_t4=(43.9, 40.8),
@@ -36,7 +36,7 @@ BBOX_MODES = ["none", "draw", "text", "draw+text", "crop"]
 
 IMG_LONG_SIDE = 448          # 클라이언트에서 먼저 줄여 보냄 (서버 쪽 토큰 상한과 같은 규모)
 
-# ── 출력 어휘 (docs/09 §3) ──────────────────────────────────────
+# ── 출력 어휘 (docs/6주차-02_VLM설명_평가지표_실험절차.md §3) ──────────────────────────────────────
 TARGETS = ["person", "bicycle", "scooter", "motorcycle", "car", "bus", "other_vehicle",
            "tree", "pole", "bollard", "sign", "stall", "parked_bicycle", "parked_scooter",
            "bench", "barrier", "stairs", "traffic_light", "other"]

@@ -1,7 +1,7 @@
 # VLM → TTS 파이프라인 — 최종 정리 (10/9)
 
 작성 2026-10-09 · 담당 박상준 (트리거 이벤트 → VLM 입력 → VLM 출력 → 문장 → TTS → 재생)
-근거: A5000 실제 end-to-end (흉내값 없음) — 시연 3편 `results/runtime/final_1009/` · 실험 G1 · G2 · G3 (`docs/16`)
+근거: A5000 실제 end-to-end (흉내값 없음) — 시연 3편 `results/runtime/final_1009/` · 실험 G1 · G2 · G3 (`docs/6주차-09_실제GPU실험_계획과결과.md`)
 위험 판단 · 언제 말할지는 트리거(임태규) 몫 (10/9 결정).
 
 ![Fig. 9](../assets/fig9_vlm_tts_pipeline.png)

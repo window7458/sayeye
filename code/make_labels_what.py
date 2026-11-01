@@ -1,4 +1,4 @@
-"""라벨 v3 — 경고마다 4칸(대상·방향·움직임·행동) + 대상 트랙 (docs/09 §3).
+"""라벨 v3 — 경고마다 4칸(대상·방향·움직임·행동) + 대상 트랙 (docs/6주차-02_VLM설명_평가지표_실험절차.md §3).
 
   python make_labels_what.py sheet            # 경고마다 확인 시트 (t_start−1 s · t_start · 구간 중간, 모든 트랙 번호 표시)
   python make_labels_what.py build            # labels/<clip>.json(v2) + MANUAL 표 → labels/what_to_say/<clip>.json
