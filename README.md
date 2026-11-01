@@ -15,7 +15,7 @@
 
 1. **지금 하는 것 (9주차~):** 추가 기능 **"말로 듣는 풍경"** — 멈춰 선 사용자가 "풍경 묘사해줘"라고 말하면 카메라 사진 1장을 보고 **눈으로만 알 수 있는 것**(공간 · 간판 글씨 · 재질 · 색 · 방향)을 말로 설명하고, 이어서 묻는 말("간판에 뭐라고 써 있어?")에 답한다. 1차 완료, **주영 앱과 연결 예정** → [앱 연동 가이드](docs/앱_연동_가이드.md).
 2. **그전 (5~8주차):** 위험 경고 쪽 — "트리거가 위험하다고 하면 즉시 짧은 경고 + VLM이 무엇인지 설명 → TTS"를 만들고 VLM 5개 · TTS 5개를 비교했다. 트리거는 주영(히트박스) · 태규 담당으로 정리됐다.
-3. 이 폴더에는 **지금 쓰는 코드(말로 듣는 풍경)와 연구 문서만** 남겼다 (2026-11-01 정리, 1.4 GB → 12 MB). 지난 단계 코드는 이 브랜치 옛 커밋 [`ea78f8f`](https://github.com/sangjune2001/A-Proactive-Egocentric-Streaming-Video-Assistant-for-Blind-Navigation/tree/ea78f8f) (6주차 VLM → TTS)에 있다.
+3. **6주차 실행 시스템(`code/runtime` · `code/p0`)은 지금 주영 히트박스 시연의 음성 단계로 쓰인다** (detection 브랜치 `trigger_hitbox/sj_runtime_patch/`가 이 코드에 패치를 얹어 `run_demo.py --trigger replay:… --vlm none`으로 실행). 폐기된 실험 코드(기하 트리거 · MLLM · SANPO 등)와 큰 결과 파일은 2026-11-01에 지우고 기록만 남겼다.
 
 ### 지금 시스템 (말로 듣는 풍경) 한눈에
 
@@ -166,7 +166,7 @@
 
 ### 6주차 (10/6 – 10/12) — VLM → TTS 실행 시스템
 
-> 이 주의 코드는 옛 커밋 [`ea78f8f`](https://github.com/sangjune2001/A-Proactive-Egocentric-Streaming-Video-Assistant-for-Blind-Navigation/tree/ea78f8f)에 있다 (`code/p0` VLM 비교, `code/runtime` 실행 시스템, `code/tts_bench` TTS 비교, `code/server` A5000 스크립트). 그 코드 README는 [docs/옛코드설명/](docs/옛코드설명/)에도 복사해 둠.
+> 이 주의 코드: [`code/runtime`](code/runtime/README.md) 실행 시스템 · [`code/p0`](code/p0/README.md) VLM 비교 · 문장 규칙표 · [`code/tts_bench`](code/tts_bench/) TTS 비교 · [`code/server`](code/server/README.md) A5000(대여 GPU) 스크립트 · `labels/v2 · v3` 평가 정답 (10/9 버전 = 커밋 `ea78f8f`와 같음, 그 뒤 로컬 수정분은 없음). **`code/runtime`은 주영 히트박스 시연의 음성 단계로 지금도 쓰인다.**
 
 **역할 (10/6 결정):** 트리거 = 임태규, **박상준 = 트리거 이벤트 이후 VLM → TTS 연결**. 수업 피드백: 트리거 과도한 고도화 X, 다음 주 음성 시연 필수.
 
@@ -196,7 +196,7 @@ VLM은 **대상(0.52 → 0.87) · 움직임**이 낫고, **방향 · 행동은 �
 
 **결과:** 노트북(VLM 흉내)에서 경고 지연 0.11 s. 영상을 다시 압축하기만 해도 규칙 트리거 경고가 10편 중 3편에서 바뀜 → 트리거 문턱이 매우 민감 (태규에게 전달).
 
-**그래서:** 구조 확정, 진짜 VLM으로 A5000에서 다시 잼 (아래 G1–G3). [docs/13](docs/13_다음단계_파이프라인.md) · [docs/옛코드설명/code_runtime_README.md](docs/옛코드설명/code_runtime_README.md).
+**그래서:** 구조 확정, 진짜 VLM으로 A5000에서 다시 잼 (아래 G1–G3). 이 실행 시스템은 이후 **주영 히트박스 트리거의 음성 엔진**이 됨 (트리거 자리에 히트박스 이벤트를 replay, 재생 큐 · 조각 TTS 그대로). [docs/13](docs/13_다음단계_파이프라인.md) · [code/runtime/README.md](code/runtime/README.md).
 
 #### 실험 C — TTS 5개 비교 (10/7–8)
 
@@ -293,10 +293,21 @@ VLM은 **대상(0.52 → 0.87) · 움직임**이 낫고, **방향 · 행동은 �
 │  │  ├─ vlm.py                  Qwen 서버에 사진 + 글 보내는 공용 도구
 │  │  ├─ desc_only.py            사진 폴더 → 묘사 (짧게/보통/자세히)
 │  │  └─ evaluate.py             desc = DOCCI 사람 묘사와 비교 / qa = EgoBlind 공식 채점
+│  │
+│  │  ── 6주차 위험 경고 쪽 (10/9 버전) ──
+│  ├─ runtime/                   ★ 실행 시스템: 트리거 → 분배기 → 즉시 경고 / VLM 설명 → TTS → 재생 큐 (주영 히트박스 시연이 사용)  → README
+│  ├─ p0/                        VLM 호출 · 5개 비교 · 하이브리드 채점, ko_template.py = 한국어 문장 · 행동 규칙표  → README
+│  ├─ tts_bench/                 TTS 5개 비교 (문장 55개 · 합성 · Whisper 받아쓰기 채점 · 청취 페이지)
+│  ├─ server/                    A5000(대여 GPU) 설치 · 실행 스크립트  → README
+│  ├─ readme_figs/               6주차 README 그림 생성 코드
+│  ├─ insight_fm/                A5 가중치(인코더 교체 YOLO)를 불러올 때 필요한 모듈
+│  └─ common.py · motion.py · baseline_rule.py · evaluate.py · dump_tracks.py · labels_draft.py · labels_v3.py · viabench_extract.py
+│                                영상 목록 · B0 규칙 트리거 · 트리거 채점 · 트랙 저장 · 라벨 생성 · VIABench 정답 추출
+├─ labels/v2 · v3/               평가 정답 (종설 10편, v2 = 언제 · 시나리오, v3 = + 4칸)
 ├─ docs/
 │  ├─ 앱_연동_가이드.md           ★ 주영 앱 연결용 API 설명 (요청 · 응답 · 예제 코드)
 │  ├─ 04–32_*.md                 주차별 설계 · 조사 · 결과 문서 (아래 표)
-│  └─ 옛코드설명/                 지운 코드 · 결과 폴더의 README 사본 (6주차 runtime · p0 · 채점표 등)
+│  └─ 옛코드설명/                 지운 코드 · 결과 폴더의 README 사본 (채점표 · hitbox 원본 설명 · 기하 트리거 설명 등)
 └─ results/
    ├─ voice_demo/                발표 PPT, 시연 영상 3편 + 포스터 + 대화 기록 JSON, 합성 목소리 시연 기록
    └─ scene_describe/            DOCCI 150장 v2–v5 묘사 · 채점, EgoBlind 질문 222개 채점
