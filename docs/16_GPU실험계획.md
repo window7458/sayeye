@@ -1,6 +1,6 @@
 # GPU(A5000) 실험 계획 · 진행 상황
 
-작성 2026-10-08 · 담당 박상준 · 서버 스크립트 [`code/server/`](../code/server/README.md) · 관련: [`13`](13_다음단계_파이프라인.md) (원래 계획), [`12`](12_VLM비교실험_결과_평가계획.md) (실험 A)
+작성 2026-10-08 · 담당 박상준 · 서버 스크립트 [`code/gpu_server_setup/`](../code/gpu_server_setup/README.md) · 관련: [`13`](13_다음단계_파이프라인.md) (원래 계획), [`12`](12_VLM비교실험_결과_평가계획.md) (실험 A)
 
 > 출발점: 10/8 밤 A5000에서 **흉내값 없이 실제 end-to-end**가 c09 1편에서 돌았다 (`작업기록.md` 10/8 §6).
 > 거기서 드러난 문제 ① 7B가 "위험 아님"이라 답해 설명 대부분이 안 나감 ② VLM 대상 ≠ YOLO 클래스 ③ YOLO와 VLM이 GPU를 나눠 쓰면 인식 2배 느려짐 ④ 설명 지연의 2/3가 M1 CPU 합성 — 을 실험 순서에 반영했다.
@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|---|
 | 1 | **G1** | E2E 10편 확대 | c09 말고 다른 영상에서도 끝까지 잘 도나 | `run_e2e.sh` 종설 10편 → 정답 라벨(v3)로 경고 · 설명 채점 | 약 20분 | **완료 10/8** |
 | 2 | **G2** | "위험 아님" 걸러내기 정책 | VLM이 걸러 주는 게 맞나 | G1 결과: 정답 경고 중 VLM이 버린 비율 vs 오탐 중 VLM이 버린 비율 → 지시문 수정판(A 위험 기준 명시 · B 움직임 지면 기준)과 비교. 현재 지시문과 문제점: `작업기록.md` 10/8 §6-4 | G1에 포함 + 약 20분 | **완료 10/9** |
-| 3 | G3 | 하이브리드 정식 구현 + 23개 재실행 | VLM이 2칸(대상 · 움직임)만 답해도 0.39가 나오나 | `run_p0.py --prompt h2`, 7B · 3B, 정답 시각 23개 × 3회 | 약 15분 | **완료 10/9** |
+| 3 | G3 | 하이브리드 정식 구현 + 23개 재실행 | VLM이 2칸(대상 · 움직임)만 답해도 0.39가 나오나 | `run_vlm_compare.py --prompt h2`, 7B · 3B, 정답 시각 23개 × 3회 | 약 15분 | **완료 10/9** |
 | 4 | G4 | VLM 확정 (VIABench 정답 시각) | 7B vs 3B | VIABench 장애물 관련 약 8,000개, 하이브리드 채점, McNemar | 2–5 h (+66 GB) | 다음 대여 |
 | 5 | G5 | 스트리밍 호출 방식 비교 | 트리거 때만 vs 2초마다 vs VLM 없음 | 10편 E2E, 호출 수 · 경고 지연 · 정확도 | 약 1 h | 예정 |
 | 6 | G6 | TTS 서버 비교 | 서버용 엔진 (Heami는 Windows 전용) | M1(서버 CPU) vs CosyVoice2/3 스트리밍 vs Chatterbox, 받아쓰기 + 청취 | 약 1 h | 예정 |
@@ -32,7 +32,7 @@
 
 ### G1 · G2 — 종설 10편 end-to-end (10/8 23:30–23:55, A5000)
 
-결과 채점 `results/vlm/_eval/g1_e2e_score.md` · `g1_e2e_events.csv` (`code/runtime/score_e2e.py`, 실행 폴더는 10/9 정리하며 삭제)
+결과 채점 `results/vlm/_eval/g1_e2e_score.md` · `g1_e2e_events.csv` (`code/warning_system/score_e2e.py`, 실행 폴더는 10/9 정리하며 삭제)
 구성: 실시간 YOLO E0 + ByteTrack (GPU) → B0 → 분배기 → 즉시 경고 + Qwen2.5-VL-7B (vLLM, GPU 0.80) → 하이브리드 → 문장 → Supertonic M1 (서버 CPU). 흉내값 없음.
 
 | 항목 | 값 | 해석 |
@@ -59,7 +59,7 @@
 
 ### G2 이어서 — 지시문 4판 비교 (10/9 00:00–00:10, A5000 · Qwen2.5-VL-7B)
 
-결과 `results/vlm/g2_prompt_ab/` (판별 `*.jsonl`, 표 `_report.md`), 코드 `code/p0/prompts.py` (지시문 원문) · `code/p0/prompt_ab.py`
+결과 `results/vlm/g2_prompt_ab/` (판별 `*.jsonl`, 표 `_report.md`), 코드 `code/vlm_describe/prompts.py` (지시문 원문) · `code/vlm_describe/prompt_ab.py`
 입력 56개: **말해야 함 26** (실험 A 정답 경고 23 + G1 정탐 3) · **말하면 안 됨 15** (G1 오탐) · 중립 15. G1 입력은 그때 VLM에 들어간 이미지 그대로.
 
 | 지시문 | 말해야 함 → "위험" ↑ | 말하면 안 됨 → "위험 아님" ↑ | 전체 "위험" 비율 | 정답 23 움직임 ↑ | 정답 23 대상 ↑ | 신호 바뀜 5 ↑ | 호출 중앙 |

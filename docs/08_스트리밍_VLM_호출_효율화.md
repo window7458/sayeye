@@ -15,7 +15,7 @@
 
 | 비교군 | VLM 단계 | 논문 · 학회 | 무엇을 보려고 |
 |---|---|---|---|
-| **P0** | 트리거 때 최근 프레임으로 VLM 호출. **모델(S-M)·프레임 수(S-F)는 논문 근거로 후보를 정해 비교 실험으로 결정** ([`11`](11_P0_설계근거.md)) | (기준선) | 가장 단순한 구조의 성능 |
+| **P0** | 트리거 때 최근 프레임으로 VLM 호출. **모델(S-M)·프레임 수(S-F)는 논문 근거로 후보를 정해 비교 실험으로 결정** ([`11`](11_VLM비교_설계근거.md)) | (기준선) | 가장 단순한 구조의 성능 |
 | **P1** | P0 + FastVID 토큰 가지치기 | FastVID · NeurIPS'25 | **같은 모델**에서 토큰을 줄이면 얼마나 빨라지고 얼마나 틀리나 |
 | **P2** | TimeChat-Online-7B (DTD) | TimeChat-Online · ACM MM'25 | 시간 중복 제거 모델이 보행 영상에서도 통하나 |
 | **P3** | StreamingVLM, 영상을 계속 넣어 KV 유지 → 트리거 때 질문만 | StreamingVLM · ICLR'26 | 트리거 전에 미리 계산해 두면 첫 응답이 얼마나 빨라지나 |
@@ -109,8 +109,8 @@ def describe(event: dict, frames: list[np.ndarray], masks: list[np.ndarray] | No
 
 ## 3. 비교군별 상세
 
-### P0. 기준선 — 이벤트 호출 (모델 · 프레임은 [`11`](11_P0_설계근거.md)의 S-M · S-F로 결정)
-- **동작:** 트리거 → 프레임 창(S-F) + 대상 bbox 표시 → vLLM 서버(OpenAI 호환 API, 로컬) → JSON 4칸. 코드 `code/p0/`.
+### P0. 기준선 — 이벤트 호출 (모델 · 프레임은 [`11`](11_VLM비교_설계근거.md)의 S-M · S-F로 결정)
+- **동작:** 트리거 → 프레임 창(S-F) + 대상 bbox 표시 → vLLM 서버(OpenAI 호환 API, 로컬) → JSON 4칸. 코드 `code/vlm_describe/`.
 - **코드:** Qwen 공식 가중치 + vLLM. 고정 시스템 프롬프트는 prefix caching으로 재사용.
 - **MVP 구성이 이것이다.** S0 배관 점검은 가장 빠르고 vLLM 지원이 확실한 Qwen2.5-VL-7B로 하되, 채택 모델은 S-M 결과로 정한다.
 
@@ -144,7 +144,7 @@ def describe(event: dict, frames: list[np.ndarray], masks: list[np.ndarray] | No
 
 ## 4. 모델 · TTS
 
-**VLM 본체:** 근거 없이 고르지 않는다. VIABench Table 4(우리와 같은 조건)에서 InternVL3.5-8B 43.9 > Qwen2.5-VL-7B 34.9이지만 지연은 15.5 s 대 4.6 s다. 그래서 후보 5개(InternVL3.5-8B · 4B, Qwen2.5-VL-7B · 3B, Qwen3-VL-8B)를 S-M으로 비교해 정한다 ([`11`](11_P0_설계근거.md)). P1–P3 효율화 공식 코드는 Qwen2.5-VL 기준이므로, P0 승자가 InternVL이면 "P0(InternVL) · P0(Qwen) · P1–P3(Qwen)"으로 보고한다.
+**VLM 본체:** 근거 없이 고르지 않는다. VIABench Table 4(우리와 같은 조건)에서 InternVL3.5-8B 43.9 > Qwen2.5-VL-7B 34.9이지만 지연은 15.5 s 대 4.6 s다. 그래서 후보 5개(InternVL3.5-8B · 4B, Qwen2.5-VL-7B · 3B, Qwen3-VL-8B)를 S-M으로 비교해 정한다 ([`11`](11_VLM비교_설계근거.md)). P1–P3 효율화 공식 코드는 Qwen2.5-VL 기준이므로, P0 승자가 InternVL이면 "P0(InternVL) · P0(Qwen) · P1–P3(Qwen)"으로 보고한다.
 
 **서빙:** vLLM OpenAI 호환 서버. 클라이언트는 이미지를 base64로 넣어 HTTP 요청만 보내므로, 이후 안경 → 서버 구조나 상용 API로 바꿔도 클라이언트 코드는 같다.
 > 상용 API 참고: Gemini Live API는 영상을 1 FPS로 처리한다 (공식 문서). 위험 감지는 우리 트리거가 하고 API는 설명용으로만 쓴다.

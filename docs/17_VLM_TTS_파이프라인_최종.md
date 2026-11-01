@@ -12,16 +12,16 @@
 
 | 단계 | 입력 | 하는 일 | 출력 | 누가 · 무엇으로 | 시간 (실측 중앙) | 코드 |
 |---|---|---|---|---|---|---|
-| ① 트리거 이벤트 | 매 프레임 YOLO E0 + ByteTrack 결과 (물체 번호 · 클래스 · 상자) | 언제 경고할지 판단 (지금 B0: 상자 제자리 + 면적 ×1.1) | 이벤트 {시각, 클래스, 물체 번호, 상자, 시나리오 S1–S4} | 임태규 규칙 (지금 B0) | 인식 20–24 ms + 트리거 28 ms / 프레임 | `runtime/triggers.py` |
-| ② 분배기 | 이벤트 | 같은 물체 4 s · 같은 문장 3 s 중복 제거 → **즉시 경고** + **VLM 작업** 동시에 | 경고 문장 "방향 + 물체" · VLM 작업 | 코드 | < 1 ms | `runtime/dispatcher.py` |
-| 즉시 경고 | 경고 문장 (32종 = 10클래스 × 3방향 + 신호 2) | 미리 합성한 소리 재생 (VLM 안 기다림) | 소리 | TTS 캐시 (영상 시작 전 M1로 32개 합성) | **0.25 s** | `runtime/speech.py` |
-| ③ VLM 입력 만들기 | 최근 프레임 버퍼 · 이벤트 | 트리거 시각까지 **1 s 간격 8장**, 그 물체 상자가 있는 프레임에 **빨간 박스**, 긴 변 448 px | 이미지 8장 + 영어 지시문 `h2` | 코드 | < 50 ms | `runtime/vlm_worker.py` `build_inputs` |
-| ④ VLM | 이미지 8장 (약 1,488 토큰) + 지시문 | 표시된 물체가 무엇이고 어떻게 움직이는지 | JSON **2칸** `{"target": 19종 중 1, "motion": 10종 중 1}` (출력 약 18 토큰) | **Qwen2.5-VL-7B**, vLLM, bf16, A5000 (GPU 80 %) | **1.00 s** (입력 처리 0.54 + 글자 생성 0.43) | `p0/describe.py` · `p0/prompts.py` |
-| ⑤ 하이브리드 | VLM JSON + 이벤트 상자 · 시나리오 | 방향 = 상자 중심(화면 1/3씩) · 행동 = 규칙표(시나리오 × 방향 × 움직임) · 위험 = 트리거가 이미 판단 | 4칸 {대상, 방향, 움직임, 행동} | 코드 | < 1 ms | `runtime/vlm_worker.py` `hybrid` · `p0/ko_template.py` |
-| ⑥ 한국어 문장 | 4칸 | 템플릿 "{방향}에 {대상}가 {움직임}. {행동}." | 예: "정면에 킥보드가 다가오고 있어요. 멈추세요." | 코드 | < 1 ms | `p0/ko_template.py` `sentence` |
-| ⑦ TTS | 문장 | 한국어 음성 합성 (`lang=ko`) | wav | **Supertonic-3 M1** (서버 CPU, ONNX) | **2.28 s** | `runtime/speech.py` |
-| ⑧ 재생 큐 | 경고 · 설명 소리 | 경고 우선, 경고가 설명을 끊음, 새 경고 뒤엔 이전 설명 버림, 마감(경고 2 s · 설명 6 s) 넘으면 버림 | 스피커 | 코드 | 대기 약 0.4 s | `runtime/audio.py` |
-| 로그 · 시연 영상 | 모든 단계 기록 | 소리 · 상자 · 자막 + 오른쪽 단계별 패널 · VLM 입력 이미지 | `log.jsonl` · `demo.mp4` | 코드 | — | `runtime/render.py` |
+| ① 트리거 이벤트 | 매 프레임 YOLO E0 + ByteTrack 결과 (물체 번호 · 클래스 · 상자) | 언제 경고할지 판단 (지금 B0: 상자 제자리 + 면적 ×1.1) | 이벤트 {시각, 클래스, 물체 번호, 상자, 시나리오 S1–S4} | 임태규 규칙 (지금 B0) | 인식 20–24 ms + 트리거 28 ms / 프레임 | `warning_system/triggers.py` |
+| ② 분배기 | 이벤트 | 같은 물체 4 s · 같은 문장 3 s 중복 제거 → **즉시 경고** + **VLM 작업** 동시에 | 경고 문장 "방향 + 물체" · VLM 작업 | 코드 | < 1 ms | `warning_system/dispatcher.py` |
+| 즉시 경고 | 경고 문장 (32종 = 10클래스 × 3방향 + 신호 2) | 미리 합성한 소리 재생 (VLM 안 기다림) | 소리 | TTS 캐시 (영상 시작 전 M1로 32개 합성) | **0.25 s** | `warning_system/speech.py` |
+| ③ VLM 입력 만들기 | 최근 프레임 버퍼 · 이벤트 | 트리거 시각까지 **1 s 간격 8장**, 그 물체 상자가 있는 프레임에 **빨간 박스**, 긴 변 448 px | 이미지 8장 + 영어 지시문 `h2` | 코드 | < 50 ms | `warning_system/vlm_worker.py` `build_inputs` |
+| ④ VLM | 이미지 8장 (약 1,488 토큰) + 지시문 | 표시된 물체가 무엇이고 어떻게 움직이는지 | JSON **2칸** `{"target": 19종 중 1, "motion": 10종 중 1}` (출력 약 18 토큰) | **Qwen2.5-VL-7B**, vLLM, bf16, A5000 (GPU 80 %) | **1.00 s** (입력 처리 0.54 + 글자 생성 0.43) | `vlm_describe/describe.py` · `vlm_describe/prompts.py` |
+| ⑤ 하이브리드 | VLM JSON + 이벤트 상자 · 시나리오 | 방향 = 상자 중심(화면 1/3씩) · 행동 = 규칙표(시나리오 × 방향 × 움직임) · 위험 = 트리거가 이미 판단 | 4칸 {대상, 방향, 움직임, 행동} | 코드 | < 1 ms | `warning_system/vlm_worker.py` `hybrid` · `vlm_describe/ko_template.py` |
+| ⑥ 한국어 문장 | 4칸 | 템플릿 "{방향}에 {대상}가 {움직임}. {행동}." | 예: "정면에 킥보드가 다가오고 있어요. 멈추세요." | 코드 | < 1 ms | `vlm_describe/ko_template.py` `sentence` |
+| ⑦ TTS | 문장 | 한국어 음성 합성 (`lang=ko`) | wav | **Supertonic-3 M1** (서버 CPU, ONNX) | **2.28 s** | `warning_system/speech.py` |
+| ⑧ 재생 큐 | 경고 · 설명 소리 | 경고 우선, 경고가 설명을 끊음, 새 경고 뒤엔 이전 설명 버림, 마감(경고 2 s · 설명 6 s) 넘으면 버림 | 스피커 | 코드 | 대기 약 0.4 s | `warning_system/audio.py` |
+| 로그 · 시연 영상 | 모든 단계 기록 | 소리 · 상자 · 자막 + 오른쪽 단계별 패널 · VLM 입력 이미지 | `log.jsonl` · `demo.mp4` | 코드 | — | `warning_system/render.py` |
 
 **설명 지연 = 3.7 s** (트리거 → 설명 소리 시작) = VLM 1.0 + TTS 2.3 + 재생 대기 0.4
 
@@ -95,7 +95,7 @@
 
 ## 6. 완전 정답이 낮은 이유 · VLM 역할 재조정 (10/9 저녁)
 
-분석표 `results/vlm/_eval/role_eval.md` (생성 `code/p0/role_eval.py`, 실제 2칸 실행 결과 재채점, GPU 불필요)
+분석표 `results/vlm/_eval/role_eval.md` (생성 `code/vlm_describe/role_eval.py`, 실제 2칸 실행 결과 재채점, GPU 불필요)
 
 ### 6-1. 완전 정답은 칸별 정확도의 곱에 가깝다
 
@@ -124,5 +124,5 @@
 | 3 | 2 + 신호 바뀜 = 트리거 | 0.57 | 0.43 |
 | **4 (적용)** | 3 + 계단 위/아래 말하지 않음 → 틀린 정보 없는 설명 비율 | **0.78** | 0.57 |
 
-**적용:** `runtime/vlm_worker.py` `hybrid(motion_policy="code")` 기본 — VLM = 대상 + 이동체(S1) 움직임, 장애물 = ‘정지’, 신호 = 트리거 색 변화, 계단 = “정면에 계단이 있어요. 멈추세요.” 예전 방식 `run_demo.py --motion-vlm`. VLM 원래 움직임은 로그 `motion_vlm`.
+**적용:** `warning_system/vlm_worker.py` `hybrid(motion_policy="code")` 기본 — VLM = 대상 + 이동체(S1) 움직임, 장애물 = ‘정지’, 신호 = 트리거 색 변화, 계단 = “정면에 계단이 있어요. 멈추세요.” 예전 방식 `run_demo.py --motion-vlm`. VLM 원래 움직임은 로그 `motion_vlm`.
 **한계:** 정답 시나리오 사용 (B0는 세워진 킥보드를 S1로 분류하는 경우가 있음) · 신호 변화 방향은 트리거가 맞다는 가정 · 정답 23개 · 이동체 0개 → 다음 대여 때 10편 실제 실행 + VIABench로 확인.

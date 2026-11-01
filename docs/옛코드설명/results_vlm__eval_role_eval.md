@@ -1,6 +1,6 @@
 # VLM 역할 재채점 — 완전 정답 분석 (정답 23개, 실제 2칸 하이브리드 실행 결과)
 
-생성: `code/p0/role_eval.py` · 입력: `g3_hybrid_events.csv` + `labels/v3` · GPU 불필요
+생성: `code/vlm_describe/role_eval.py` · 입력: `g3_hybrid_events.csv` + `labels/what_to_say` · GPU 불필요
 
 ## Qwen2.5-VL-7B
 

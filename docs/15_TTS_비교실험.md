@@ -1,8 +1,8 @@
 # TTS 비교 실험 (docs/13 3단계)
 
-작성 2026-10-07 · 담당 박상준 · 코드 `code/tts_bench/` · 결과 `results/tts_bench/`
+작성 2026-10-07 · 담당 박상준 · 코드 `code/tts_compare/` · 결과 `results/tts_compare/`
 
-> **이 문서의 위치:** 노트북 CPU(i5-1035G4)에서 **비교 실험 틀을 만들고 검증**한 단계다. 최종 수치는 A5000에서 같은 스크립트로 다시 낸다 (`setup_tts_server.sh` → `run_tts_bench.sh`).
+> **이 문서의 위치:** 노트북 CPU(i5-1035G4)에서 **비교 실험 틀을 만들고 검증**한 단계다. 최종 수치는 A5000에서 같은 스크립트로 다시 낸다 (`setup_tts_server.sh` → `run_tts_compare.sh`).
 > 문장 세트는 55개(경고 32 + 설명 23)뿐이다. 엔진 사이 큰 차이는 보이지만, 작은 차이(CER 0.01–0.02)는 의미를 두지 않는다.
 
 ---
@@ -14,7 +14,7 @@
 | 질문 | 어느 한국어 TTS가 **빠르고 · 정확하게 들리나** |
 | 결정 기준 (docs/13) | 받아쓰기 오류율이 기준 이하인 엔진 중 **첫 소리가 가장 빠른 것** |
 | 경고 문장 | 미리 합성해 두므로 합성 속도는 상관없고 **정확도만** 본다 |
-| 설명 문장 | VLM 답이 나온 뒤 합성하므로 **첫 소리 시간이 설명 지연에 그대로 더해진다** (실행 시스템 로그로 확인: `code/runtime`) |
+| 설명 문장 | VLM 답이 나온 뒤 합성하므로 **첫 소리 시간이 설명 지연에 그대로 더해진다** (실행 시스템 로그로 확인: `code/warning_system`) |
 
 ## 2. 문장 세트 (`sentences.py`)
 
@@ -87,7 +87,7 @@
 | MeloTTS-Korean | 0.091 | 21/32 | 0.066 | 21/23 |
 | MMS-TTS-kor | 0.327 | 10/32 | 0.021 | 19/23 |
 
-엔진별 대표 오류 (전체: `results/tts_bench/asr_run_1008.log`)
+엔진별 대표 오류 (전체: `results/tts_compare/asr_run_1008.log`)
 
 | 엔진 | 오류 |
 |---|---|
@@ -110,7 +110,7 @@ Heami 오류 5개 (직접 들어서 TTS 오류인지 받아쓰기 오류인지 �
 
 ## 6. 직접 청취 판정과 해석 (10/8)
 
-받아쓰기가 틀린 50문장을 박상준이 직접 듣고 판정 (`code/tts_bench/make_listen.py` → `results/tts_bench/listen.html`, 결과 `results/tts_bench/listen_verdicts.csv`).
+받아쓰기가 틀린 50문장을 박상준이 직접 듣고 판정 (`code/tts_compare/make_listen.py` → `results/tts_compare/listen.html`, 결과 `results/tts_compare/listen_verdicts.csv`).
 판정: **TTS가 잘못 읽음**(소리만으로 원문을 못 알아들음) / **받아쓰기가 잘못 들음**(소리는 또렷, Whisper만 틀림) / **애매**.
 
 | 엔진 | 받아쓰기 틀림 | TTS 잘못 | 받아쓰기 잘못 | 애매 | 들어서 맞는 문장 ↑ (/55) |
@@ -134,8 +134,8 @@ Heami 오류 5개 (직접 들어서 TTS 오류인지 받아쓰기 오류인지 �
 ## 7. 서버(A5000)에서 할 것
 
 ```bash
-FAST=/home/ubuntu/fast bash code/tts_bench/setup_tts_server.sh     # 엔진별 conda 환경 + CosyVoice 모델
-FAST=/home/ubuntu/fast bash code/tts_bench/run_tts_bench.sh        # 9개 설정 합성 + GPU 받아쓰기 → summary_server.md
+FAST=/home/ubuntu/fast bash code/tts_compare/setup_tts_server.sh     # 엔진별 conda 환경 + CosyVoice 모델
+FAST=/home/ubuntu/fast bash code/tts_compare/run_tts_compare.sh        # 9개 설정 합성 + GPU 받아쓰기 → summary_server.md
 ```
 - Supertonic은 서버에서도 **CPU**로 잰다 (온디바이스 8–11주차 대비 기준).
 - CosyVoice는 비스트리밍 / 스트리밍 둘 다 → 스트리밍 첫 소리 시간이 설명 지연을 얼마나 줄이는지.

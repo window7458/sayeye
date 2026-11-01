@@ -2,7 +2,7 @@
 
   python viabench_extract.py            # → benchmarks/viabench_fields.jsonl, 요약 출력, 검수 표본 CSV
 
-- 대상: 문장에 나온 물체를 config.TARGETS 어휘로 매핑. 여러 개면 target_ok에 모두 (하나만 맞혀도 정답, labels/v3와 같은 방식)
+- 대상: 문장에 나온 물체를 config.TARGETS 어휘로 매핑. 여러 개면 target_ok에 모두 (하나만 맞혀도 정답, labels/what_to_say와 같은 방식)
 - 움직임: 다가옴 · 지나감 · 멀어짐 / 계단 위 · 아래 / 신호등 빨강 · 초록. 정지 물체 클래스는 static. 판단 불가 = None
 - 방향: left / right / front. 양쪽 · 뒤 · 판단 불가 = None (VIABench 방향은 말로 한 표현 → 보조 지표)
 - None인 칸은 채점에서 뺀다. 판단할 수 없는 문장(신호등 없음 등)은 skip 사유를 남긴다.
@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / "p0"))
+sys.path.insert(0, str(HERE / "vlm_describe"))
 from config import COARSE, TARGETS  # noqa: E402
 
 BENCH = HERE.parent / "benchmarks"
