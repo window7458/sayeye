@@ -11,3 +11,21 @@ results/voice_demo/video_work/
 *.pem
 assets/fonts/
 data/
+# 발표 자료 · 영상 · 소리 · 데모 사진은 GitHub에 올리지 않음
+*.pptx
+*.ppt
+*.key
+*.pdf
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.gif
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+results/**/*.png
+results/**/*.jpg
