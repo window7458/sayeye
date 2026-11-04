@@ -1,0 +1,15 @@
+numpy
+opencv-python
+torch
+torchvision
+ultralytics==8.4.174
+lap==0.5.13
+transformers==4.57.6
+timm
+accelerate
+safetensors
+huggingface_hub<1.0
+pytest
+
+Pillow>=10
+soundfile>=0.12

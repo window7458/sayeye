@@ -1,0 +1,140 @@
+{
+  "test_1": [
+    {
+      "id": "test_1_01",
+      "start_s": 4,
+      "end_s": 5,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_1_02",
+      "start_s": 12,
+      "end_s": 13,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_1_03",
+      "start_s": 68,
+      "end_s": 69,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_1_04",
+      "start_s": 84,
+      "end_s": 86,
+      "classes": [
+        "bicycle"
+      ],
+      "event": "approach",
+      "description": "자전거 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_1_05",
+      "start_s": 90,
+      "end_s": 91,
+      "classes": [
+        "bicycle"
+      ],
+      "event": "approach",
+      "description": "자전거 접근",
+      "track_id": null
+    }
+  ],
+  "test_2": [
+    {
+      "id": "test_2_01",
+      "start_s": 6,
+      "end_s": 7,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "나무 충돌",
+      "track_id": null
+    },
+    {
+      "id": "test_2_02",
+      "start_s": 21,
+      "end_s": 22,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_2_03",
+      "start_s": 93,
+      "end_s": 95,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 충돌",
+      "track_id": null
+    },
+    {
+      "id": "test_2_04",
+      "start_s": 132,
+      "end_s": 134,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_2_05",
+      "start_s": 137,
+      "end_s": 138,
+      "classes": [
+        "obstacle"
+      ],
+      "event": "approach",
+      "description": "장애물 충돌",
+      "track_id": null
+    }
+  ],
+  "test_3": [
+    {
+      "id": "test_3_01",
+      "start_s": 46,
+      "end_s": 48,
+      "classes": [
+        "bicycle"
+      ],
+      "event": "approach",
+      "description": "자전거 접근",
+      "track_id": null
+    },
+    {
+      "id": "test_3_02",
+      "start_s": 87,
+      "end_s": 89,
+      "classes": [
+        "traffic_light"
+      ],
+      "event": "light_red_to_green",
+      "description": "빨간불 → 초록불",
+      "track_id": null
+    }
+  ]
+}
