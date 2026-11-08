@@ -1,3 +1,0 @@
-*.pt -filter -diff -merge -text
-*.zip -filter -diff -merge -text
-*.otf -filter -diff -merge -text

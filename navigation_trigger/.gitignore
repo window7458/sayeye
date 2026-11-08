@@ -1,8 +1,0 @@
-__pycache__/
-.pytest_cache/
-*.pyc
-video_work/media/
-privacy_v12/audio/
-privacy_v12/outputs/
-privacy_v12/temp/
-privacy_v12/masks_v2/

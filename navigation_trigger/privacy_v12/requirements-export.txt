@@ -1,6 +1,0 @@
-opencv-python>=4.10,<6
-numpy>=1.26,<3
-scipy>=1.11,<2
-Pillow>=10
-ultralytics==8.4.174
-edge-tts==7.3.1
