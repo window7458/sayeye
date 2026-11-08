@@ -1,0 +1,125 @@
+{
+  "video": "test/test_3",
+  "frames": 490,
+  "source_sha256": "da2f06ff7db91eddc8025a15b97af0e12daf8524fa0c5077178ae13c23a97abc",
+  "events": 9,
+  "expected_events": 9,
+  "event_signatures_equal": true,
+  "signature": [
+    [
+      13,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      817,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1015,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1117,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1279,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1297,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1399,
+      1,
+      "approach",
+      "approach"
+    ],
+    [
+      2647,
+      9,
+      "light_red_to_green",
+      null
+    ],
+    [
+      2857,
+      0,
+      "approach",
+      "sudden_entry"
+    ]
+  ],
+  "expected_signature": [
+    [
+      13,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      817,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1015,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1117,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1279,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1297,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1399,
+      1,
+      "approach",
+      "approach"
+    ],
+    [
+      2647,
+      9,
+      "light_red_to_green",
+      null
+    ],
+    [
+      2857,
+      0,
+      "approach",
+      "sudden_entry"
+    ]
+  ],
+  "processing_mean_ms": 217.4286057571983,
+  "processing_p95_ms": 307.97615955070796,
+  "device": "cpu",
+  "gpu_measured": false,
+  "end_to_end_measured": false
+}

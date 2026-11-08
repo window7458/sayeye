@@ -1,0 +1,1246 @@
+{
+  "summary": {
+    "desired_hit": 33,
+    "desired": 44,
+    "keep_hit": 21,
+    "keep": 21,
+    "suppress_windows": 38,
+    "suppress_failed": 0,
+    "unmatched": 52,
+    "events": 106,
+    "videos": 18
+  },
+  "videos": {
+    "1": {
+      "desired": [
+        {
+          "start": 16,
+          "end": 18,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [
+            17.4
+          ],
+          "matched": 1
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            29.0
+          ],
+          "matched": 1
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            79.399
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 2.5,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 73.4,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 117.8,
+          "family": "person",
+          "hits": []
+        }
+      ],
+      "unmatched_events": []
+    },
+    "2": {
+      "desired": [
+        {
+          "start": 17,
+          "end": 23,
+          "family": "vehicle",
+          "count": 1,
+          "hits": [
+            20.181
+          ],
+          "matched": 1
+        },
+        {
+          "start": 34,
+          "end": 35,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            35.166
+          ],
+          "matched": 1
+        },
+        {
+          "start": 99,
+          "end": 101,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 55.5,
+          "family": "person",
+          "hits": []
+        }
+      ],
+      "unmatched_events": []
+    },
+    "5": {
+      "desired": [
+        {
+          "start": 0,
+          "end": 11,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            2.0
+          ],
+          "matched": 1
+        },
+        {
+          "start": 10,
+          "end": 13,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            12.4
+          ],
+          "matched": 1
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            22.2
+          ],
+          "matched": 1
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        },
+        {
+          "start": 34,
+          "end": 36,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            35.2
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [],
+      "unmatched_events": []
+    },
+    "7": {
+      "desired": [
+        {
+          "start": 3,
+          "end": 4,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 0.6,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 12.8,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 14.7,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 17.1,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 19.4,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 23.2,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 26.7,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 28.3,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 31.4,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 34.4,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 36.7,
+          "family": "any",
+          "hits": []
+        },
+        {
+          "time": 37.6,
+          "family": "any",
+          "hits": []
+        }
+      ],
+      "unmatched_events": []
+    },
+    "8": {
+      "desired": [
+        {
+          "start": 6,
+          "end": 7,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        },
+        {
+          "start": 46,
+          "end": 47,
+          "family": "green_to_red",
+          "count": 1,
+          "hits": [
+            45.445
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 7.608,
+          "family": "red_to_green",
+          "class_name": "traffic_light",
+          "event": "light_red_to_green"
+        },
+        {
+          "time": 16.817,
+          "family": "person",
+          "class_name": "person",
+          "event": "approach"
+        },
+        {
+          "time": 49.649,
+          "family": "vehicle",
+          "class_name": "car",
+          "event": "approach"
+        }
+      ]
+    },
+    "10": {
+      "desired": [
+        {
+          "start": 11,
+          "end": 14,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            12.8
+          ],
+          "matched": 1
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        },
+        {
+          "start": 66,
+          "end": 67,
+          "family": "person",
+          "count": 1,
+          "hits": [
+            67.4
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 50.4,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 77.0,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "11": {
+      "desired": [],
+      "keep": [
+        {
+          "time": 27,
+          "family": "vehicle",
+          "hits": [
+            26.0
+          ],
+          "matched": 1
+        },
+        {
+          "time": 49.5,
+          "family": "vehicle",
+          "hits": [
+            48.6
+          ],
+          "matched": 1
+        },
+        {
+          "time": 55.2,
+          "family": "vehicle",
+          "hits": [
+            55.0
+          ],
+          "matched": 1
+        },
+        {
+          "time": 64.6,
+          "family": "vehicle",
+          "hits": [
+            64.6
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 35.0,
+          "family": "vehicle",
+          "class_name": "car",
+          "event": "approach"
+        },
+        {
+          "time": 53.6,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "12": {
+      "desired": [
+        {
+          "start": 30,
+          "end": 32,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [
+            32.0
+          ],
+          "matched": 1
+        },
+        {
+          "start": 53,
+          "end": 55,
+          "family": "green_to_red",
+          "count": 1,
+          "hits": [
+            55.0
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 13.9,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 48.8,
+          "family": "vehicle",
+          "hits": []
+        }
+      ],
+      "unmatched_events": []
+    },
+    "13": {
+      "desired": [
+        {
+          "start": 58,
+          "end": 61,
+          "family": "green_to_red",
+          "count": 1,
+          "hits": [
+            59.8
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 72.7,
+          "family": "vehicle",
+          "hits": []
+        }
+      ],
+      "unmatched_events": [
+        {
+          "time": 45.6,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "14": {
+      "desired": [
+        {
+          "start": 3,
+          "end": 5,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [
+            5.2
+          ],
+          "matched": 1
+        },
+        {
+          "start": 28,
+          "end": 31,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            28.6
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [
+        {
+          "time": 15.7,
+          "family": "person",
+          "hits": [
+            15.4
+          ],
+          "matched": 1
+        },
+        {
+          "time": 61.1,
+          "family": "two_wheel",
+          "hits": [
+            58.8
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 16.0,
+          "family": "person",
+          "class_name": "person",
+          "event": "approach"
+        },
+        {
+          "time": 40.6,
+          "family": "person",
+          "class_name": "person",
+          "event": "approach"
+        }
+      ]
+    },
+    "15": {
+      "desired": [
+        {
+          "start": 61,
+          "end": 64,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [
+            63.6
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 18,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 19.2,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 20.8,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 22.8,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 25.3,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 28.5,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 30.2,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 31.7,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 33.2,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 35.6,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 38.6,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 40.9,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 42.7,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 45.5,
+          "family": "vehicle",
+          "hits": []
+        }
+      ],
+      "unmatched_events": [
+        {
+          "time": 0.8,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 2.4,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 2.6,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 3.6,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "16": {
+      "desired": [
+        {
+          "start": 17,
+          "end": 19,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [
+            18.4
+          ],
+          "matched": 1
+        },
+        {
+          "start": 36,
+          "end": 37,
+          "family": "person",
+          "count": 1,
+          "hits": [
+            36.2
+          ],
+          "matched": 1
+        },
+        {
+          "start": 56,
+          "end": 57,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            56.4
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 9.4,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 15.3,
+          "family": "vehicle",
+          "hits": []
+        },
+        {
+          "time": 17.4,
+          "family": "vehicle",
+          "hits": []
+        }
+      ],
+      "unmatched_events": [
+        {
+          "time": 37.4,
+          "family": "two_wheel",
+          "class_name": "scooter",
+          "event": "approach"
+        }
+      ]
+    },
+    "18": {
+      "desired": [
+        {
+          "start": 39,
+          "end": 40,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        },
+        {
+          "start": 41,
+          "end": 43,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            43.333
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [
+        {
+          "time": 64,
+          "family": "person",
+          "hits": [
+            63.75
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 0.625,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 34.792,
+          "family": "two_wheel",
+          "class_name": "bicycle",
+          "event": "approach"
+        },
+        {
+          "time": 38.542,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 65.625,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "19": {
+      "desired": [
+        {
+          "start": 9,
+          "end": 10,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            8.597
+          ],
+          "matched": 1
+        },
+        {
+          "start": 24,
+          "end": 25,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            24.99
+          ],
+          "matched": 1
+        },
+        {
+          "start": 31,
+          "end": 32,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        },
+        {
+          "start": 38,
+          "end": 39,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            38.584
+          ],
+          "matched": 1
+        },
+        {
+          "start": 65,
+          "end": 66,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        }
+      ],
+      "keep": [],
+      "suppress": [
+        {
+          "time": 102.5,
+          "family": "obstacle",
+          "hits": []
+        },
+        {
+          "time": 119.8,
+          "family": "vehicle",
+          "hits": []
+        }
+      ],
+      "unmatched_events": [
+        {
+          "time": 43.982,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 45.981,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 103.558,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 105.957,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "20": {
+      "desired": [
+        {
+          "start": 99,
+          "end": 100,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            99.362
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [
+        {
+          "time": 20.3,
+          "family": "vehicle",
+          "hits": [
+            17.993
+          ],
+          "matched": 1
+        },
+        {
+          "time": 35.9,
+          "family": "vehicle",
+          "hits": [
+            36.586
+          ],
+          "matched": 1
+        },
+        {
+          "time": 102.4,
+          "family": "person",
+          "hits": [
+            102.761
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 2.799,
+          "family": "vehicle",
+          "class_name": "car",
+          "event": "approach"
+        },
+        {
+          "time": 72.172,
+          "family": "vehicle",
+          "class_name": "car",
+          "event": "approach"
+        },
+        {
+          "time": 76.771,
+          "family": "vehicle",
+          "class_name": "car",
+          "event": "approach"
+        }
+      ]
+    },
+    "test_1": {
+      "desired": [
+        {
+          "start": 68,
+          "end": 69,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            68.805
+          ],
+          "matched": 1
+        },
+        {
+          "start": 84,
+          "end": 86,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            84.807
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [
+        {
+          "time": 4.8,
+          "family": "obstacle",
+          "hits": [
+            3.8
+          ],
+          "matched": 1
+        },
+        {
+          "time": 7.6,
+          "family": "vehicle",
+          "hits": [
+            7.601
+          ],
+          "matched": 1
+        },
+        {
+          "time": 12.4,
+          "family": "obstacle",
+          "hits": [
+            12.001
+          ],
+          "matched": 1
+        },
+        {
+          "time": 22.6,
+          "family": "person",
+          "hits": [
+            24.002
+          ],
+          "matched": 1
+        },
+        {
+          "time": 26.9,
+          "family": "person",
+          "hits": [
+            27.802
+          ],
+          "matched": 1
+        },
+        {
+          "time": 40.4,
+          "family": "person",
+          "hits": [
+            40.603
+          ],
+          "matched": 1
+        },
+        {
+          "time": 90.5,
+          "family": "two_wheel",
+          "hits": [
+            89.807
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 3.8,
+          "family": "person",
+          "class_name": "person",
+          "event": "approach"
+        },
+        {
+          "time": 21.802,
+          "family": "two_wheel",
+          "class_name": "motorcycle",
+          "event": "approach"
+        },
+        {
+          "time": 28.802,
+          "family": "person",
+          "class_name": "person",
+          "event": "approach"
+        },
+        {
+          "time": 33.203,
+          "family": "person",
+          "class_name": "person",
+          "event": "approach"
+        },
+        {
+          "time": 43.803,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 70.205,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 92.007,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 93.807,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 94.207,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "test_2": {
+      "desired": [
+        {
+          "start": 11,
+          "end": 12,
+          "family": "two_wheel",
+          "count": 1,
+          "hits": [
+            11.2
+          ],
+          "matched": 1
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "family": "obstacle",
+          "count": 2,
+          "hits": [
+            15.0
+          ],
+          "matched": 1
+        },
+        {
+          "start": 21,
+          "end": 22,
+          "family": "obstacle",
+          "count": 2,
+          "hits": [
+            21.6
+          ],
+          "matched": 1
+        },
+        {
+          "start": 28,
+          "end": 29,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [],
+          "matched": 0
+        },
+        {
+          "start": 93,
+          "end": 95,
+          "family": "obstacle",
+          "count": 1,
+          "hits": [
+            93.6
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [
+        {
+          "time": 6.5,
+          "family": "obstacle",
+          "hits": [
+            7.6
+          ],
+          "matched": 1
+        },
+        {
+          "time": 133.2,
+          "family": "obstacle",
+          "hits": [
+            133.0
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 30.0,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 40.0,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 42.0,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 103.2,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 105.6,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 116.2,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 126.4,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 132.0,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 165.6,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 177.2,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 179.0,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    },
+    "test_3": {
+      "desired": [
+        {
+          "start": 87,
+          "end": 89,
+          "family": "red_to_green",
+          "count": 1,
+          "hits": [
+            88.118
+          ],
+          "matched": 1
+        }
+      ],
+      "keep": [
+        {
+          "time": 47.1,
+          "family": "two_wheel",
+          "hits": [
+            46.557
+          ],
+          "matched": 1
+        },
+        {
+          "time": 95.8,
+          "family": "person",
+          "hits": [
+            95.111
+          ],
+          "matched": 1
+        }
+      ],
+      "suppress": [],
+      "unmatched_events": [
+        {
+          "time": 0.4,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 27.175,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 33.769,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 37.165,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 42.56,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        },
+        {
+          "time": 43.16,
+          "family": "obstacle",
+          "class_name": "obstacle",
+          "event": "approach"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Train and Test both used for development.",
+    "Matching is family/time-only; visual identity review is necessary.",
+    "Desired tolerance: 2s early, 0.5s late. Keep tolerance: +/-3s.",
+    "Unmatched does not imply false alarm; feedback is not exhaustive."
+  ]
+}

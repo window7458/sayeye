@@ -1,0 +1,89 @@
+{
+  "video": "train/11",
+  "frames": 343,
+  "source_sha256": "c066a11d25f513cab7b12a16e24314bdbc869980f62423ccc81d99a1f40c8557",
+  "events": 6,
+  "expected_events": 6,
+  "event_signatures_equal": true,
+  "signature": [
+    [
+      781,
+      4,
+      "approach",
+      "approach"
+    ],
+    [
+      1051,
+      4,
+      "approach",
+      "approach"
+    ],
+    [
+      1459,
+      4,
+      "approach",
+      "fast_frontal_approach"
+    ],
+    [
+      1609,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1651,
+      4,
+      "approach",
+      "approach"
+    ],
+    [
+      1939,
+      4,
+      "approach",
+      "approach"
+    ]
+  ],
+  "expected_signature": [
+    [
+      781,
+      4,
+      "approach",
+      "approach"
+    ],
+    [
+      1051,
+      4,
+      "approach",
+      "approach"
+    ],
+    [
+      1459,
+      4,
+      "approach",
+      "fast_frontal_approach"
+    ],
+    [
+      1609,
+      7,
+      "approach",
+      "approach"
+    ],
+    [
+      1651,
+      4,
+      "approach",
+      "approach"
+    ],
+    [
+      1939,
+      4,
+      "approach",
+      "approach"
+    ]
+  ],
+  "processing_mean_ms": 248.45841081051694,
+  "processing_p95_ms": 357.73817640110786,
+  "device": "cpu",
+  "gpu_measured": false,
+  "end_to_end_measured": false
+}

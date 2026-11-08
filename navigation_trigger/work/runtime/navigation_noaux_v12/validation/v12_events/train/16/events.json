@@ -1,0 +1,281 @@
+[
+  {
+    "box": [
+      525.3384704589844,
+      655.1027946472168,
+      551.5294189453125,
+      715.3202514648438
+    ],
+    "confidence": 0.41018763184547424,
+    "class_id": 9,
+    "class": "traffic_light",
+    "source": "custom_crop",
+    "color_features": {
+      "hsv_60_0": [
+        0,
+        123,
+        1560
+      ],
+      "rgb_60_0": [
+        0,
+        112,
+        1560
+      ],
+      "hsv_100_0": [
+        0,
+        84,
+        1560
+      ],
+      "rgb_100_0": [
+        0,
+        84,
+        1560
+      ],
+      "hsv_140_0": [
+        0,
+        56,
+        1560
+      ],
+      "rgb_140_0": [
+        0,
+        56,
+        1560
+      ],
+      "hsv_60_0.1": [
+        0,
+        118,
+        1188
+      ],
+      "rgb_60_0.1": [
+        0,
+        112,
+        1188
+      ],
+      "strict_60": [
+        0,
+        112,
+        1560
+      ],
+      "hsv_100_0.1": [
+        0,
+        84,
+        1188
+      ],
+      "rgb_100_0.1": [
+        0,
+        84,
+        1188
+      ],
+      "strict_100": [
+        0,
+        84,
+        1560
+      ],
+      "hsv_140_0.1": [
+        0,
+        56,
+        1188
+      ],
+      "rgb_140_0.1": [
+        0,
+        56,
+        1188
+      ],
+      "strict_140": [
+        0,
+        56,
+        1560
+      ]
+    },
+    "surface_known": false,
+    "track_id": 6,
+    "track_age": 18.4,
+    "track_count": 67,
+    "peak_confidence": 0.7478517889976501,
+    "recent_peak_confidence": 0.5593838691711426,
+    "grounding_confirmations": 0,
+    "order": 5,
+    "event": "light_red_to_green",
+    "color": "green",
+    "frame": 553,
+    "time_s": 18.4,
+    "confirmation_span_s": 0.3999999999999986,
+    "confirmation_observations": 3,
+    "message": "신호가 초록불로 바뀌었습니다."
+  },
+  {
+    "box": [
+      766.3706665039062,
+      594.478759765625,
+      976.6165161132812,
+      1188.9527587890625
+    ],
+    "class_id": 0,
+    "class": "person",
+    "confidence": 0.6146819591522217,
+    "track_id": 191,
+    "frame": 1087,
+    "time_s": 36.2,
+    "event": "approach",
+    "rule_group": "sudden_entry",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.5109851425239036,
+    "walk_mps": 2.9397812096469984,
+    "path_valid": true,
+    "path_heading_deg": 1.7919565485484614,
+    "roi_polygon": [
+      [
+        -139.13585255465728,
+        1920
+      ],
+      [
+        1305.9016473231745,
+        1920
+      ],
+      [
+        846.8495640509252,
+        1098.5383773022909
+      ],
+      [
+        319.916230717592,
+        1098.5383773022909
+      ]
+    ],
+    "roi_overlap": 0.6231018665169261,
+    "ground_range_estimate_m": 4.195431294720575,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "urgent",
+    "message": "1시 방향, 사람에 유의하세요.",
+    "risk_type": "person"
+  },
+  {
+    "box": [
+      498.1324768066406,
+      799.0902099609375,
+      1080.0,
+      1920.0
+    ],
+    "class_id": 2,
+    "class": "scooter",
+    "confidence": 0.19305939972400665,
+    "track_id": 190,
+    "frame": 1123,
+    "time_s": 37.4,
+    "event": "approach",
+    "rule_group": "sudden_entry",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 1.4944288058726418,
+    "walk_mps": 2.876623286516202,
+    "path_valid": true,
+    "path_heading_deg": 1.7919565485484614,
+    "roi_polygon": [
+      [
+        -139.13585255465728,
+        1920
+      ],
+      [
+        1305.9016473231745,
+        1920
+      ],
+      [
+        846.8495640509252,
+        1098.5383773022909
+      ],
+      [
+        319.916230717592,
+        1098.5383773022909
+      ]
+    ],
+    "roi_overlap": 1.0,
+    "ground_range_estimate_m": 1.8232514151981594,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "urgent",
+    "message": "1시 방향, 킥보드에 주의하세요.",
+    "motion_state": "unknown",
+    "motion_label": "판정 보류",
+    "motion_reason": "height_clipped",
+    "motion_candidate": "unknown",
+    "motion_is_estimate": true,
+    "motion_confirmed_age_s": null,
+    "motion_evidence": {
+      "closing_speed_proxy": 0.275,
+      "lateral_speed_proxy": 0.3048,
+      "residual_speed_proxy": 0.3048,
+      "walk_speed_estimate": 2.8766,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.2021,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    },
+    "risk_type": "vehicle_motion_unresolved"
+  },
+  {
+    "box": [
+      485.4454803466797,
+      637.067346572876,
+      864.8530883789062,
+      1147.373046875
+    ],
+    "class_id": 2,
+    "class": "scooter",
+    "confidence": 0.48833176493644714,
+    "track_id": 262,
+    "frame": 1693,
+    "time_s": 56.4,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom_crop",
+    "growth_per_second": 0.4947772414801563,
+    "walk_mps": 2.7767434444287797,
+    "path_valid": true,
+    "path_heading_deg": 3.597908942837436,
+    "roi_polygon": [
+      [
+        -109.68658590270422,
+        1920
+      ],
+      [
+        1364.0683142425182,
+        1920
+      ],
+      [
+        890.6575308365736,
+        1072.843861273573
+      ],
+      [
+        363.7241975032403,
+        1072.843861273573
+      ]
+    ],
+    "roi_overlap": 1.0,
+    "ground_range_estimate_m": 4.317493115636053,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 킥보드에 주의하세요.",
+    "motion_state": "unknown",
+    "motion_label": "판정 보류",
+    "motion_reason": "confirming",
+    "motion_candidate": "parked",
+    "motion_is_estimate": true,
+    "motion_confirmed_age_s": null,
+    "motion_evidence": {
+      "closing_speed_proxy": 0.5931,
+      "lateral_speed_proxy": 0.0109,
+      "residual_speed_proxy": 0.0161,
+      "walk_speed_estimate": 2.7767,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1984,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    },
+    "risk_type": "vehicle_motion_unresolved"
+  }
+]

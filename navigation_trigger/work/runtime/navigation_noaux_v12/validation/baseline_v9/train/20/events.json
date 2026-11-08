@@ -1,0 +1,600 @@
+[
+  {
+    "box": [
+      611.1455078125,
+      703.2674560546875,
+      1080.0,
+      1092.2550048828125
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.8775716423988342,
+    "track_id": 1,
+    "frame": 55,
+    "time_s": 1.799308754919499,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.13921036775444615,
+    "walk_mps": 0.9911984352237899,
+    "path_valid": true,
+    "path_heading_deg": 0.45388375545241105,
+    "roi_polygon": [
+      [
+        -153.50896641736063,
+        1920
+      ],
+      [
+        1255.4791235727691,
+        1920
+      ],
+      [
+        790.5002300928558,
+        1087.9325064043655
+      ],
+      [
+        311.46992706255276,
+        1087.9325064043655
+      ]
+    ],
+    "roi_overlap": 0.3862676094440768,
+    "ground_range_estimate_m": 5.448295396012207,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      379.3930969238281,
+      821.634521484375,
+      924.137451171875,
+      1059.962646484375
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.9446231722831726,
+    "track_id": 33,
+    "frame": 439,
+    "time_s": 14.594393234347049,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 12,
+    "source": "custom",
+    "growth_per_second": 0.18852739865952375,
+    "walk_mps": 1.9921474056760833,
+    "path_valid": true,
+    "path_heading_deg": -9.177853637036769,
+    "roi_polygon": [
+      [
+        -290.53249305301813,
+        1920
+      ],
+      [
+        922.4505275866128,
+        1920
+      ],
+      [
+        555.4741687819488,
+        1263.3054631916539
+      ],
+      [
+        76.44386575164586,
+        1263.3054631916539
+      ]
+    ],
+    "roi_overlap": 0.24339599929647732,
+    "ground_range_estimate_m": 10.55677127884498,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "12시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      567.5313720703125,
+      662.701416015625,
+      1080.0,
+      1140.066650390625
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.9488191604614258,
+    "track_id": 88,
+    "frame": 1087,
+    "time_s": 36.186098293381036,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.2991605124647302,
+    "walk_mps": 2.6527693180707503,
+    "path_valid": true,
+    "path_heading_deg": -1.023329736552497,
+    "roi_polygon": [
+      [
+        -161.68305741556753,
+        1920
+      ],
+      [
+        1192.14474401164,
+        1920
+      ],
+      [
+        754.7459948131877,
+        1137.2864488027699
+      ],
+      [
+        275.7156917828845,
+        1137.2864488027699
+      ]
+    ],
+    "roi_overlap": 0.3203864937482006,
+    "ground_range_estimate_m": 5.49085871812778,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      338.9691162109375,
+      657.08154296875,
+      865.9736328125,
+      877.640625
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.9206157922744751,
+    "track_id": 121,
+    "frame": 1621,
+    "time_s": 53.979262647584974,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 12,
+    "source": "custom",
+    "growth_per_second": 0.16564504338133296,
+    "walk_mps": 2.316586220309183,
+    "path_valid": true,
+    "path_heading_deg": 1.5106136577378353,
+    "roi_polygon": [
+      [
+        -140.18856777774056,
+        1920
+      ],
+      [
+        1293.3249530473327,
+        1920
+      ],
+      [
+        816.0833441499477,
+        1065.988699867837
+      ],
+      [
+        337.0530411196445,
+        1065.988699867837
+      ]
+    ],
+    "roi_overlap": 0.5657972593397204,
+    "ground_range_estimate_m": 9.962638945759002,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "12시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      826.917236328125,
+      653.429931640625,
+      1080.0,
+      1210.387939453125
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.800260603427887,
+    "track_id": 125,
+    "frame": 1975,
+    "time_s": 65.77473115205724,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.3631394064850841,
+    "walk_mps": 2.9713161134412203,
+    "path_valid": true,
+    "path_heading_deg": 3.3929030648484706,
+    "roi_polygon": [
+      [
+        -44.37283106172492,
+        1920
+      ],
+      [
+        1288.7944623407916,
+        1920
+      ],
+      [
+        861.725967154685,
+        1155.7721665090721
+      ],
+      [
+        382.6956641243818,
+        1155.7721665090721
+      ]
+    ],
+    "roi_overlap": 0.25408633515253487,
+    "ground_range_estimate_m": 4.882286355936328,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      781.5888671875,
+      860.7628173828125,
+      1080.0,
+      1173.0723876953125
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.5468569993972778,
+    "track_id": 164,
+    "frame": 2149,
+    "time_s": 71.57250380679785,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.42802669265128973,
+    "walk_mps": 3.2783039366569553,
+    "path_valid": true,
+    "path_heading_deg": 3.6686561867728993,
+    "roi_polygon": [
+      [
+        -37.325910738934226,
+        1920
+      ],
+      [
+        1295.145882076377,
+        1920
+      ],
+      [
+        868.4251371838728,
+        1156.3944565081506
+      ],
+      [
+        389.39483415356983,
+        1156.3944565081506
+      ]
+    ],
+    "roi_overlap": 0.3192814834777748,
+    "ground_range_estimate_m": 5.30678017320265,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      704.2528076171875,
+      833.5590209960938,
+      1069.9388427734375,
+      1223.04248046875
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.817933976650238,
+    "track_id": 183,
+    "frame": 2167,
+    "time_s": 72.17227339177101,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.13660242948379428,
+    "walk_mps": 3.253295227020547,
+    "path_valid": true,
+    "path_heading_deg": 7.321929804745249,
+    "roi_polygon": [
+      [
+        52.81540520448209,
+        1920
+      ],
+      [
+        1383.5357466432606,
+        1920
+      ],
+      [
+        957.6907274390228,
+        1157.9615445818906
+      ],
+      [
+        478.6604244087198,
+        1157.9615445818906
+      ]
+    ],
+    "roi_overlap": 0.4352004999345103,
+    "ground_range_estimate_m": 4.824229590283035,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      658.0220947265625,
+      751.7333374023438,
+      1080.0,
+      1380.5458984375
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.8954987525939941,
+    "track_id": 176,
+    "frame": 2305,
+    "time_s": 76.77050687656529,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.4891452020350499,
+    "walk_mps": 2.3610193428383734,
+    "path_valid": true,
+    "path_heading_deg": 2.120684159665117,
+    "roi_polygon": [
+      [
+        -21.283295051977234,
+        1920
+      ],
+      [
+        1203.9793632322335,
+        1920
+      ],
+      [
+        830.8631856052797,
+        1252.318418983346
+      ],
+      [
+        351.83288257497645,
+        1252.318418983346
+      ]
+    ],
+    "roi_overlap": 0.5767015651187627,
+    "ground_range_estimate_m": 4.237615860846542,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      789.1412353515625,
+      837.0282592773438,
+      1080.0,
+      1515.72705078125
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.6205095648765564,
+    "track_id": 174,
+    "frame": 2329,
+    "time_s": 77.57019965652951,
+    "event": "approach",
+    "rule_group": "near_obstruction",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": -0.06501530294739342,
+    "walk_mps": 2.842924037004469,
+    "path_valid": true,
+    "path_heading_deg": 3.0800299430221387,
+    "roi_polygon": [
+      [
+        6.824844608320973,
+        1920
+      ],
+      [
+        1222.4040762424363,
+        1920
+      ],
+      [
+        854.1296119405301,
+        1260.9825375650098
+      ],
+      [
+        375.09930891022714,
+        1260.9825375650098
+      ]
+    ],
+    "roi_overlap": 0.6824124936137592,
+    "ground_range_estimate_m": 3.4584095965704567,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      824.6148681640625,
+      888.6002807617188,
+      1080.0,
+      1243.895263671875
+    ],
+    "class_id": 4,
+    "class": "car",
+    "confidence": 0.7497983574867249,
+    "track_id": 130,
+    "frame": 2857,
+    "time_s": 95.16344081574239,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.5530340297218546,
+    "walk_mps": 3.262647464069464,
+    "path_valid": true,
+    "path_heading_deg": 4.3931853205014795,
+    "roi_polygon": [
+      [
+        3.9853158101171857,
+        1920
+      ],
+      [
+        1289.0792478703897,
+        1920
+      ],
+      [
+        886.047433355405,
+        1198.7851740258166
+      ],
+      [
+        407.017130325102,
+        1198.7851740258166
+      ]
+    ],
+    "roi_overlap": 0.3314838383039897,
+    "ground_range_estimate_m": 4.9962462459414985,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 차량에 유의하세요."
+  },
+  {
+    "box": [
+      720.5540771484375,
+      889.8243408203125,
+      855.5894775390625,
+      1233.5223388671875
+    ],
+    "class_id": 2,
+    "class": "scooter",
+    "confidence": 0.6444014310836792,
+    "track_id": 219,
+    "frame": 2983,
+    "time_s": 99.36182791055457,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 1,
+    "source": "custom",
+    "growth_per_second": 0.3646422458424738,
+    "walk_mps": 2.894625607207734,
+    "path_valid": true,
+    "path_heading_deg": -1.8142637542055695,
+    "roi_polygon": [
+      [
+        -203.35562568418936,
+        1920
+      ],
+      [
+        1195.5090073608865,
+        1920
+      ],
+      [
+        735.5918423535002,
+        1096.990336302572
+      ],
+      [
+        256.56153932319694,
+        1096.990336302572
+      ]
+    ],
+    "roi_overlap": 0.6763786421313736,
+    "ground_range_estimate_m": 4.171252100960326,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "1시 방향, 킥보드에 유의하세요."
+  },
+  {
+    "box": [
+      448.6551513671875,
+      690.7684326171875,
+      622.6383056640625,
+      1084.69384765625
+    ],
+    "class_id": 0,
+    "class": "person",
+    "confidence": 0.8572331070899963,
+    "track_id": 231,
+    "frame": 3073,
+    "time_s": 102.3606758354204,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 12,
+    "source": "custom",
+    "growth_per_second": 0.9049210381536327,
+    "walk_mps": 3.15302737973507,
+    "path_valid": true,
+    "path_heading_deg": -5.665971335240494,
+    "roi_polygon": [
+      [
+        -304.520188906707,
+        1920
+      ],
+      [
+        1109.3681494822424,
+        1920
+      ],
+      [
+        641.9391318029193,
+        1083.5480736264744
+      ],
+      [
+        162.90882877261615,
+        1083.5480736264744
+      ]
+    ],
+    "roi_overlap": 1.0,
+    "ground_range_estimate_m": 5.485336287932066,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "12시 방향, 사람에 유의하세요."
+  },
+  {
+    "box": [
+      114.84939575195312,
+      691.6330947875977,
+      329.96917724609375,
+      1287.686767578125
+    ],
+    "class_id": 0,
+    "class": "person",
+    "confidence": 0.44527745246887207,
+    "track_id": 235,
+    "frame": 3097,
+    "time_s": 103.16036861538461,
+    "event": "approach",
+    "rule_group": "approach",
+    "clock": 11,
+    "source": "custom_crop",
+    "growth_per_second": 1.4024927935630884,
+    "walk_mps": 3.0134296822152815,
+    "path_valid": true,
+    "path_heading_deg": -8.579087298586199,
+    "roi_polygon": [
+      [
+        -372.7711770524975,
+        1920
+      ],
+      [
+        1034.3792941978852,
+        1920
+      ],
+      [
+        570.3192100878454,
+        1089.57669159256
+      ],
+      [
+        91.28890705754239,
+        1089.57669159256
+      ]
+    ],
+    "roi_overlap": 1.0,
+    "ground_range_estimate_m": 3.7614051971816322,
+    "range_is_metric_measurement": false,
+    "near_evidence": "projection",
+    "priority": "normal",
+    "message": "11시 방향, 사람에 유의하세요."
+  }
+]

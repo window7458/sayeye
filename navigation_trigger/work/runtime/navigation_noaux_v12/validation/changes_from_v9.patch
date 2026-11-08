@@ -1,0 +1,343 @@
+--- v9/trigger/hazard_policy.py
++++ v10/trigger/hazard_policy.py
+@@ -4,7 +4,7 @@
+ are approximate projections under camera-height/focal assumptions, not depth
+ measurements. Every rejected candidate has a concrete diagnostic reason.
+ """
+-from dataclasses import dataclass,asdict
++from dataclasses import dataclass,asdict,replace
+ import math
+ import numpy as np
+ from bbox_evidence import Evidence
+@@ -36,6 +36,8 @@
+     evidence_max_gap_s: float=.4
+     evidence_stale_s: float=2.
+     noaux_mode: bool=False
++    path_min_overlap: float=.15
++    feedback2: bool=False
+ 
+ def corridor_geometry(box,ctx,w,h,cfg):
+     x1,y1,x2,y2=box;f=ctx['focal_px'];horizon=ctx['horizon']
+@@ -48,7 +50,7 @@
+     half=cfg.corridor_half_m*(bottom-horizon)/cfg.camera_height_m
+     left,right=cx-half,cx+half
+     overlap=max(0.,min(x2,right)-max(x1,left))/max(1.,min(x2-x1,2*half))
+-    in_path=overlap>=.15 and y2>horizon+.025*h
++    in_path=overlap>=cfg.path_min_overlap and y2>horizon+.025*h
+     top=max(horizon+1.,horizon+f*cfg.camera_height_m/look)
+     top=min(top,.96*h);tophalf=cfg.corridor_half_m*(top-horizon)/cfg.camera_height_m
+     nearhalf=cfg.corridor_half_m*(h-horizon)/cfg.camera_height_m
+@@ -73,6 +75,7 @@
+             # A large road-vehicle box must not consume an unrelated pole.
+             # Two-wheel/obstacle switches remain allowed for partial detections.
+             if a in (4,5,6) or b in (4,5,6):return a in (4,5,6) and b in (4,5,6)
++            if cfg.feedback2 and a in (0,1,2,3) and b in (0,1,2,3):return True
+             return (a==0)==(b==0)
+         def identity_safe(r):
+             x1,y1,x2,y2=r['box']
+@@ -81,6 +84,13 @@
+             if y1>.45*h and y2>.88*h:return False
+             return True
+         def same_encounter(e,r):
++            if cfg.feedback2:
++                component_link=(r['class_id'] in (1,2,3) and e['class_id'] in (1,2,3)
++                    and any(same_object(e['box'],b) for b in r.get('component_boxes',[])))
++                if r['track_id'] in e.get('distinct_ids',[]) and not component_link:return False
++                if (e['class_id']==0)!=(r['class_id']==0):
++                    return iou(e['box'],r['box'])>.55
++                return same_object(e['box'],r['box']) or r['class_id']==7 and e.get('class_id')==7 and same_vertical_object(e['box'],r['box'])
+             if cfg.noaux_mode and r.get('track_count',0)>3 and r.get('track_age',0)>.6:return False
+             # An independently tracked object already visible before another
+             # object's alert cannot inherit that alert merely by moving into
+@@ -92,6 +102,15 @@
+             for key in ('box','identity_box'):
+                 if e.get(key):e[key]=warp_dense(e[key],backflow,w,h) if backflow is not None and not ctx.get('camera_shock') else warp(e[key],f.get('matrix'))
+         self.memory=[e for e in self.memory if t-e['last']<=cfg.memory_s]
++        if cfg.feedback2:
++            # Remember genuine co-visible neighbours before their boxes grow
++            # into an old warning position. Mere later overlap is not identity.
++            for e in self.memory:
++                owners=[visible_boxes[i] for i in e.get('aliases',[e['track_id']]) if i in visible_boxes]
++                for d in f['detections']:
++                    if not owners or d['track_id'] in e.get('aliases',[]):continue
++                    if all(not same_object(b,d['box']) and not (d['class_id']==e['class_id']==7 and same_vertical_object(b,d['box'])) for b in owners):
++                        if d['track_id'] not in e['distinct_ids']:e['distinct_ids'].append(d['track_id'])
+         for tid,s in list(self.states.items()):
+             if t-s['last']>30:del self.states[tid]
+         for r in self.evidence.step(f,ctx):
+@@ -103,9 +122,11 @@
+                 r['growth']=min(r['growth'],2*r['height_growth'])
+             if cid in (4,5,6) and r.get('vehicle_contact_span'):
+                 contact=r['vehicle_contact_span'];geometry_box=[contact[0],r['box'][1],contact[2],contact[1]]
+-            geo=corridor_geometry(geometry_box,ctx,w,h,cfg)
++            geometry_cfg=replace(cfg,corridor_half_m=.80,path_min_overlap=.35) if cfg.feedback2 and cid==7 else cfg
++            geo=corridor_geometry(geometry_box,ctx,w,h,geometry_cfg)
+             s=self.states.setdefault(tid,dict(last=t,fired=False,since=None));s['last']=t
+             if r.get('wearer_equipment_candidate'):s['started_bottom_clipped']=True
++            if r.get('bottom_obstacle_fragment'):s['started_bottom_obstacle']=True
+             if not r.get('wearer_equipment_candidate') and (not cfg.noaux_mode or r['box'][3]<.95*h):s['seen_unclipped']=True
+             # Transfer identity while the reappearing box still overlaps the
+             # remembered object, even before it is near enough to warn. Waiting
+@@ -113,7 +134,7 @@
+             identity_valid=identity_safe(r)
+             if not s['fired'] and identity_valid:
+                 prior=next((e for e in self.memory
+-                    if not owner_visible(e)
++                    if (cfg.feedback2 or not owner_visible(e))
+                     and not separate_post_and_vehicle(e,r,h)
+                     and compatible(cid,e['class_id'])
+                     and same_encounter(e,r)),None)
+@@ -146,18 +167,42 @@
+                 and r['box'][3]-r['box'][1]>.12*h
+                 and r['width_growth']>.12 and r['height_growth']>.08 and r['speed']<.1
+                 and distance<=7.5 and abs(geo['side'])*min(w,h)*distance/ctx['focal_px']<=1.6)
++            if cfg.feedback2:
++                # A path-side caution still needs actual corridor overlap.
++                side_post=side_post and geo['overlap']>=.5
++                temporal_post=temporal_post and r['bw']>=.08
+             if side_post:near=True
+             if temporal_post:near=True
+             if large_near_unknown:near=True
+             # Large road vehicles have an independent apparent-size cue. A
+             # parked car may obstruct the path even with slow area expansion.
+             if cid in (4,5,6) and r['box'][2]-r['box'][0]>=.25*w and r['aspect']<.5 and r['bh']>=.20 and r['growth']>=.15 and distance<=12.:near=True
+-            if cid in (1,2,3) and r['bh']>=.14 and r['bw']>=.18 and r['aspect']<1. and r['confidence']>=.5 and r['growth']>=.15 and distance<=8.:near=True
++            if cid in (1,2,3) and r['bh']>=.14 and r['bw']>=.18 and r['aspect']<1. and r['confidence']>=.5 and r['growth']>=.15 and distance<=8. and (not cfg.feedback2 or r['box'][3]-r['box'][1]>=.17*h):near=True
+             if cid==7 and r.get('public_class') in (13,56,58) and r['bh']>=.2 and r['box'][2]-r['box'][0]>.18*w and r['growth']>=.15 and distance<=7.:near=True
+             if cid==0 and r['bh']>=.4 and r['growth']>=.4 and distance<=8.:
+                 near=True
+                 if geo['overlap']>.05:geo['in_path']=True
+             if r.get('semantic_kind')=='horizontal_barrier' and r['box'][2]-r['box'][0]>.5*w and r['box'][3]>.3*h:near=True
++            fast_frontal=False
++            if cfg.feedback2:
++                # Looming is independent of the noisy ground/horizon projection.
++                # Both dimensions must expand, with little bearing change. This
++                # does not treat lateral emergence from an edge as collision TTC.
++                x1,y1,x2,y2=r['box'];hg=r['height_growth'];wg=r['width_growth']
++                fast_frontal=(cid in (4,5,6) and ctx.get('path_valid') and abs(ctx['path_heading_rad'])<math.radians(15)
++                    and r['n']>=4 and r['span']>=.6-1e-8
++                    and r.get('median_confidence',0)>=.60 and .5<=r['aspect']<=1.8
++                    and x1>.02*w and x2<.98*w and (y2-y1)>=.075*h and (x2-x1)>=.14*w
++                    and .25*w<=(x1+x2)/2<=.80*w and hg>=.33 and wg>=.25
++                    and abs((x1+x2)/2-geo['corridor_center_x'])/ctx['focal_px']<=.16
++                    and .5<=wg/max(hg,1e-6)<=2. and abs(r['vx'])<.35*min(hg,wg))
++                if cid in (4,5,6):
++                    # Broad near vehicles may lack reliable ground projection;
++                    # require appreciable vertical extent, not bus width alone.
++                    apparent_near=(r['box'][2]-r['box'][0]>=.25*w and (r['box'][3]-r['box'][1])>=.20*h
++                        and r['aspect']<.5 and r['growth']>=.15 and distance<=12.)
++                    near=distance<=geo['lookahead_m'] or apparent_near or fast_frontal
++                if cid in (1,2,3) and distance<=5.5:near=True
+             observed=r['n']>=cfg.min_observations and r['span']>=cfg.min_span_s and r['observed']
+             confidence=r.get('recent_peak_confidence',r.get('peak_confidence',r['confidence']))>=cfg.min_confidence or temporal_post
+             if r.get('source','').startswith('grounding'):confidence=r['confidence']>=.40 or r['confidence']>=.25 and r.get('grounding_confirmations',0)>=2
+@@ -173,6 +218,12 @@
+             road=road_fraction>=cfg.road_fraction and road_fraction>2*sidewalk_fraction
+             on_road=ctx.get('user_surface')==2 and ctx.get('surface_confidence',0)>.55 and ctx.get('path_valid',False)
+             inward=-np.sign(geo['side'])*r['vx']
++            if cfg.feedback2 and cid in (1,2,3) and observed and confidence and r['growth']>=cfg.growth_per_s and r['height_growth']>.05:
++                s['last_approach_evidence']=t
++                s['approach_area']=(r['box'][2]-r['box'][0])*(r['box'][3]-r['box'][1])
++            recent_two_wheel_approach=(cfg.feedback2 and cid in (1,2,3)
++                and t-s.get('last_approach_evidence',-math.inf)<=.6+1e-8
++                and (r['box'][2]-r['box'][0])*(r['box'][3]-r['box'][1])>=.8*s.get('approach_area',math.inf))
+             if r.get('veto'):reason=r['veto']
+             elif cid==0 and (r['box'][0]<=.005*w or r['box'][2]>=.995*w) and (r['box'][2]-r['box'][0])<.09*w:reason='peripheral_person_fragment'
+             elif cfg.suppress_wearer and cid==0 and r['box'][3]>=.88*h and r['box'][1]>.45*h:reason='wearer_body_fragment'
+@@ -184,13 +235,16 @@
+             elif s['fired']:reason='already_warned'
+             elif not confidence:reason='low_confidence'
+             elif not observed:reason='insufficient_history'
+-            elif cfg.noaux_mode and cid in (4,5,6) and stationary and distance>3. and abs(r['vx'])>.06 and (r['growth']<.35 or abs(r['vx'])>max(.08,r['growth']*.25) or abs(r['vx'])>.35 and abs(r['vx'])>2*abs(r['vy'])):reason='stationary_lateral_traffic'
+-            elif cfg.noaux_mode and cid in (1,2,3) and s.get('started_bottom_clipped') and not s.get('seen_unclipped'):reason='bottom_clipped_two_wheel_unconfirmed'
++            elif cfg.noaux_mode and cid in ((1,2,3,4,5,6) if cfg.feedback2 else (4,5,6)) and stationary and distance>3. and abs(r['vx'])>.06 and (r['growth']<.35 or abs(r['vx'])>max(.08,r['growth']*.25) or abs(r['vx'])>.35 and abs(r['vx'])>2*abs(r['vy'])):reason='stationary_lateral_traffic'
++            elif cfg.noaux_mode and cid in ((1,2,3,4,5,6) if cfg.feedback2 else (1,2,3)) and s.get('started_bottom_clipped') and not s.get('seen_unclipped'):reason='bottom_clipped_two_wheel_unconfirmed'
++            elif cfg.feedback2 and cid==7 and s.get('started_bottom_obstacle') and not s.get('seen_unclipped'):reason='unconfirmed_bottom_obstacle_fragment'
++            elif cfg.feedback2 and cid in (4,5,6) and (r['box'][0]<.005*w or r['box'][2]>.995*w) and ((r['box'][0]+r['box'][2])/2<.18*w or (r['box'][0]+r['box'][2])/2>.82*w) and inward<cfg.entry_speed:reason='peripheral_passing_vehicle'
++            elif cfg.feedback2 and cid==7 and (r['box'][2]<.22*w or r['box'][0]>.78*w):reason='peripheral_obstacle'
+             elif cid==7 and r.get('body_boundary_fraction',0)>.45 and r['aspect']<3. and r['box'][2]-r['box'][0]>.14*w:reason='continuous_boundary'
+             elif cid==7 and r.get('body_vegetation_fraction',0)>.75 and r['aspect']<2.5 and r['box'][2]-r['box'][0]>.2*w:reason='continuous_vegetation'
+             elif cid==7 and r.get('source')=='surface' and r.get('semantic_kind')=='vegetation' and r.get('body_flat_fraction',0)>.6 and r.get('body_vegetation_fraction',0)<.4:reason='sparse_vegetation_on_ground'
+-            elif cfg.noaux_mode and cid==7 and (r['box'][0]<.005*w or r['box'][2]>.995*w) and (geo['overlap']<.5 or (r['box'][0]+r['box'][2])/2<.12*w or (r['box'][0]+r['box'][2])/2>.88*w):reason='peripheral_obstacle_fragment'
+-            elif not geo['in_path'] and not large_near_unknown and not side_post:reason='outside_walking_path'
++            elif cfg.noaux_mode and cid==7 and (r['box'][0]<.005*w or r['box'][2]>.995*w) and (geo['overlap']<.5 or (r['box'][0]+r['box'][2])/2<(.18 if cfg.feedback2 else .12)*w or (r['box'][0]+r['box'][2])/2>(.82 if cfg.feedback2 else .88)*w):reason='peripheral_obstacle_fragment'
++            elif not geo['in_path'] and not large_near_unknown and not side_post and not fast_frontal:reason='outside_walking_path'
+             elif cid in (7,8) and road and ctx.get('user_surface')==1:reason='roadside_obstacle'
+             elif cid in (4,5,6) and road and (stationary or not on_road) and not (distance<2.5 and r['growth']>.4):reason='road_traffic'
+             elif cid==0 and r.get('body_person_fraction',0)<.08 and r.get('body_flat_fraction',0)>.65:reason='unconfirmed_person_on_ground'
+@@ -205,10 +259,12 @@
+             elif cid in (7,8) and r['speed']>.35:reason='unstable_object_geometry'
+             else:
+                 # Lateral entry and approach share all semantic/path/range gates.
+-                if large_near_unknown:trigger='large_near_obstruction_unknown_path'
++                if fast_frontal:trigger='fast_frontal_approach'
++                elif large_near_unknown:trigger='large_near_obstruction_unknown_path'
+                 elif side_post:trigger='near_side_obstacle'
+                 elif inward>=cfg.entry_speed and r['bh']>=.20 and r['camera_ok']:trigger='sudden_entry'
+                 elif r['growth']>=cfg.growth_per_s:trigger='approach'
++                elif recent_two_wheel_approach:trigger='approach_recent_expansion'
+                 elif distance<3.5 and ctx['walk_mps']>.4 and r['growth']>-.12:trigger='near_obstruction'
+                 else:reason='no_approach_evidence'
+             if trigger:
+@@ -220,7 +276,7 @@
+                     # disappeared; detector fusion already removes duplicates
+                     # within a frame. Keep all aliases alive after an ID split.
+                     duplicate=next((e for e in self.memory
+-                        if not owner_visible(e)
++                        if (cfg.feedback2 or not owner_visible(e))
+                         and not separate_post_and_vehicle(e,r,h)
+                         and compatible(cid,e['class_id'])
+                         and same_encounter(e,r)),None)
+@@ -237,7 +293,8 @@
+                             ground_range_estimate_m=None if noaux_large_post else distance,range_is_metric_measurement=False,
+                             near_evidence='apparent_size_unknown_path' if noaux_large_post else 'near_side_expansion' if side_post else 'repeated_post_expansion' if temporal_post else 'projection',
+                             priority='urgent' if trigger=='sudden_entry' else 'normal')
+-                        events.append(e);self.memory.append(dict(box=r['box'],identity_box=r.get('identity_box'),last=t,warned_at=t,track_id=tid,class_id=cid,semantic_kind=r.get('semantic_kind'),aliases=[tid]))
++                        distinct=[d['track_id'] for d in f['detections'] if d['track_id']!=tid and not same_object(d['box'],r['box']) and not (d['class_id']==cid==7 and same_vertical_object(d['box'],r['box']))]
++                        events.append(e);self.memory.append(dict(box=r['box'],identity_box=r.get('identity_box'),last=t,warned_at=t,track_id=tid,class_id=cid,semantic_kind=r.get('semantic_kind'),aliases=[tid],distinct_ids=distinct))
+             else:s['since']=None
+             if s['fired'] and identity_valid:
+                 for e in self.memory:
+@@ -253,6 +310,6 @@
+                         # box continues to follow local image motion instead.
+             debug.append(dict(track_id=tid,**{'class':r['class']},class_id=cid,box=r['box'],reason=reason,
+                               observations=r['n'],history_span_s=r['span'],observation_gap_s=r['gap'],history_ready=bool(observed),
+-                              noaux_large_post=bool(noaux_large_post),temporal_post=bool(temporal_post),side_post=bool(side_post),median_confidence=r.get('median_confidence'),width_growth=r['width_growth'],growth=r['growth'],raw_area_growth=raw_area_growth,height_growth=r['height_growth'],inward_speed=float(inward),raw_speed=r['raw_speed'],residual_speed=r['speed'],vx=r['vx'],vy=r['vy'],confidence=r['confidence'],source=r.get('source','custom'),
++                              fast_frontal=bool(fast_frontal),noaux_large_post=bool(noaux_large_post),temporal_post=bool(temporal_post),side_post=bool(side_post),median_confidence=r.get('median_confidence'),width_growth=r['width_growth'],growth=r['growth'],raw_area_growth=raw_area_growth,height_growth=r['height_growth'],inward_speed=float(inward),raw_speed=r['raw_speed'],residual_speed=r['speed'],vx=r['vx'],vy=r['vy'],confidence=r['confidence'],source=r.get('source','custom'),
+                               road_fraction=road_fraction,sidewalk_fraction=sidewalk_fraction,**geo))
+         return events,debug
+--- v9/trigger/single_model.py
++++ v10/trigger/single_model.py
+@@ -17,6 +17,8 @@
+ from vision_features import color_features,image_quality
+ 
+ def noaux_config(camera_mode='egocentric',**kwargs):
++    defaults=dict(feedback2=True,min_lookahead_m=5.0,max_lookahead_m=5.0,compact_obstacle_height=.18)
++    defaults.update(kwargs);kwargs=defaults
+     return HazardConfig(suppress_wearer=camera_mode=='egocentric',noaux_mode=True,**kwargs)
+ 
+ def team_candidates(f,suppress_wearer=True):
+@@ -33,8 +35,10 @@
+         if suppress_wearer:
+             if cid==0 and ((y2>.92*h and x2-x1>.4*w and (y2-y1)/max(1,x2-x1)<1.2) or
+                           (y2>=.90*h and y1>.52*h and (x1<.03*w or x2>.97*w))):d['veto']='wearer_body_fragment'
+-            if cid in (1,2,3,4,5,6) and y2>.97*h and y1>.45*h and x2-x1>.30*w:
++            if cid in (1,2,3,4,5,6) and y2>.97*h and y1>.50*h:
+                 d['wearer_equipment_candidate']=True
++            if cid==7 and y2>.97*h and y1>.45*h:
++                d['bottom_obstacle_fragment']=True
+         # A high-scoring upper pole fragment must not erase the model's
+         # lower-scoring full-height detection. Merge measured extents only;
+         # this is still one observation from the current source frame.
+@@ -54,7 +58,41 @@
+         # Family-level duplicate boxes, never absorb a separate pole/person.
+         if cid in (1,2,3) and any(x['class_id'] in (1,2,3) and iou(b,x['box'])>.65 for x in out):continue
+         out.append(d)
+-    return out
++    # Whole/part boxes from the same model can have different class IDs and
++    # different confidences. Keep a single measured extent, not extra evidence.
++    merged=[]
++    for d in sorted(out,key=lambda x:(x['box'][2]-x['box'][0])*(x['box'][3]-x['box'][1]),reverse=True):
++        b=np.asarray(d['box']);sz=b[2:]-b[:2];discard=False
++        for x in merged:
++            a=np.asarray(x['box']);sa=a[2:]-a[:2]
++            inter=np.maximum(0,np.minimum(a[2:],b[2:])-np.maximum(a[:2],b[:2]))
++            cover=inter.prod()/max(1.,min(sa.prod(),sz.prod()))
++            family=d['class_id'] in (1,2,3) and x['class_id'] in (1,2,3)
++            same_person=d['class_id']==x['class_id']==0
++            whole_part=(family or same_person) and cover>.85 and abs(a[3]-b[3])<.25*max(sa[1],sz[1])
++            # Front wheel and frame can be returned as adjacent partial bicycle
++            # boxes. Require shared vertical extent, an overlap, and a narrow part.
++            bicycle_parts=(d['class_id']==x['class_id']==1 and inter[0]>.15*min(sa[0],sz[0])
++                and inter[1]>.75*min(sa[1],sz[1]) and min(sa[0],sz[0])<.65*max(sa[0],sz[0])
++                and abs(a[3]-b[3])<.25*max(sa[1],sz[1]))
++            if whole_part or bicycle_parts:
++                x.setdefault('component_boxes',[x['box']]);x['component_boxes'].append(d['box'])
++                x['box']=np.r_[np.minimum(a[:2],b[:2]),np.maximum(a[2:],b[2:])].tolist()
++                x['confidence']=max(x['confidence'],d['confidence']);discard=True;break
++        if not discard:merged.append(d)
++    # A full upright person hypothesis takes precedence over an almost identical
++    # two-wheel box. A bicycle extending below/around a rider is not removed.
++    for d in merged:
++        if d['class_id'] not in (1,2,3):continue
++        b=np.asarray(d['box']);sz=b[2:]-b[:2]
++        for p in merged:
++            if p['class_id']!=0 or p['confidence']<.4:continue
++            a=np.asarray(p['box']);sa=a[2:]-a[:2]
++            if sa[1]/max(sa[0],1)<1.3:continue
++            cover=np.maximum(0,np.minimum(a[2:],b[2:])-np.maximum(a[:2],b[:2])).prod()/max(1.,sz.prod())
++            if cover>.8 and sa[1]>.8*sz[1] and sa[0]>.6*sz[0] and abs(a[3]-b[3])<.25*max(sa[1],sz[1]):
++                d['veto']='overlapping_person_hypothesis';break
++    return merged
+ 
+ class SingleModelCore:
+     def __init__(self,config=None,light_config=None):
+--- v9/live_colab.py
++++ v10/live_colab.py
+@@ -15,7 +15,7 @@
+ 
+ ROOT=Path(__file__).resolve().parent
+ sys.path.insert(0,str(ROOT/'trigger'))
+-RUNTIME_VERSION='team-pt-only-3.0'
++RUNTIME_VERSION='team-pt-only-4.0'
+ 
+ 
+ def live_policy_config(camera_mode):
+--- v9/test_noaux_v9.py
++++ v10/test_noaux_v9.py
+@@ -48,7 +48,8 @@
+     for growing in (False,True):
+         c=SingleModelCore(noaux_config('fixed'));events=[]
+         for i in range(6):
+-            half=10+(i*1.5 if growing else 0)
++            # v10 requires a larger apparent pole width for the range exception.
++            half=26+(i*1.5 if growing else 0)
+             d=detection([320-half,0,320+half,320],7,.28)
+             es,debug=c.step_observations(frame(i*.2,[d]));events+=es
+             if i<3:assert not events
+--- v9/validation/replay_fresh.py
++++ v10/validation/replay_fresh.py
+@@ -1,25 +1,31 @@
+ """Final core over fresh team-PT/motion observations and image-only optical flow."""
+-import sys,json,argparse,hashlib
++import sys,json,argparse,hashlib,os
+ from pathlib import Path
+ import numpy as np,cv2
+ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'trigger'))
+ from single_model import SingleModelCore
+ 
+-def run(source,out,flow_root):
++def run(source,out,flow_root,keys=None):
+     for p in source.glob('*/*/observations.jsonl'):
+         if not (p.parent/'run.json').exists():continue
+         split,name=p.parent.parent.name,p.parent.name
++        if keys and f'{split}/{name}' not in keys:continue
+         dest=out/split/name;dest.mkdir(parents=True,exist_ok=True)
+         core=SingleModelCore();events=[]
+-        with (dest/'debug.jsonl').open('w') as output:
+-            for f in map(json.loads,p.open()):
+-                assert all(d.get('source') in ('custom','custom_crop') for d in f['detections'])
+-                fp=flow_root/split/name/'flow'/f"{f['frame']:06d}.npz"
+-                if not fp.exists() and f['frame']!=1:raise FileNotFoundError(str(fp))
+-                dense=np.load(fp)['backflow'].astype(np.float32) if fp.exists() else None
+-                es,d=core.step_observations(f,dense);events+=es;output.write(json.dumps(d)+'\n')
++        lines=[]
++        for f in map(json.loads,p.open()):
++            assert all(d.get('source') in ('custom','custom_crop') for d in f['detections'])
++            fp=flow_root/split/name/'flow'/f"{f['frame']:06d}.npz"
++            if not fp.exists() and f['frame']!=1:raise FileNotFoundError(str(fp))
++            dense=np.load(fp)['backflow'].astype(np.float32) if fp.exists() else None
++            es,d=core.step_observations(f,dense);events+=es;lines.append(json.dumps(d)+'\n')
++        temp=dest/'debug.jsonl.tmp'
++        with temp.open('w') as output:
++            output.write(''.join(lines));output.flush();os.fsync(output.fileno())
++        temp.replace(dest/'debug.jsonl')
+         (dest/'events.json').write_text(json.dumps(events,ensure_ascii=False,indent=2))
+-        print(name,len(events),flush=True)
++        (dest/'replay_integrity.json').write_text(json.dumps(dict(frames=len(lines),source_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),debug_sha256=hashlib.sha256((dest/'debug.jsonl').read_bytes()).hexdigest())))
++        print(name,len(events),'frames',len(lines),flush=True)
+ if __name__=='__main__':
+-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--flow-root',type=Path,required=True);a=p.parse_args()
+-    cv2.setNumThreads(1);run(a.source,a.out,a.flow_root)
++    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--flow-root',type=Path,required=True);p.add_argument('--keys',nargs='*');a=p.parse_args()
++    cv2.setNumThreads(1);run(a.source,a.out,a.flow_root,a.keys)

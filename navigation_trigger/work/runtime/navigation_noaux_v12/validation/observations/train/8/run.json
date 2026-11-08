@@ -1,0 +1,15 @@
+{
+  "source_sha256": "c546292356cb1bdf1a5c10aefda08141b02baec8b0175ee037bc584fbd2f47de",
+  "fps": 29.970246959910277,
+  "stride": 6,
+  "frames": 291,
+  "elapsed_wall_s": 88.58083303499734,
+  "device": "cpu",
+  "imgsz": 960,
+  "crop": true,
+  "fresh_full_inference": true,
+  "timing_includes_flow_cache_writes": true,
+  "real_gpu_measured": false,
+  "end_to_end_measured": false,
+  "source": "unchanged navigation_noaux_v8 with flow-cache recording wrapper"
+}

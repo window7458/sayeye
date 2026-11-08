@@ -1,0 +1,4262 @@
+[
+  {
+    "track_id": 1,
+    "start_s": 0.0,
+    "end_s": 1.199983603799186,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 0.9999863364993217,
+    "sample_frame": 31,
+    "sample_box": [
+      1571.034423828125,
+      299.212890625,
+      1920.0,
+      549.1939697265625
+    ],
+    "sample_confidence": 0.9050608277320862,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.2874,
+      "lateral_speed_proxy": 6.7497,
+      "residual_speed_proxy": 6.7501,
+      "walk_speed_estimate": 0.6178,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0345,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 2,
+    "start_s": 0.0,
+    "end_s": 0.19999726729986433,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 0.0,
+    "sample_frame": 1,
+    "sample_box": [
+      1769.126708984375,
+      109.70675659179688,
+      1920.0,
+      321.05487060546875
+    ],
+    "sample_confidence": 0.8293448090553284,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7665079.0453,
+      "walk_speed_estimate": 1.2,
+      "walk_valid": false,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 14,
+    "start_s": 1.3999808710990502,
+    "end_s": 3.599950811397558,
+    "state": "unknown",
+    "observations": 12,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 3.1999562767978293,
+    "sample_frame": 97,
+    "sample_box": [
+      1378.826416015625,
+      385.82171630859375,
+      1919.359130859375,
+      619.1397094726562
+    ],
+    "sample_confidence": 0.806189775466919,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0743,
+      "lateral_speed_proxy": 6.2944,
+      "residual_speed_proxy": 6.2952,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0083,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 15,
+    "start_s": 2.7999617421981005,
+    "end_s": 2.7999617421981005,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 2.7999617421981005,
+    "sample_frame": 85,
+    "sample_box": [
+      1009.0,
+      375.0281677246094,
+      1544.5985107421875,
+      540.9494018554688
+    ],
+    "sample_confidence": 0.7493817806243896,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9763668.939,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 17,
+    "start_s": 3.9999453459972867,
+    "end_s": 4.399939880597015,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 4.399939880597015,
+    "sample_frame": 133,
+    "sample_box": [
+      1464.0599670410156,
+      386.5309753417969,
+      1498.5228271484375,
+      434.3448791503906
+    ],
+    "sample_confidence": 0.31501805782318115,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": -41.5057,
+      "lateral_speed_proxy": 0.0176,
+      "residual_speed_proxy": 1.1319,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": -1.3011,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 19,
+    "start_s": 4.799934415196744,
+    "end_s": 6.5999098208955225,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 5.599923484396201,
+    "sample_frame": 169,
+    "sample_box": [
+      1694.447265625,
+      371.0222473144531,
+      1852.27685546875,
+      420.2768249511719
+    ],
+    "sample_confidence": 0.8245276212692261,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 12.9372,
+      "lateral_speed_proxy": 2.4101,
+      "residual_speed_proxy": 2.4449,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.3064,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 20,
+    "start_s": 5.799920751696066,
+    "end_s": 6.5999098208955225,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 5.799920751696066,
+    "sample_frame": 175,
+    "sample_box": [
+      0.2027587890625,
+      328.5904541015625,
+      281.40374755859375,
+      646.0477294921875
+    ],
+    "sample_confidence": 0.8994163274765015,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 5103048.9001,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 21,
+    "start_s": 6.5999098208955225,
+    "end_s": 7.39989889009498,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 6.799907088195387,
+    "sample_frame": 205,
+    "sample_box": [
+      1168.107177734375,
+      361.49603271484375,
+      1764.858154296875,
+      646.8280029296875
+    ],
+    "sample_confidence": 0.9260606169700623,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.7967,
+      "lateral_speed_proxy": 7.1792,
+      "residual_speed_proxy": 7.1795,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": -0.1093,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 19,
+    "start_s": 7.199901622795116,
+    "end_s": 7.599896157394844,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 7.39989889009498,
+    "sample_frame": 223,
+    "sample_box": [
+      1417.3292236328125,
+      386.84851837158203,
+      1494.7979736328125,
+      432.88983154296875
+    ],
+    "sample_confidence": 0.7359712719917297,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -9.4172,
+      "lateral_speed_proxy": 0.4299,
+      "residual_speed_proxy": 0.4304,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": -0.2085,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 17,
+    "start_s": 7.39989889009498,
+    "end_s": 7.39989889009498,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 7.39989889009498,
+    "sample_frame": 223,
+    "sample_box": [
+      1357.52783203125,
+      422.7729187011719,
+      1387.747314453125,
+      474.0104522705078
+    ],
+    "sample_confidence": 0.37713712453842163,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 23186127.7708,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 22,
+    "start_s": 7.39989889009498,
+    "end_s": 8.199887959294438,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 7.799893424694709,
+    "sample_frame": 235,
+    "sample_box": [
+      1325.951904296875,
+      385.1914176940918,
+      1444.5873413085938,
+      430.2240905761719
+    ],
+    "sample_confidence": 0.7973001599311829,
+    "sample_reason": "too_small_for_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": 12.7784,
+      "lateral_speed_proxy": 2.287,
+      "residual_speed_proxy": 2.3075,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.2767,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 27,
+    "start_s": 11.799838770691995,
+    "end_s": 11.799838770691995,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 11.799838770691995,
+    "sample_frame": 355,
+    "sample_box": [
+      1393.3562622070312,
+      460.0618591308594,
+      1424.9093017578125,
+      502.3298645019531
+    ],
+    "sample_confidence": 0.23334601521492004,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 28106365.3127,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 27,
+    "start_s": 12.799825107191317,
+    "end_s": 12.799825107191317,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 12.799825107191317,
+    "sample_frame": 385,
+    "sample_box": [
+      1385.2021789550781,
+      481.81011962890625,
+      1420.1776428222656,
+      527.04150390625
+    ],
+    "sample_confidence": 0.2384408861398697,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 26264948.9725,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 27,
+    "start_s": 14.999795047489824,
+    "end_s": 15.399789582089554,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 15.199792314789688,
+    "sample_frame": 457,
+    "sample_box": [
+      1401.7596435546875,
+      452.0104675292969,
+      1435.2533874511719,
+      509.1881103515625
+    ],
+    "sample_confidence": 0.4816824197769165,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.9519,
+      "lateral_speed_proxy": 0.1067,
+      "residual_speed_proxy": 0.2789,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": -0.0357,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 31,
+    "start_s": 14.999795047489824,
+    "end_s": 16.59977318588874,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 16.59977318588874,
+    "sample_frame": 499,
+    "sample_box": [
+      1699.236083984375,
+      397.7132568359375,
+      1826.644287109375,
+      449.719482421875
+    ],
+    "sample_confidence": 0.882678747177124,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 4.1676,
+      "lateral_speed_proxy": 3.5489,
+      "residual_speed_proxy": 3.5489,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.1042,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 27,
+    "start_s": 16.59977318588874,
+    "end_s": 16.999767720488467,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 16.799770453188604,
+    "sample_frame": 505,
+    "sample_box": [
+      1409.1676635742188,
+      436.7354202270508,
+      1442.7745971679688,
+      482.42018127441406
+    ],
+    "sample_confidence": 0.36791351437568665,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 4.1348,
+      "lateral_speed_proxy": 0.1111,
+      "residual_speed_proxy": 0.1846,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.1238,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 31,
+    "start_s": 16.799770453188604,
+    "end_s": 18.999740393487112,
+    "state": "moving",
+    "observations": 12,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 17.399762255088195,
+    "sample_frame": 523,
+    "sample_box": [
+      1621.02001953125,
+      395.6396484375,
+      1737.5849609375,
+      445.661376953125
+    ],
+    "sample_confidence": 0.8964449167251587,
+    "sample_reason": "faster_lateral_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": -1.8504,
+      "lateral_speed_proxy": 2.9121,
+      "residual_speed_proxy": 2.9121,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": -0.0445,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 35,
+    "start_s": 18.399748591587517,
+    "end_s": 20.79971579918589,
+    "state": "unknown",
+    "observations": 12,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 20.199723997286295,
+    "sample_frame": 607,
+    "sample_box": [
+      1660.2919921875,
+      315.89715576171875,
+      1739.557373046875,
+      382.186767578125
+    ],
+    "sample_confidence": 0.821832537651062,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.4027,
+      "lateral_speed_proxy": 0.0951,
+      "residual_speed_proxy": 0.0952,
+      "walk_speed_estimate": 1.2645,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0766,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 31,
+    "start_s": 20.79971579918589,
+    "end_s": 23.199683006784262,
+    "state": "unknown",
+    "observations": 10,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 22.79968847218453,
+    "sample_frame": 685,
+    "sample_box": [
+      1838.137451171875,
+      351.14605712890625,
+      1919.665283203125,
+      466.82684326171875
+    ],
+    "sample_confidence": 0.7357140183448792,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 4.605,
+      "lateral_speed_proxy": 0.6433,
+      "residual_speed_proxy": 0.6631,
+      "walk_speed_estimate": 2.2398,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.2561,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 35,
+    "start_s": 20.999713066485754,
+    "end_s": 22.599691204884667,
+    "state": "moving",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 21.199710333785617,
+    "sample_frame": 637,
+    "sample_box": [
+      1781.480712890625,
+      428.6834716796875,
+      1879.947021484375,
+      511.47845458984375
+    ],
+    "sample_confidence": 0.7255674004554749,
+    "sample_reason": "faster_than_walking_approach",
+    "sample_evidence": {
+      "closing_speed_proxy": 5.0989,
+      "lateral_speed_proxy": 0.8427,
+      "residual_speed_proxy": 0.8709,
+      "walk_speed_estimate": 1.9194,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.203,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 44,
+    "start_s": 22.79968847218453,
+    "end_s": 23.199683006784262,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 23.199683006784262,
+    "sample_frame": 697,
+    "sample_box": [
+      1645.9415283203125,
+      436.3550109863281,
+      1688.8123168945312,
+      492.46234130859375
+    ],
+    "sample_confidence": 0.47102877497673035,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.2774,
+      "lateral_speed_proxy": 0.4139,
+      "residual_speed_proxy": 0.4247,
+      "walk_speed_estimate": 2.2398,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0102,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 35,
+    "start_s": 23.199683006784262,
+    "end_s": 23.799674808683854,
+    "state": "unknown",
+    "observations": 4,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 23.199683006784262,
+    "sample_frame": 697,
+    "sample_box": [
+      1858.2861328125,
+      378.68701171875,
+      1919.76416015625,
+      509.3409423828125
+    ],
+    "sample_confidence": 0.5091013312339783,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 12399167.7232,
+      "walk_speed_estimate": 2.2398,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 44,
+    "start_s": 23.799674808683854,
+    "end_s": 23.999672075983717,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 23.799674808683854,
+    "sample_frame": 715,
+    "sample_box": [
+      1701.9898376464844,
+      401.3163757324219,
+      1752.5927124023438,
+      476.278076171875
+    ],
+    "sample_confidence": 0.3597842752933502,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 15848093.0,
+      "walk_speed_estimate": 2.4448,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 46,
+    "start_s": 23.799674808683854,
+    "end_s": 23.799674808683854,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 23.799674808683854,
+    "sample_frame": 715,
+    "sample_box": [
+      1893.5716552734375,
+      364.42486572265625,
+      1920.0,
+      529.8656005859375
+    ],
+    "sample_confidence": 0.21204617619514465,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7180819.1676,
+      "walk_speed_estimate": 2.4448,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 47,
+    "start_s": 24.799661145183176,
+    "end_s": 25.199655679782904,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 25.199655679782904,
+    "sample_frame": 757,
+    "sample_box": [
+      1845.240234375,
+      399.2220458984375,
+      1920.0,
+      603.7217407226562
+    ],
+    "sample_confidence": 0.8662433624267578,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 4.8946,
+      "lateral_speed_proxy": 0.4685,
+      "residual_speed_proxy": 0.5727,
+      "walk_speed_estimate": 2.5863,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.4812,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 44,
+    "start_s": 25.399652947082767,
+    "end_s": 25.399652947082767,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 25.399652947082767,
+    "sample_frame": 763,
+    "sample_box": [
+      1828.6192932128906,
+      389.6171569824219,
+      1884.9788208007812,
+      467.7865905761719
+    ],
+    "sample_confidence": 0.39648810029029846,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 15197756.2761,
+      "walk_speed_estimate": 2.5738,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 25.7996474816825,
+    "end_s": 25.7996474816825,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 25.7996474816825,
+    "sample_frame": 775,
+    "sample_box": [
+      1544.896728515625,
+      411.5740966796875,
+      1605.862060546875,
+      563.4588012695312
+    ],
+    "sample_confidence": 0.5352137088775635,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7821722.4256,
+      "walk_speed_estimate": 2.6006,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 50,
+    "start_s": 25.7996474816825,
+    "end_s": 25.7996474816825,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 25.7996474816825,
+    "sample_frame": 775,
+    "sample_box": [
+      1684.8155212402344,
+      410.0711975097656,
+      1723.7263793945312,
+      449.18310546875
+    ],
+    "sample_confidence": 0.22990968823432922,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 41419610.6643,
+      "walk_speed_estimate": 2.6006,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 26.79963381818182,
+    "end_s": 26.999631085481685,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 26.79963381818182,
+    "sample_frame": 805,
+    "sample_box": [
+      1633.534423828125,
+      359.55975341796875,
+      1693.278564453125,
+      508.28973388671875
+    ],
+    "sample_confidence": 0.22611021995544434,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7987629.6377,
+      "walk_speed_estimate": 2.5436,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 27.999617421981004,
+    "end_s": 28.399611956580735,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 28.399611956580735,
+    "sample_frame": 853,
+    "sample_box": [
+      1592.3826904296875,
+      281.89544677734375,
+      1662.2471923828125,
+      429.17425537109375
+    ],
+    "sample_confidence": 0.257364422082901,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.7206,
+      "lateral_speed_proxy": 0.0516,
+      "residual_speed_proxy": 0.0518,
+      "walk_speed_estimate": 2.6396,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0696,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 29.59959556037992,
+    "end_s": 29.59959556037992,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 29.59959556037992,
+    "sample_frame": 889,
+    "sample_box": [
+      1608.712158203125,
+      185.88665771484375,
+      1683.180419921875,
+      340.700927734375
+    ],
+    "sample_confidence": 0.34068620204925537,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7673711.2144,
+      "walk_speed_estimate": 2.783,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 30.399584629579376,
+    "end_s": 30.399584629579376,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 30.399584629579376,
+    "sample_frame": 913,
+    "sample_box": [
+      1541.281494140625,
+      331.8765869140625,
+      1602.177978515625,
+      466.56640625
+    ],
+    "sample_confidence": 0.269042044878006,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 8820265.7473,
+      "walk_speed_estimate": 2.6588,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 30.99957643147897,
+    "end_s": 31.3995709660787,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 30.99957643147897,
+    "sample_frame": 931,
+    "sample_box": [
+      1446.83056640625,
+      354.405517578125,
+      1520.37109375,
+      488.871337890625
+    ],
+    "sample_confidence": 0.29729729890823364,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 8834958.9304,
+      "walk_speed_estimate": 2.8812,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 58,
+    "start_s": 31.3995709660787,
+    "end_s": 31.799565500678426,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 31.3995709660787,
+    "sample_frame": 943,
+    "sample_box": [
+      1732.16357421875,
+      360.56719970703125,
+      1815.00244140625,
+      449.4952392578125
+    ],
+    "sample_confidence": 0.2669377028942108,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 13359116.0449,
+      "walk_speed_estimate": 2.366,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 58,
+    "start_s": 32.39955730257802,
+    "end_s": 32.999549104477616,
+    "state": "unknown",
+    "observations": 4,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 32.999549104477616,
+    "sample_frame": 991,
+    "sample_box": [
+      1561.22412109375,
+      312.5533447265625,
+      1620.845703125,
+      407.658935546875
+    ],
+    "sample_confidence": 0.3283080458641052,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.169,
+      "lateral_speed_proxy": 0.9623,
+      "residual_speed_proxy": 0.969,
+      "walk_speed_estimate": 3.0098,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0105,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 49,
+    "start_s": 32.59955456987788,
+    "end_s": 32.999549104477616,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 32.59955456987788,
+    "sample_frame": 979,
+    "sample_box": [
+      1276.607177734375,
+      213.7056884765625,
+      1328.331787109375,
+      343.86090087890625
+    ],
+    "sample_confidence": 0.33469295501708984,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9127563.7608,
+      "walk_speed_estimate": 3.0461,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 61,
+    "start_s": 33.19954637177748,
+    "end_s": 33.59954090637721,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 33.59954090637721,
+    "sample_frame": 1009,
+    "sample_box": [
+      940.91357421875,
+      234.20359802246094,
+      1003.12353515625,
+      362.85400390625
+    ],
+    "sample_confidence": 0.3695240318775177,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.8524,
+      "lateral_speed_proxy": 0.4277,
+      "residual_speed_proxy": 0.4429,
+      "walk_speed_estimate": 3.0098,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0719,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 62,
+    "start_s": 33.19954637177748,
+    "end_s": 36.39950264857531,
+    "state": "unknown",
+    "observations": 17,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 35.799510846675716,
+    "sample_frame": 1075,
+    "sample_box": [
+      1102.548583984375,
+      368.44427490234375,
+      1230.764892578125,
+      488.027587890625
+    ],
+    "sample_confidence": 0.6076434850692749,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.2363,
+      "lateral_speed_proxy": 0.1646,
+      "residual_speed_proxy": 0.1648,
+      "walk_speed_estimate": 2.6427,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0969,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 61,
+    "start_s": 35.799510846675716,
+    "end_s": 35.799510846675716,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 35.799510846675716,
+    "sample_frame": 1075,
+    "sample_box": [
+      594.296875,
+      228.50253295898438,
+      701.7763671875,
+      388.75677490234375
+    ],
+    "sample_confidence": 0.21621663868427277,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7413220.3029,
+      "walk_speed_estimate": 2.6427,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 62,
+    "start_s": 36.59949991587517,
+    "end_s": 39.99945345997286,
+    "state": "parked",
+    "observations": 18,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 38.39947532157395,
+    "sample_frame": 1153,
+    "sample_box": [
+      1464.36376953125,
+      479.8392333984375,
+      1568.14453125,
+      678.83154296875
+    ],
+    "sample_confidence": 0.760918378829956,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.5792,
+      "lateral_speed_proxy": 0.3767,
+      "residual_speed_proxy": 0.3973,
+      "walk_speed_estimate": 3.1221,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.206,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 70,
+    "start_s": 38.99946712347354,
+    "end_s": 39.39946165807327,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 39.39946165807327,
+    "sample_frame": 1183,
+    "sample_box": [
+      1060.4952392578125,
+      251.07662963867188,
+      1116.4969482421875,
+      357.7832946777344
+    ],
+    "sample_confidence": 0.4345824718475342,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 3.6694,
+      "lateral_speed_proxy": 0.6376,
+      "residual_speed_proxy": 0.6422,
+      "walk_speed_estimate": 3.245,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.2567,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 70,
+    "start_s": 40.39944799457259,
+    "end_s": 40.99943979647219,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 40.99943979647219,
+    "sample_frame": 1231,
+    "sample_box": [
+      977.0015869140625,
+      260.5089111328125,
+      1034.5120849609375,
+      399.258056640625
+    ],
+    "sample_confidence": 0.28373971581459045,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": 4.2946,
+      "lateral_speed_proxy": 0.4796,
+      "residual_speed_proxy": 0.492,
+      "walk_speed_estimate": 3.1094,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.3906,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 79,
+    "start_s": 42.399420667571235,
+    "end_s": 43.99939880597015,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 43.79940153867029,
+    "sample_frame": 1315,
+    "sample_box": [
+      790.7359619140625,
+      363.47235107421875,
+      864.6439208984375,
+      511.15240478515625
+    ],
+    "sample_confidence": 0.6488375663757324,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.9501,
+      "lateral_speed_proxy": 0.6953,
+      "residual_speed_proxy": 0.6971,
+      "walk_speed_estimate": 2.4715,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.092,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 80,
+    "start_s": 42.399420667571235,
+    "end_s": 42.399420667571235,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 42.399420667571235,
+    "sample_frame": 1273,
+    "sample_box": [
+      606.7276458740234,
+      317.16050720214844,
+      656.380859375,
+      432.29736328125
+    ],
+    "sample_confidence": 0.2259449064731598,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 10318155.632,
+      "walk_speed_estimate": 3.1271,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 80,
+    "start_s": 42.999412469470826,
+    "end_s": 47.19935508276798,
+    "state": "unknown",
+    "observations": 19,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 46.59936328086839,
+    "sample_frame": 1399,
+    "sample_box": [
+      430.09332275390625,
+      291.04339599609375,
+      542.7019653320312,
+      516.4899291992188
+    ],
+    "sample_confidence": 0.7105575203895569,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.2753,
+      "lateral_speed_proxy": 0.9893,
+      "residual_speed_proxy": 0.9906,
+      "walk_speed_estimate": 2.7761,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0407,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 83,
+    "start_s": 42.999412469470826,
+    "end_s": 43.39940700407056,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 43.39940700407056,
+    "sample_frame": 1303,
+    "sample_box": [
+      712.5647392272949,
+      363.6974792480469,
+      750.1896591186523,
+      383.26324462890625
+    ],
+    "sample_confidence": 0.3810969591140747,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.0445,
+      "lateral_speed_proxy": 1.501,
+      "residual_speed_proxy": 1.6633,
+      "walk_speed_estimate": 2.4715,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0192,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 91,
+    "start_s": 46.399366013568525,
+    "end_s": 46.999357815468116,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 46.399366013568525,
+    "sample_frame": 1393,
+    "sample_box": [
+      813.3265533447266,
+      359.0928649902344,
+      869.9976501464844,
+      471.14544677734375
+    ],
+    "sample_confidence": 0.2652852535247803,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 10602165.35,
+      "walk_speed_estimate": 2.8022,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 99,
+    "start_s": 47.59934961736771,
+    "end_s": 47.59934961736771,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 47.59934961736771,
+    "sample_frame": 1429,
+    "sample_box": [
+      1029.459716796875,
+      365.5398864746094,
+      1081.000244140625,
+      468.2889709472656
+    ],
+    "sample_confidence": 0.3530626893043518,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 11562146.8171,
+      "walk_speed_estimate": 2.4232,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 104,
+    "start_s": 48.1993414192673,
+    "end_s": 48.1993414192673,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 48.1993414192673,
+    "sample_frame": 1447,
+    "sample_box": [
+      1219.028076171875,
+      318.7646484375,
+      1264.2060546875,
+      429.023193359375
+    ],
+    "sample_confidence": 0.33182263374328613,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 10774675.1133,
+      "walk_speed_estimate": 2.1843,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 123,
+    "start_s": 50.799305894165535,
+    "end_s": 50.799305894165535,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 50.799305894165535,
+    "sample_frame": 1525,
+    "sample_box": [
+      1867.669189453125,
+      258.81610107421875,
+      1920.0,
+      344.14361572265625
+    ],
+    "sample_confidence": 0.19983051717281342,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 18985669.5894,
+      "walk_speed_estimate": 3.138,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 124,
+    "start_s": 50.799305894165535,
+    "end_s": 50.799305894165535,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 50.799305894165535,
+    "sample_frame": 1525,
+    "sample_box": [
+      1867.245361328125,
+      261.247314453125,
+      1920.0,
+      343.9833984375
+    ],
+    "sample_confidence": 0.24258188903331757,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 26107109.4495,
+      "walk_speed_estimate": 3.138,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 143,
+    "start_s": 54.3992567055631,
+    "end_s": 54.3992567055631,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 54.3992567055631,
+    "sample_frame": 1633,
+    "sample_box": [
+      1889.2666015625,
+      224.981689453125,
+      1920.0,
+      350.37530517578125
+    ],
+    "sample_confidence": 0.2881326973438263,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9474166.5527,
+      "walk_speed_estimate": 2.6798,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 144,
+    "start_s": 54.3992567055631,
+    "end_s": 54.3992567055631,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 54.3992567055631,
+    "sample_frame": 1633,
+    "sample_box": [
+      1894.8155517578125,
+      225.131591796875,
+      1920.0,
+      344.7293701171875
+    ],
+    "sample_confidence": 0.18887345492839813,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 13545402.1199,
+      "walk_speed_estimate": 2.6798,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 145,
+    "start_s": 54.799251240162825,
+    "end_s": 55.399243042062416,
+    "state": "unknown",
+    "observations": 4,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 55.399243042062416,
+    "sample_frame": 1663,
+    "sample_box": [
+      476.48455810546875,
+      260.4150695800781,
+      569.2380981445312,
+      493.1394958496094
+    ],
+    "sample_confidence": 0.6811990141868591,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.8803,
+      "lateral_speed_proxy": 0.1727,
+      "residual_speed_proxy": 0.1727,
+      "walk_speed_estimate": 2.7966,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.1343,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 55.59924030936228,
+    "end_s": 57.79921024966079,
+    "state": "unknown",
+    "observations": 10,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 56.19923211126188,
+    "sample_frame": 1687,
+    "sample_box": [
+      707.9376220703125,
+      257.83807373046875,
+      795.1370849609375,
+      466.477294921875
+    ],
+    "sample_confidence": 0.7441332936286926,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.1013,
+      "lateral_speed_proxy": 0.0092,
+      "residual_speed_proxy": 0.111,
+      "walk_speed_estimate": 2.7879,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0139,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 157,
+    "start_s": 57.79921024966079,
+    "end_s": 57.79921024966079,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 57.79921024966079,
+    "sample_frame": 1735,
+    "sample_box": [
+      0.07613372802734375,
+      260.29925537109375,
+      60.3883171081543,
+      396.015380859375
+    ],
+    "sample_confidence": 0.19593709707260132,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 11936680.2889,
+      "walk_speed_estimate": 2.7707,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 159,
+    "start_s": 57.99920751696065,
+    "end_s": 57.99920751696065,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 57.99920751696065,
+    "sample_frame": 1741,
+    "sample_box": [
+      251.12307739257812,
+      315.30474853515625,
+      296.4372253417969,
+      389.46319580078125
+    ],
+    "sample_confidence": 0.22582334280014038,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 21845117.5791,
+      "walk_speed_estimate": 2.8303,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 58.199204784260516,
+    "end_s": 59.19919112075984,
+    "state": "parked",
+    "observations": 6,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 58.799196586160114,
+    "sample_frame": 1765,
+    "sample_box": [
+      914.2512817382812,
+      342.81402587890625,
+      993.3820190429688,
+      523.986572265625
+    ],
+    "sample_confidence": 0.6597456336021423,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": -1.2765,
+      "lateral_speed_proxy": 0.1424,
+      "residual_speed_proxy": 0.1799,
+      "walk_speed_estimate": 3.0792,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.1516,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 162,
+    "start_s": 58.99919385345998,
+    "end_s": 58.99919385345998,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 58.99919385345998,
+    "sample_frame": 1771,
+    "sample_box": [
+      121.52070617675781,
+      320.512939453125,
+      183.4434051513672,
+      414.855224609375
+    ],
+    "sample_confidence": 0.18715618550777435,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 22895353.8323,
+      "walk_speed_estimate": 3.1528,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 59.79918292265943,
+    "end_s": 59.79918292265943,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 59.79918292265943,
+    "sample_frame": 1795,
+    "sample_box": [
+      927.687744140625,
+      366.8544921875,
+      1008.022705078125,
+      553.53759765625
+    ],
+    "sample_confidence": 0.6056787967681885,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 6363725.2927,
+      "walk_speed_estimate": 3.1688,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 60.999166526458616,
+    "end_s": 61.39916106105835,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 61.19916379375848,
+    "sample_frame": 1837,
+    "sample_box": [
+      899.9680614471436,
+      373.3844299316406,
+      965.8262557983398,
+      550.5223693847656
+    ],
+    "sample_confidence": 0.43964916467666626,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -3.1871,
+      "lateral_speed_proxy": 0.1726,
+      "residual_speed_proxy": 0.1961,
+      "walk_speed_estimate": 3.1637,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.3701,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 62.7991419321574,
+    "end_s": 62.7991419321574,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 62.7991419321574,
+    "sample_frame": 1885,
+    "sample_box": [
+      910.14404296875,
+      363.71875,
+      984.11328125,
+      539.1412353515625
+    ],
+    "sample_confidence": 0.5100982785224915,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 6772221.9168,
+      "walk_speed_estimate": 3.0226,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 63.99912553595659,
+    "end_s": 63.99912553595659,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 63.99912553595659,
+    "sample_frame": 1921,
+    "sample_box": [
+      847.63037109375,
+      394.68585205078125,
+      914.800048828125,
+      560.2369995117188
+    ],
+    "sample_confidence": 0.19850222766399384,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7176029.9957,
+      "walk_speed_estimate": 2.9051,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 148,
+    "start_s": 64.59911733785617,
+    "end_s": 65.39910640705564,
+    "state": "unknown",
+    "observations": 4,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 65.39910640705564,
+    "sample_frame": 1963,
+    "sample_box": [
+      902.717529296875,
+      349.692626953125,
+      971.0889434814453,
+      530.3887939453125
+    ],
+    "sample_confidence": 0.5287786722183228,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.0816,
+      "lateral_speed_proxy": 0.1651,
+      "residual_speed_proxy": 0.1871,
+      "walk_speed_estimate": 2.7834,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.2466,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 180,
+    "start_s": 71.99901622795116,
+    "end_s": 75.99896157394845,
+    "state": "unknown",
+    "observations": 21,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 73.79899163364993,
+    "sample_frame": 2215,
+    "sample_box": [
+      481.96527099609375,
+      341.5443420410156,
+      561.1513061523438,
+      388.7673645019531
+    ],
+    "sample_confidence": 0.708600640296936,
+    "sample_reason": "too_small_for_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": 3.1072,
+      "lateral_speed_proxy": 0.6072,
+      "residual_speed_proxy": 0.6103,
+      "walk_speed_estimate": 1.6485,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0705,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 207,
+    "start_s": 87.59880307734058,
+    "end_s": 87.59880307734058,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 87.59880307734058,
+    "sample_frame": 2629,
+    "sample_box": [
+      1371.1311950683594,
+      250.21401977539062,
+      1411.1788330078125,
+      358.1015625
+    ],
+    "sample_confidence": 0.5372856259346008,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 11011465.9209,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 211,
+    "start_s": 87.79880034464044,
+    "end_s": 87.79880034464044,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 87.79880034464044,
+    "sample_frame": 2635,
+    "sample_box": [
+      1482.0198974609375,
+      245.15977478027344,
+      1536.6759033203125,
+      366.2359619140625
+    ],
+    "sample_confidence": 0.6472101211547852,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9812003.7319,
+      "walk_speed_estimate": 0.0,
+      "walk_valid": true,
+      "wearer_stationary": true,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 211,
+    "start_s": 88.5987894138399,
+    "end_s": 89.39877848303935,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 88.99878394843962,
+    "sample_frame": 2671,
+    "sample_box": [
+      1273.92138671875,
+      184.64541625976562,
+      1320.52880859375,
+      299.5525207519531
+    ],
+    "sample_confidence": 0.630654513835907,
+    "sample_reason": "too_small_for_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.4542,
+      "lateral_speed_proxy": 1.1457,
+      "residual_speed_proxy": 1.1744,
+      "walk_speed_estimate": 1.4644,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0342,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 207,
+    "start_s": 89.79877301763908,
+    "end_s": 91.59874842333787,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 91.398751156038,
+    "sample_frame": 2743,
+    "sample_box": [
+      553.7279663085938,
+      362.9241943359375,
+      604.5077514648438,
+      471.2664794921875
+    ],
+    "sample_confidence": 0.5848758816719055,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.2958,
+      "lateral_speed_proxy": 0.8816,
+      "residual_speed_proxy": 0.8876,
+      "walk_speed_estimate": 2.7392,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.021,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 225,
+    "start_s": 91.9987429579376,
+    "end_s": 92.59873475983719,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 91.9987429579376,
+    "sample_frame": 2761,
+    "sample_box": [
+      0.0,
+      357.7305908203125,
+      56.2398681640625,
+      418.17529296875
+    ],
+    "sample_confidence": 0.401130735874176,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 26801356.321,
+      "walk_speed_estimate": 2.7392,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 207,
+    "start_s": 92.39873749253732,
+    "end_s": 93.79871836363637,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 93.79871836363637,
+    "sample_frame": 2815,
+    "sample_box": [
+      828.6637420654297,
+      374.0462188720703,
+      865.0748596191406,
+      472.7600402832031
+    ],
+    "sample_confidence": 0.668713390827179,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.6572,
+      "lateral_speed_proxy": 0.8094,
+      "residual_speed_proxy": 0.8202,
+      "walk_speed_estimate": 1.7746,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0425,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 225,
+    "start_s": 93.39872382903664,
+    "end_s": 93.5987210963365,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 93.39872382903664,
+    "sample_frame": 2803,
+    "sample_box": [
+      103.20829772949219,
+      378.35888671875,
+      238.66587829589844,
+      453.4920654296875
+    ],
+    "sample_confidence": 0.43271270394325256,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 21561712.5189,
+      "walk_speed_estimate": 2.2169,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 227,
+    "start_s": 93.39872382903664,
+    "end_s": 94.1987128982361,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 93.79871836363637,
+    "sample_frame": 2815,
+    "sample_box": [
+      133.1254425048828,
+      404.26580810546875,
+      201.37144470214844,
+      462.83416748046875
+    ],
+    "sample_confidence": 0.6376751065254211,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.0827,
+      "lateral_speed_proxy": 4.2377,
+      "residual_speed_proxy": 4.2468,
+      "walk_speed_estimate": 1.7746,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0023,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 207,
+    "start_s": 94.39871016553596,
+    "end_s": 95.798691036635,
+    "state": "unknown",
+    "observations": 8,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 94.39871016553596,
+    "sample_frame": 2833,
+    "sample_box": [
+      789.1226196289062,
+      350.45460319519043,
+      824.165771484375,
+      446.1780471801758
+    ],
+    "sample_confidence": 0.6338346600532532,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 12410752.7952,
+      "walk_speed_estimate": 1.3948,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 227,
+    "start_s": 94.39871016553596,
+    "end_s": 94.79870470013569,
+    "state": "moving",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 94.79870470013569,
+    "sample_frame": 2845,
+    "sample_box": [
+      88.15367126464844,
+      443.724365234375,
+      154.45944213867188,
+      509.0521240234375
+    ],
+    "sample_confidence": 0.7878487706184387,
+    "sample_reason": "faster_lateral_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": 3.1464,
+      "lateral_speed_proxy": 2.8075,
+      "residual_speed_proxy": 2.8165,
+      "walk_speed_estimate": 1.3948,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0988,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 207,
+    "start_s": 96.3986828385346,
+    "end_s": 96.3986828385346,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 96.3986828385346,
+    "sample_frame": 2893,
+    "sample_box": [
+      968.256103515625,
+      347.5302734375,
+      1010.94775390625,
+      447.7188720703125
+    ],
+    "sample_confidence": 0.39929822087287903,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 11857636.6594,
+      "walk_speed_estimate": 1.3948,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 230,
+    "start_s": 97.39866917503393,
+    "end_s": 98.19865824423339,
+    "state": "unknown",
+    "observations": 4,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 97.79866370963366,
+    "sample_frame": 2935,
+    "sample_box": [
+      939.34326171875,
+      250.40301513671875,
+      987.505615234375,
+      353.4053955078125
+    ],
+    "sample_confidence": 0.6550134420394897,
+    "sample_reason": "walking_speed_unavailable",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.6822,
+      "lateral_speed_proxy": 0.1019,
+      "residual_speed_proxy": 0.1025,
+      "walk_speed_estimate": 1.2,
+      "walk_valid": false,
+      "wearer_stationary": false,
+      "height_growth": 0.1811,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 230,
+    "start_s": 98.79865004613298,
+    "end_s": 99.7986363826323,
+    "state": "unknown",
+    "observations": 6,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 99.59863911533243,
+    "sample_frame": 2989,
+    "sample_box": [
+      1095.709716796875,
+      381.0360107421875,
+      1146.127197265625,
+      480.52197265625
+    ],
+    "sample_confidence": 0.6025843620300293,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": -1.153,
+      "lateral_speed_proxy": 0.4391,
+      "residual_speed_proxy": 0.4813,
+      "walk_speed_estimate": 1.719,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0752,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 234,
+    "start_s": 99.1986445807327,
+    "end_s": 100.39862818453189,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 99.7986363826323,
+    "sample_frame": 2995,
+    "sample_box": [
+      205.71517944335938,
+      382.01025390625,
+      314.4587707519531,
+      465.5855712890625
+    ],
+    "sample_confidence": 0.5923840403556824,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0132,
+      "lateral_speed_proxy": 1.4589,
+      "residual_speed_proxy": 1.5658,
+      "walk_speed_estimate": 1.719,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0005,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 230,
+    "start_s": 100.39862818453189,
+    "end_s": 102.99859265943013,
+    "state": "unknown",
+    "observations": 13,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 101.79860905563095,
+    "sample_frame": 3055,
+    "sample_box": [
+      1125.9845275878906,
+      413.66563415527344,
+      1177.4068908691406,
+      510.3941650390625
+    ],
+    "sample_confidence": 0.5851418972015381,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.4828,
+      "lateral_speed_proxy": 0.2924,
+      "residual_speed_proxy": 0.3388,
+      "walk_speed_estimate": 2.2518,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.094,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 237,
+    "start_s": 101.99860632293081,
+    "end_s": 103.79858172862959,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 102.99859265943013,
+    "sample_frame": 3091,
+    "sample_box": [
+      102.39468383789062,
+      415.7181396484375,
+      221.44253540039062,
+      511.47802734375
+    ],
+    "sample_confidence": 0.6390731334686279,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": 9.1543,
+      "lateral_speed_proxy": 0.967,
+      "residual_speed_proxy": 1.0137,
+      "walk_speed_estimate": 2.1562,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.4214,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 240,
+    "start_s": 102.99859265943013,
+    "end_s": 107.19853527272728,
+    "state": "unknown",
+    "observations": 20,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 106.99853800542742,
+    "sample_frame": 3211,
+    "sample_box": [
+      0.7247314453125,
+      357.48175048828125,
+      118.22525024414062,
+      487.44122314453125
+    ],
+    "sample_confidence": 0.8897164463996887,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.9897,
+      "lateral_speed_proxy": 0.0543,
+      "residual_speed_proxy": 0.1168,
+      "walk_speed_estimate": 1.7286,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0618,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 230,
+    "start_s": 103.19858992673,
+    "end_s": 105.99855166892809,
+    "state": "parked",
+    "observations": 15,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 104.59857079782904,
+    "sample_frame": 3139,
+    "sample_box": [
+      1233.3797607421875,
+      320.76739501953125,
+      1303.4471435546875,
+      456.9503173828125
+    ],
+    "sample_confidence": 0.6507291197776794,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.3651,
+      "lateral_speed_proxy": 0.1803,
+      "residual_speed_proxy": 0.1886,
+      "walk_speed_estimate": 1.9384,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0326,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 237,
+    "start_s": 104.39857353052918,
+    "end_s": 104.39857353052918,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 104.39857353052918,
+    "sample_frame": 3133,
+    "sample_box": [
+      0.0,
+      385.989013671875,
+      47.836143493652344,
+      491.7120361328125
+    ],
+    "sample_confidence": 0.3392057418823242,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 15323057.9517,
+      "walk_speed_estimate": 1.9987,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 244,
+    "start_s": 107.19853527272728,
+    "end_s": 107.19853527272728,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 107.19853527272728,
+    "sample_frame": 3217,
+    "sample_box": [
+      0.0,
+      222.5477294921875,
+      88.52972412109375,
+      507.6541748046875
+    ],
+    "sample_confidence": 0.19035261869430542,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7576117.7466,
+      "walk_speed_estimate": 1.8327,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 247,
+    "start_s": 108.1985216092266,
+    "end_s": 110.19849428222524,
+    "state": "unknown",
+    "observations": 11,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 109.59850248032565,
+    "sample_frame": 3289,
+    "sample_box": [
+      1109.69091796875,
+      367.2882080078125,
+      1514.8154296875,
+      599.270263671875
+    ],
+    "sample_confidence": 0.9496936798095703,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": -4.0643,
+      "lateral_speed_proxy": 4.2122,
+      "residual_speed_proxy": 4.2563,
+      "walk_speed_estimate": 1.8965,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.4533,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 248,
+    "start_s": 108.1985216092266,
+    "end_s": 108.99851067842606,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 108.7985134111262,
+    "sample_frame": 3265,
+    "sample_box": [
+      12.649568557739258,
+      341.6645812988281,
+      76.5257568359375,
+      379.9901428222656
+    ],
+    "sample_confidence": 0.8078510165214539,
+    "sample_reason": "too_small_for_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.2501,
+      "lateral_speed_proxy": 1.4899,
+      "residual_speed_proxy": 1.49,
+      "walk_speed_estimate": 2.0594,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0415,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 249,
+    "start_s": 108.59851614382633,
+    "end_s": 108.59851614382633,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 108.59851614382633,
+    "sample_frame": 3259,
+    "sample_box": [
+      577.5237884521484,
+      350.93743896484375,
+      609.2030944824219,
+      408.5823974609375
+    ],
+    "sample_confidence": 0.24012742936611176,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 20608914.1357,
+      "walk_speed_estimate": 1.9327,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 250,
+    "start_s": 109.19850794572592,
+    "end_s": 110.3984915495251,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 110.3984915495251,
+    "sample_frame": 3313,
+    "sample_box": [
+      369.4599609375,
+      294.8995361328125,
+      421.6065979003906,
+      331.3243713378906
+    ],
+    "sample_confidence": 0.8937963843345642,
+    "sample_reason": "too_small_for_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": 6.1435,
+      "lateral_speed_proxy": 2.8351,
+      "residual_speed_proxy": 2.8445,
+      "walk_speed_estimate": 1.7268,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1076,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 247,
+    "start_s": 110.3984915495251,
+    "end_s": 111.99846968792401,
+    "state": "moving",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 110.59848881682497,
+    "sample_frame": 3319,
+    "sample_box": [
+      1021.057861328125,
+      280.1624755859375,
+      1273.90087890625,
+      441.2017822265625
+    ],
+    "sample_confidence": 0.9283742904663086,
+    "sample_reason": "faster_lateral_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": -4.2368,
+      "lateral_speed_proxy": 3.0908,
+      "residual_speed_proxy": 3.1135,
+      "walk_speed_estimate": 1.7654,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.328,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 255,
+    "start_s": 110.59848881682497,
+    "end_s": 112.79845875712348,
+    "state": "unknown",
+    "observations": 12,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 110.9984833514247,
+    "sample_frame": 3331,
+    "sample_box": [
+      602.4303588867188,
+      282.2679748535156,
+      647.5023803710938,
+      317.5046081542969
+    ],
+    "sample_confidence": 0.8679712414741516,
+    "sample_reason": "too_small_for_motion",
+    "sample_evidence": {
+      "closing_speed_proxy": -1.7647,
+      "lateral_speed_proxy": 1.9643,
+      "residual_speed_proxy": 2.0005,
+      "walk_speed_estimate": 1.3749,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0299,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 257,
+    "start_s": 110.9984833514247,
+    "end_s": 110.9984833514247,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "motorcycle",
+    "class_id": 3,
+    "sample_time_s": 110.9984833514247,
+    "sample_frame": 3331,
+    "sample_box": [
+      194.88082885742188,
+      265.7139892578125,
+      268.623291015625,
+      363.453857421875
+    ],
+    "sample_confidence": 0.19766564667224884,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 13259686.3935,
+      "walk_speed_estimate": 1.3749,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 258,
+    "start_s": 111.39847788602442,
+    "end_s": 112.59846148982362,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 112.59846148982362,
+    "sample_frame": 3379,
+    "sample_box": [
+      181.8092498779297,
+      319.2685546875,
+      426.30059814453125,
+      481.33447265625
+    ],
+    "sample_confidence": 0.938096821308136,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.2519,
+      "lateral_speed_proxy": 0.3193,
+      "residual_speed_proxy": 0.3281,
+      "walk_speed_estimate": 1.911,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0975,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 257,
+    "start_s": 111.59847515332429,
+    "end_s": 114.59843416282226,
+    "state": "unknown",
+    "observations": 16,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 113.7984450936228,
+    "sample_frame": 3415,
+    "sample_box": [
+      397.47076416015625,
+      256.8986129760742,
+      497.56422424316406,
+      352.2686309814453
+    ],
+    "sample_confidence": 0.8082359433174133,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.5073,
+      "lateral_speed_proxy": 0.2613,
+      "residual_speed_proxy": 0.2614,
+      "walk_speed_estimate": 1.9298,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0233,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 247,
+    "start_s": 112.19846695522389,
+    "end_s": 116.19841230122117,
+    "state": "unknown",
+    "observations": 21,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 113.59844782632294,
+    "sample_frame": 3409,
+    "sample_box": [
+      1103.98779296875,
+      241.36309814453125,
+      1215.33935546875,
+      328.7677001953125
+    ],
+    "sample_confidence": 0.9304074048995972,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": -2.8129,
+      "lateral_speed_proxy": 1.4123,
+      "residual_speed_proxy": 1.4394,
+      "walk_speed_estimate": 1.9298,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.1182,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 261,
+    "start_s": 112.19846695522389,
+    "end_s": 113.7984450936228,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 112.99845602442335,
+    "sample_frame": 3391,
+    "sample_box": [
+      88.42819213867188,
+      314.88653564453125,
+      353.0462951660156,
+      473.33673095703125
+    ],
+    "sample_confidence": 0.9400044083595276,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.0896,
+      "lateral_speed_proxy": 0.5443,
+      "residual_speed_proxy": 0.5443,
+      "walk_speed_estimate": 1.9393,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1592,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 264,
+    "start_s": 112.39846422252376,
+    "end_s": 112.39846422252376,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 112.39846422252376,
+    "sample_frame": 3373,
+    "sample_box": [
+      1761.35791015625,
+      279.4433288574219,
+      1808.96630859375,
+      401.7048034667969
+    ],
+    "sample_confidence": 0.22062060236930847,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9716879.3669,
+      "walk_speed_estimate": 1.8875,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 258,
+    "start_s": 112.79845875712348,
+    "end_s": 116.39840956852103,
+    "state": "parked",
+    "observations": 19,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.39840956852103,
+    "sample_frame": 3493,
+    "sample_box": [
+      559.7174072265625,
+      363.2822265625,
+      862.027587890625,
+      554.9121704101562
+    ],
+    "sample_confidence": 0.9466074705123901,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.1468,
+      "lateral_speed_proxy": 0.3831,
+      "residual_speed_proxy": 0.3837,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0135,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 265,
+    "start_s": 112.79845875712348,
+    "end_s": 112.79845875712348,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 112.79845875712348,
+    "sample_frame": 3385,
+    "sample_box": [
+      449.0084228515625,
+      773.7652587890625,
+      702.2161865234375,
+      1080.0
+    ],
+    "sample_confidence": 0.24839361011981964,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 3879376.9619,
+      "walk_speed_estimate": 1.9672,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 266,
+    "start_s": 112.79845875712348,
+    "end_s": 112.79845875712348,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 112.79845875712348,
+    "sample_frame": 3385,
+    "sample_box": [
+      601.027587890625,
+      261.9066162109375,
+      780.27001953125,
+      421.1259765625
+    ],
+    "sample_confidence": 0.40285658836364746,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 13566189.4083,
+      "walk_speed_estimate": 1.9672,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 267,
+    "start_s": 112.79845875712348,
+    "end_s": 112.79845875712348,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 112.79845875712348,
+    "sample_frame": 3385,
+    "sample_box": [
+      0.0,
+      332.96490478515625,
+      66.84504699707031,
+      455.88433837890625
+    ],
+    "sample_confidence": 0.186954528093338,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 13179364.3416,
+      "walk_speed_estimate": 1.9672,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 268,
+    "start_s": 112.99845602442335,
+    "end_s": 112.99845602442335,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 112.99845602442335,
+    "sample_frame": 3391,
+    "sample_box": [
+      0.06240081787109375,
+      333.3433532714844,
+      95.49018859863281,
+      451.9636535644531
+    ],
+    "sample_confidence": 0.25557565689086914,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 13657021.5722,
+      "walk_speed_estimate": 1.9393,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 269,
+    "start_s": 112.99845602442335,
+    "end_s": 115.59842049932158,
+    "state": "unknown",
+    "observations": 14,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 114.99842869742199,
+    "sample_frame": 3451,
+    "sample_box": [
+      912.440673828125,
+      295.5025634765625,
+      977.707275390625,
+      346.8487548828125
+    ],
+    "sample_confidence": 0.9289482235908508,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 5.2515,
+      "lateral_speed_proxy": 0.461,
+      "residual_speed_proxy": 0.4723,
+      "walk_speed_estimate": 0.7956,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1296,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 270,
+    "start_s": 113.59844782632294,
+    "end_s": 113.59844782632294,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 113.59844782632294,
+    "sample_frame": 3409,
+    "sample_box": [
+      351.02509903907776,
+      261.28038024902344,
+      487.1881103515625,
+      429.0254821777344
+    ],
+    "sample_confidence": 0.8970516324043274,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9657510.004,
+      "walk_speed_estimate": 1.9298,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 271,
+    "start_s": 113.7984450936228,
+    "end_s": 113.7984450936228,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 113.7984450936228,
+    "sample_frame": 3415,
+    "sample_box": [
+      846.4559326171875,
+      247.21424102783203,
+      885.9937744140625,
+      265.9477005004883
+    ],
+    "sample_confidence": 0.24273638427257538,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 86476286.0466,
+      "walk_speed_estimate": 1.9298,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 261,
+    "start_s": 113.99844236092267,
+    "end_s": 116.39840956852103,
+    "state": "parked",
+    "observations": 13,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 114.3984368955224,
+    "sample_frame": 3433,
+    "sample_box": [
+      27.36993408203125,
+      296.7239685058594,
+      325.95867919921875,
+      471.2221374511719
+    ],
+    "sample_confidence": 0.9292119741439819,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": -0.2329,
+      "lateral_speed_proxy": 0.2216,
+      "residual_speed_proxy": 0.2331,
+      "walk_speed_estimate": 1.4207,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0195,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 268,
+    "start_s": 114.3984368955224,
+    "end_s": 114.3984368955224,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 114.3984368955224,
+    "sample_frame": 3433,
+    "sample_box": [
+      0.0,
+      313.24298095703125,
+      48.913002014160156,
+      442.68756103515625
+    ],
+    "sample_confidence": 0.19719946384429932,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 12515008.3458,
+      "walk_speed_estimate": 1.4207,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 270,
+    "start_s": 114.3984368955224,
+    "end_s": 114.3984368955224,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 114.3984368955224,
+    "sample_frame": 3433,
+    "sample_box": [
+      335.0,
+      385.48346555233,
+      562.9656829833984,
+      479.9232711791992
+    ],
+    "sample_confidence": 0.8870960474014282,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 17153783.717,
+      "walk_speed_estimate": 1.4207,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 273,
+    "start_s": 114.59843416282226,
+    "end_s": 115.19842596472185,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 114.99842869742199,
+    "sample_frame": 3451,
+    "sample_box": [
+      466.9901428222656,
+      730.861083984375,
+      745.0552978515625,
+      1080.0
+    ],
+    "sample_confidence": 0.32731449604034424,
+    "sample_reason": "height_clipped",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.3766,
+      "lateral_speed_proxy": 0.0395,
+      "residual_speed_proxy": 0.0396,
+      "walk_speed_estimate": 0.7956,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0862,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 257,
+    "start_s": 114.79843143012212,
+    "end_s": 116.39840956852103,
+    "state": "parked",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 114.79843143012212,
+    "sample_frame": 3445,
+    "sample_box": [
+      415.9027099609375,
+      282.51678466796875,
+      532.8191528320312,
+      386.03485107421875
+    ],
+    "sample_confidence": 0.8375585675239563,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.3358,
+      "lateral_speed_proxy": 0.1048,
+      "residual_speed_proxy": 0.1155,
+      "walk_speed_estimate": 1.0216,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0665,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 271,
+    "start_s": 114.79843143012212,
+    "end_s": 115.39842323202171,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 115.39842323202171,
+    "sample_frame": 3463,
+    "sample_box": [
+      986.631591796875,
+      316.969482421875,
+      1034.39501953125,
+      337.4556884765625
+    ],
+    "sample_confidence": 0.2156195044517517,
+    "sample_reason": "low_confidence",
+    "sample_evidence": {
+      "closing_speed_proxy": 9.0568,
+      "lateral_speed_proxy": 0.4383,
+      "residual_speed_proxy": 0.4613,
+      "walk_speed_estimate": 1.2198,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0892,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 267,
+    "start_s": 115.39842323202171,
+    "end_s": 115.39842323202171,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 115.39842323202171,
+    "sample_frame": 3463,
+    "sample_box": [
+      0.0,
+      305.84381103515625,
+      61.46651077270508,
+      452.99127197265625
+    ],
+    "sample_confidence": 0.21042899787425995,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 11009364.2777,
+      "walk_speed_estimate": 1.2198,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 275,
+    "start_s": 115.59842049932158,
+    "end_s": 115.59842049932158,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 115.59842049932158,
+    "sample_frame": 3469,
+    "sample_box": [
+      1156.2002563476562,
+      307.11544036865234,
+      1194.7762451171875,
+      330.2655487060547
+    ],
+    "sample_confidence": 0.29010215401649475,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 69978074.2444,
+      "walk_speed_estimate": 1.0915,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 269,
+    "start_s": 115.79841776662144,
+    "end_s": 115.9984150339213,
+    "state": "moving",
+    "observations": 2,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 115.9984150339213,
+    "sample_frame": 3481,
+    "sample_box": [
+      1134.0592041015625,
+      323.72607421875,
+      1211.0147705078125,
+      385.86761474609375
+    ],
+    "sample_confidence": 0.8892159461975098,
+    "sample_reason": "faster_than_walking_approach",
+    "sample_evidence": {
+      "closing_speed_proxy": 7.1326,
+      "lateral_speed_proxy": 0.0686,
+      "residual_speed_proxy": 0.0852,
+      "walk_speed_estimate": 0.8501,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.2131,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 268,
+    "start_s": 116.19841230122117,
+    "end_s": 116.19841230122117,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 116.19841230122117,
+    "sample_frame": 3487,
+    "sample_box": [
+      51.09649658203125,
+      178.84490966796875,
+      256.15020751953125,
+      423.18365478515625
+    ],
+    "sample_confidence": 0.3708508610725403,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 8840186.1889,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 275,
+    "start_s": 116.19841230122117,
+    "end_s": 116.19841230122117,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.19841230122117,
+    "sample_frame": 3487,
+    "sample_box": [
+      1182.72265625,
+      327.223876953125,
+      1241.76904296875,
+      345.64013671875
+    ],
+    "sample_confidence": 0.19048789143562317,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 87965744.4355,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 276,
+    "start_s": 116.19841230122117,
+    "end_s": 116.99840137042062,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.79840410312076,
+    "sample_frame": 3505,
+    "sample_box": [
+      1516.41748046875,
+      332.6507568359375,
+      1626.486083984375,
+      405.40380859375
+    ],
+    "sample_confidence": 0.9014699459075928,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -3.0033,
+      "lateral_speed_proxy": 0.6344,
+      "residual_speed_proxy": 0.6502,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.105,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 277,
+    "start_s": 116.39840956852103,
+    "end_s": 116.79840410312076,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.79840410312076,
+    "sample_frame": 3505,
+    "sample_box": [
+      1639.431640625,
+      327.6884765625,
+      1738.12353515625,
+      396.71063232421875
+    ],
+    "sample_confidence": 0.8688158392906189,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": -7.0124,
+      "lateral_speed_proxy": 1.0784,
+      "residual_speed_proxy": 1.0795,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.2327,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 257,
+    "start_s": 116.5984068358209,
+    "end_s": 118.19838497421982,
+    "state": "unknown",
+    "observations": 9,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 117.39839590502037,
+    "sample_frame": 3523,
+    "sample_box": [
+      740.987060546875,
+      333.5650682449341,
+      873.9161987304688,
+      441.1484909057617
+    ],
+    "sample_confidence": 0.8457431197166443,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.5164,
+      "lateral_speed_proxy": 0.149,
+      "residual_speed_proxy": 0.17,
+      "walk_speed_estimate": 1.1078,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0267,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 258,
+    "start_s": 116.5984068358209,
+    "end_s": 117.39839590502037,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.79840410312076,
+    "sample_frame": 3505,
+    "sample_box": [
+      686.717041015625,
+      334.2633056640625,
+      996.364990234375,
+      532.19384765625
+    ],
+    "sample_confidence": 0.9339331388473511,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.1574,
+      "lateral_speed_proxy": 0.1774,
+      "residual_speed_proxy": 0.1786,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1101,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 261,
+    "start_s": 116.5984068358209,
+    "end_s": 118.99837404341928,
+    "state": "unknown",
+    "observations": 13,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.99840137042062,
+    "sample_frame": 3511,
+    "sample_box": [
+      348.08477783203125,
+      335.751220703125,
+      669.375732421875,
+      525.3756103515625
+    ],
+    "sample_confidence": 0.9315873980522156,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.042,
+      "lateral_speed_proxy": 1.1186,
+      "residual_speed_proxy": 1.1226,
+      "walk_speed_estimate": 1.0934,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.095,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 267,
+    "start_s": 116.5984068358209,
+    "end_s": 116.99840137042062,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 116.5984068358209,
+    "sample_frame": 3499,
+    "sample_box": [
+      324.19512939453125,
+      202.6507568359375,
+      513.1549682617188,
+      432.72979736328125
+    ],
+    "sample_confidence": 0.44665223360061646,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9388078.0929,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 278,
+    "start_s": 116.5984068358209,
+    "end_s": 116.79840410312076,
+    "state": "unknown",
+    "observations": 2,
+    "class_name": "motorcycle",
+    "class_id": 3,
+    "sample_time_s": 116.5984068358209,
+    "sample_frame": 3499,
+    "sample_box": [
+      5.375457763671875,
+      219.83070373535156,
+      170.26844787597656,
+      432.3123779296875
+    ],
+    "sample_confidence": 0.19173717498779297,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 6099349.5317,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 281,
+    "start_s": 116.5984068358209,
+    "end_s": 116.5984068358209,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 116.5984068358209,
+    "sample_frame": 3499,
+    "sample_box": [
+      1442.083251953125,
+      305.5606689453125,
+      1515.707275390625,
+      327.70159912109375
+    ],
+    "sample_confidence": 0.3680895268917084,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 73167657.6882,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 268,
+    "start_s": 116.79840410312076,
+    "end_s": 116.79840410312076,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "other_vehicle",
+    "class_id": 6,
+    "sample_time_s": 116.79840410312076,
+    "sample_frame": 3505,
+    "sample_box": [
+      331.314697265625,
+      201.8126983642578,
+      524.0338134765625,
+      441.08233642578125
+    ],
+    "sample_confidence": 0.4976280629634857,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9027472.1753,
+      "walk_speed_estimate": 0.7021,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 247,
+    "start_s": 116.99840137042062,
+    "end_s": 117.79839043962009,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 117.59839317232023,
+    "sample_frame": 3529,
+    "sample_box": [
+      1283.5927734375,
+      332.1744384765625,
+      1400.69189453125,
+      413.8790283203125
+    ],
+    "sample_confidence": 0.9188336730003357,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 4.8473,
+      "lateral_speed_proxy": 0.9375,
+      "residual_speed_proxy": 0.9616,
+      "walk_speed_estimate": 0.9164,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1904,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 273,
+    "start_s": 117.19839863772049,
+    "end_s": 121.5983385183175,
+    "state": "unknown",
+    "observations": 23,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 121.19834398371778,
+    "sample_frame": 3637,
+    "sample_box": [
+      628.993896484375,
+      763.16064453125,
+      904.764892578125,
+      1080.0
+    ],
+    "sample_confidence": 0.5825427770614624,
+    "sample_reason": "rejected_detection",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.2215,
+      "lateral_speed_proxy": 0.0806,
+      "residual_speed_proxy": 0.0911,
+      "walk_speed_estimate": 1.1547,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.046,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 281,
+    "start_s": 117.19839863772049,
+    "end_s": 117.59839317232023,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 117.19839863772049,
+    "sample_frame": 3517,
+    "sample_box": [
+      1459.6201171875,
+      327.91839599609375,
+      1525.480224609375,
+      390.95953369140625
+    ],
+    "sample_confidence": 0.8403401970863342,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 25697505.7752,
+      "walk_speed_estimate": 1.2572,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 270,
+    "start_s": 117.39839590502037,
+    "end_s": 117.99838770691996,
+    "state": "unknown",
+    "observations": 4,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 117.39839590502037,
+    "sample_frame": 3523,
+    "sample_box": [
+      435.82015228271484,
+      331.87848472595215,
+      796.9634094238281,
+      549.6670227050781
+    ],
+    "sample_confidence": 0.9357560873031616,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 7438407.9853,
+      "walk_speed_estimate": 1.1078,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 247,
+    "start_s": 117.99838770691996,
+    "end_s": 121.39834125101764,
+    "state": "moving",
+    "observations": 18,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 119.398368578019,
+    "sample_frame": 3583,
+    "sample_box": [
+      1328.278076171875,
+      315.957763671875,
+      1537.6240234375,
+      443.90399169921875
+    ],
+    "sample_confidence": 0.9415640830993652,
+    "sample_reason": "faster_than_walking_approach",
+    "sample_evidence": {
+      "closing_speed_proxy": 5.1801,
+      "lateral_speed_proxy": 1.0801,
+      "residual_speed_proxy": 1.0856,
+      "walk_speed_estimate": 1.2321,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.3186,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 258,
+    "start_s": 117.99838770691996,
+    "end_s": 119.19837131071914,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 118.59837950881955,
+    "sample_frame": 3559,
+    "sample_box": [
+      135.9086456298828,
+      238.64410400390625,
+      607.3047485351562,
+      500.26239013671875
+    ],
+    "sample_confidence": 0.9330050349235535,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.4113,
+      "lateral_speed_proxy": 0.5043,
+      "residual_speed_proxy": 0.5186,
+      "walk_speed_estimate": 1.5821,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1775,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 257,
+    "start_s": 118.39838224151968,
+    "end_s": 118.59837950881955,
+    "state": "parked",
+    "observations": 2,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 118.39838224151968,
+    "sample_frame": 3553,
+    "sample_box": [
+      562.7723388671875,
+      237.018310546875,
+      722.0213623046875,
+      363.189697265625
+    ],
+    "sample_confidence": 0.8282026052474976,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 2.12,
+      "lateral_speed_proxy": 0.3096,
+      "residual_speed_proxy": 0.3141,
+      "walk_speed_estimate": 1.5821,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1286,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 270,
+    "start_s": 118.59837950881955,
+    "end_s": 119.79836311261873,
+    "state": "unknown",
+    "observations": 7,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 119.79836311261873,
+    "sample_frame": 3595,
+    "sample_box": [
+      428.02581787109375,
+      292.93072509765625,
+      635.0007934570312,
+      431.04583740234375
+    ],
+    "sample_confidence": 0.835574209690094,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.9695,
+      "lateral_speed_proxy": 0.2805,
+      "residual_speed_proxy": 0.2832,
+      "walk_speed_estimate": 0.9596,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1308,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 275,
+    "start_s": 118.59837950881955,
+    "end_s": 122.1983303202171,
+    "state": "unknown",
+    "observations": 19,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 119.19837131071914,
+    "sample_frame": 3577,
+    "sample_box": [
+      1276.587646484375,
+      299.1796875,
+      1339.84619140625,
+      348.8863525390625
+    ],
+    "sample_confidence": 0.8223584294319153,
+    "sample_reason": "ambiguous_speed",
+    "sample_evidence": {
+      "closing_speed_proxy": -4.0265,
+      "lateral_speed_proxy": 0.9927,
+      "residual_speed_proxy": 1.0409,
+      "walk_speed_estimate": 1.2321,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": -0.0962,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 261,
+    "start_s": 119.19837131071914,
+    "end_s": 119.79836311261873,
+    "state": "parked",
+    "observations": 4,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 119.19837131071914,
+    "sample_frame": 3577,
+    "sample_box": [
+      0.0,
+      282.0244140625,
+      332.06024169921875,
+      534.3585815429688
+    ],
+    "sample_confidence": 0.9095816016197205,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.3659,
+      "lateral_speed_proxy": 0.0197,
+      "residual_speed_proxy": 0.0511,
+      "walk_speed_estimate": 1.2321,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0444,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 258,
+    "start_s": 119.398368578019,
+    "end_s": 121.79833578561737,
+    "state": "parked",
+    "observations": 13,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 119.79836311261873,
+    "sample_frame": 3595,
+    "sample_box": [
+      0.0,
+      281.13018798828125,
+      483.2291564941406,
+      603.11181640625
+    ],
+    "sample_confidence": 0.9365023374557495,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.3653,
+      "lateral_speed_proxy": 0.3341,
+      "residual_speed_proxy": 0.3494,
+      "walk_speed_estimate": 0.9596,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.2113,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 270,
+    "start_s": 119.9983603799186,
+    "end_s": 121.79833578561737,
+    "state": "parked",
+    "observations": 10,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 121.5983385183175,
+    "sample_frame": 3649,
+    "sample_box": [
+      389.9584045410156,
+      249.7086639404297,
+      666.1898193359375,
+      418.16827392578125
+    ],
+    "sample_confidence": 0.815679132938385,
+    "sample_reason": "low_motion_within_walking_range",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.2719,
+      "lateral_speed_proxy": 0.2904,
+      "residual_speed_proxy": 0.2942,
+      "walk_speed_estimate": 1.1929,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.103,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 257,
+    "start_s": 120.79834944911805,
+    "end_s": 120.79834944911805,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 120.79834944911805,
+    "sample_frame": 3625,
+    "sample_box": [
+      506.0914740562439,
+      323.65647888183594,
+      618.6220855712891,
+      487.9626770019531
+    ],
+    "sample_confidence": 0.6917849779129028,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 9859640.2238,
+      "walk_speed_estimate": 0.9596,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 287,
+    "start_s": 121.39834125101764,
+    "end_s": 121.39834125101764,
+    "state": "unknown",
+    "observations": 1,
+    "class_name": "scooter",
+    "class_id": 2,
+    "sample_time_s": 121.39834125101764,
+    "sample_frame": 3643,
+    "sample_box": [
+      689.2910766601562,
+      757.9739379882812,
+      940.7095947265625,
+      938.680908203125
+    ],
+    "sample_confidence": 0.18642558157444,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 6574179.173,
+      "walk_speed_estimate": 1.1547,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 258,
+    "start_s": 121.99833305291723,
+    "end_s": 122.7983221221167,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 121.99833305291723,
+    "sample_frame": 3661,
+    "sample_box": [
+      0.087799072265625,
+      386.359130859375,
+      473.1454772949219,
+      828.114501953125
+    ],
+    "sample_confidence": 0.917600154876709,
+    "sample_reason": "camera_unreliable",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 3667188.0095,
+      "walk_speed_estimate": 1.1929,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": true,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 270,
+    "start_s": 121.99833305291723,
+    "end_s": 122.7983221221167,
+    "state": "unknown",
+    "observations": 5,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 122.59832485481684,
+    "sample_frame": 3679,
+    "sample_box": [
+      220.82167053222656,
+      108.2835693359375,
+      595.68212890625,
+      298.34149169921875
+    ],
+    "sample_confidence": 0.7970876693725586,
+    "sample_reason": "confirming",
+    "sample_evidence": {
+      "closing_speed_proxy": 1.7337,
+      "lateral_speed_proxy": 0.3488,
+      "residual_speed_proxy": 0.3494,
+      "walk_speed_estimate": 1.4244,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.1584,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  },
+  {
+    "track_id": 288,
+    "start_s": 122.39832758751696,
+    "end_s": 122.7983221221167,
+    "state": "unknown",
+    "observations": 3,
+    "class_name": "car",
+    "class_id": 4,
+    "sample_time_s": 122.39832758751696,
+    "sample_frame": 3673,
+    "sample_box": [
+      1137.207275390625,
+      152.37327575683594,
+      1187.845458984375,
+      194.71495056152344
+    ],
+    "sample_confidence": 0.7253403663635254,
+    "sample_reason": "insufficient_history",
+    "sample_evidence": {
+      "closing_speed_proxy": 0.0,
+      "lateral_speed_proxy": 0.0,
+      "residual_speed_proxy": 38260177.6494,
+      "walk_speed_estimate": 1.1936,
+      "walk_valid": true,
+      "wearer_stationary": false,
+      "height_growth": 0.0,
+      "side_clipped": false,
+      "speed_is_metric_measurement": false
+    }
+  }
+]

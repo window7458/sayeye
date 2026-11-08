@@ -1,0 +1,118 @@
+{
+  "5": {
+    "exact_events_equal_excluding_processing_s": true,
+    "direct_events": 7,
+    "replay_events": 7,
+    "direct_run": {
+      "source_sha256": "0e2a7e26532cf98c72276553b8b70a2cb5f529b69ee5fc592337abd58c123b30",
+      "fps": 30.0,
+      "stride": 6,
+      "frames": 251,
+      "elapsed_wall_s": 75.90465742100059,
+      "processing_s": 72.10723322597187,
+      "device": "cpu",
+      "imgsz": 960,
+      "crop": true,
+      "base_detector_reused": false,
+      "timing_includes_full_inference": true,
+      "cold_first_frame_ms": 6599.7375450024265,
+      "warm_mean_ms": 262.02998272387777,
+      "warm_p95_ms": 360.8917805962846,
+      "stages_mean_ms": {
+        "custom_yolo": 128.89868365196162,
+        "custom_crop_color": 56.446737347810995,
+        "motion": 73.27573997230502,
+        "tracking_rules": 3.408167023822898
+      },
+      "real_gpu_measured": false,
+      "end_to_end_measured": false
+    }
+  },
+  "10": {
+    "exact_events_equal_excluding_processing_s": true,
+    "direct_events": 4,
+    "replay_events": 4,
+    "direct_run": {
+      "source_sha256": "083bbb544dbc23bcd9cfb0d5d1fd6c43c42af084a3c9314e60db7575d251c97d",
+      "fps": 30.0,
+      "stride": 6,
+      "frames": 431,
+      "elapsed_wall_s": 130.49066478699388,
+      "processing_s": 109.94698048995633,
+      "device": "cpu",
+      "imgsz": 960,
+      "crop": true,
+      "base_detector_reused": false,
+      "timing_includes_full_inference": true,
+      "cold_first_frame_ms": 237.37993199756602,
+      "warm_mean_ms": 255.13860594874131,
+      "warm_p95_ms": 350.2130457476596,
+      "stages_mean_ms": {
+        "custom_yolo": 122.24363745574306,
+        "custom_crop_color": 61.64739155572661,
+        "motion": 67.45119080938017,
+        "tracking_rules": 3.7957313905069388
+      },
+      "real_gpu_measured": false,
+      "end_to_end_measured": false
+    }
+  },
+  "test_2": {
+    "exact_events_equal_excluding_processing_s": true,
+    "direct_events": 35,
+    "replay_events": 35,
+    "direct_run": {
+      "source_sha256": "2256f4cf9d1048598a8b6b57db2ee22508ba7dbf6829ce9919f6e763b94399fd",
+      "fps": 30.0,
+      "stride": 6,
+      "frames": 951,
+      "elapsed_wall_s": 300.4997872370004,
+      "processing_s": 255.88673384903086,
+      "device": "cpu",
+      "imgsz": 960,
+      "crop": true,
+      "base_detector_reused": false,
+      "timing_includes_full_inference": true,
+      "cold_first_frame_ms": 5258.560266003769,
+      "warm_mean_ms": 263.81913008739696,
+      "warm_p95_ms": 377.0642005005356,
+      "stages_mean_ms": {
+        "custom_yolo": 128.00535510206063,
+        "custom_crop_color": 65.28271875566325,
+        "motion": 64.30278885393483,
+        "tracking_rules": 6.227586913538337
+      },
+      "real_gpu_measured": false,
+      "end_to_end_measured": false
+    }
+  },
+  "8": {
+    "exact_events_equal_excluding_processing_s": true,
+    "direct_events": 5,
+    "replay_events": 5,
+    "direct_run": {
+      "source_sha256": "c546292356cb1bdf1a5c10aefda08141b02baec8b0175ee037bc584fbd2f47de",
+      "fps": 29.970246959910277,
+      "stride": 6,
+      "frames": 291,
+      "elapsed_wall_s": 66.3288201059986,
+      "processing_s": 64.42643444902933,
+      "device": "cpu",
+      "imgsz": 960,
+      "crop": true,
+      "base_detector_reused": false,
+      "timing_includes_full_inference": true,
+      "cold_first_frame_ms": 184.58769499557093,
+      "warm_mean_ms": 221.52360949666814,
+      "warm_p95_ms": 321.4953129001515,
+      "stages_mean_ms": {
+        "custom_yolo": 115.9294633690322,
+        "custom_crop_color": 55.037581462113,
+        "motion": 47.75748287243788,
+        "tracking_rules": 2.7985766966092593
+      },
+      "real_gpu_measured": false,
+      "end_to_end_measured": false
+    }
+  }
+}
