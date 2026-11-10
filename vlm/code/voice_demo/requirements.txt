@@ -1,0 +1,11 @@
+# 데모 서버 (server.py) — Qwen 서버(vLLM)는 따로: serve_qwen.sh
+fastapi
+uvicorn[standard]
+python-multipart
+faster-whisper
+openai
+pillow
+numpy
+# 시연 기록 · 영상 만들 때만 (showcase.py, make_demo_video.py)
+av
+edge-tts

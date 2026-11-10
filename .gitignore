@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+code/app/sessions/
+code/app/alerts/
+code/app/certs/
+code/app/tts_cache/
+code/app/navigation_trigger/tts_cache/

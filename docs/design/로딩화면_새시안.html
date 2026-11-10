@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Pretendard";src:url("../../code/app/web/fonts/PretendardSubset.woff2") format("woff2");font-weight:45 920}
+html,body{margin:0;width:390px;height:844px;overflow:hidden;font-family:Pretendard,"Malgun Gothic",sans-serif}
+#s{position:relative;width:390px;height:844px;overflow:hidden;background:linear-gradient(180deg,#4A62D8 0%,#5A6BD0 48%,#7C70C6 100%)}
+#s::before{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 26% at 28% 22%,rgba(150,190,255,.45),transparent),radial-gradient(40% 30% at 78% 68%,rgba(205,150,235,.35),transparent);animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-4%) rotate(6deg)}}
+svg{position:absolute;inset:0;width:390px;height:844px}
+/* 장면 전체가 흐릿하게 떠오른다 */
+.scene{opacity:0;filter:blur(18px);animation:appear 1.2s .05s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes appear{to{opacity:1;filter:blur(0)}}
+/* 다가오는 차 */
+.car{transform-box:view-box;transform-origin:226px 560px;animation:carIn 4.2s linear infinite}
+@keyframes carIn{0%{transform:translate(-26px,-120px) scale(.42)}100%{transform:translate(-42px,6px) scale(.92)}}
+.walk{animation:walk 4.2s linear infinite}@keyframes walk{to{transform:translate(18px,6px)}}
+.kick{animation:kick 4.2s linear infinite}@keyframes kick{to{transform:translate(4px,30px)}}
+/* 훑는 빛 */
+.scan{opacity:0;animation:scan 4.2s .3s ease-in-out infinite}
+@keyframes scan{0%{opacity:0;transform:translateY(560px)}10%{opacity:.85}38%{opacity:.85}48%{opacity:0;transform:translateY(-40px)}100%{opacity:0;transform:translateY(-40px)}}
+/* 박스: 모서리 괄호가 그려지고 이름표가 붙는다 */
+.box path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+.box .chip{opacity:0}
+.b1 path{animation:draw 4.2s .7s infinite}.b1 .chip{animation:chip 4.2s .85s infinite}
+.b2 path{animation:draw 4.2s 1.0s infinite}.b2 .chip{animation:chip 4.2s 1.15s infinite}
+.b3 path{animation:draw 4.2s 1.25s infinite}.b3 .chip{animation:chip 4.2s 1.4s infinite}
+.b4 path{animation:draw 4.2s 1.55s infinite}.b4 .chip{animation:chip 4.2s 1.7s infinite}
+@keyframes draw{0%{stroke-dashoffset:60;opacity:1}8%{stroke-dashoffset:0}62%{opacity:1}70%{opacity:0;stroke-dashoffset:0}100%{opacity:0}}
+@keyframes chip{0%{opacity:0;transform:translateY(4px)}6%{opacity:1;transform:none}58%{opacity:1}66%{opacity:0}100%{opacity:0}}
+/* 차 박스는 위험으로 바뀌고 소리 물결 */
+.b4 .warnbox{opacity:0;animation:warn 4.2s 1.55s infinite}
+@keyframes warn{0%,14%{opacity:0}20%{opacity:1}62%{opacity:1}70%{opacity:0}100%{opacity:0}}
+.ring{transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 4.2s 2.3s infinite}
+.ring.r2{animation-delay:2.6s}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}22%{opacity:0;transform:scale(3.2)}100%{opacity:0;transform:scale(3.2)}}
+.hero{position:absolute;left:28px;right:28px;top:118px;color:#fff;font-size:34px;line-height:1.22;font-weight:800;letter-spacing:-.035em;opacity:0;transform:translateY(10px);animation:rise .9s .35s cubic-bezier(.22,1,.36,1) forwards;text-shadow:0 2px 20px rgba(40,20,90,.25)}
+.hero small{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;opacity:.85;margin-top:12px}
+.say{position:absolute;left:0;right:0;top:318px;display:flex;justify-content:center;opacity:0;animation:say 4.2s 2.1s infinite}
+.say span{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#2B2F7A;font-size:16px;font-weight:800;padding:10px 16px;border-radius:18px 18px 18px 6px;box-shadow:0 8px 24px rgba(30,20,90,.25)}
+.say svg{position:static;width:18px;height:18px}
+@keyframes say{0%{opacity:0;transform:translateY(6px)}8%{opacity:1;transform:none}40%{opacity:1}50%{opacity:0}100%{opacity:0}}
+.name{position:absolute;left:0;right:0;bottom:96px;text-align:center;color:#fff;font-size:36px;font-weight:800;letter-spacing:-.03em;display:flex;justify-content:center}
+.name span{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.tag{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:rgba(255,255,255,.85);font-size:14px;font-weight:500;opacity:0;animation:fade .8s 1.2s forwards}
+@keyframes fade{to{opacity:1}}
+</style></head><body>
+<div id="s">
+<svg viewBox="0 0 390 844" aria-hidden="true">
+ <defs>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <filter id="softer" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="carG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC39A"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+  <linearGradient id="perG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9F2D6"/><stop offset="1" stop-color="#7FD9B0"/></linearGradient>
+  <linearGradient id="kickG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#F7B955"/></linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <g class="scene">
+  <!-- 지평선 빛 -->
+  <ellipse cx="195" cy="326" rx="170" ry="70" fill="#DCE4FF" opacity=".26" filter="url(#glow)"/>
+  <!-- 인도 · 차도 (원근) -->
+  <path d="M168 328 L222 328 L460 844 L-70 844Z" fill="url(#road)" filter="url(#soft)"/>
+  <path d="M152 328 L168 328 L-70 844 L-170 844Z" fill="#fff" opacity=".07" filter="url(#soft)"/>
+  <path d="M222 328 L238 328 L560 844 L460 844Z" fill="#fff" opacity=".07" filter="url(#soft)"/>
+  <!-- 가운데 점선 -->
+  <g stroke="#fff" stroke-linecap="round" opacity=".35" filter="url(#soft)">
+   <path d="M195 350 L195 370" stroke-width="2"/><path d="M195 400 L195 432" stroke-width="3"/><path d="M195 470 L195 520" stroke-width="4"/><path d="M195 570 L195 640" stroke-width="5"/>
+  </g>
+  <!-- 횡단보도 -->
+  <g fill="#fff" opacity=".28" filter="url(#soft)">
+   <path d="M30 700 L72 700 L60 744 L10 744Z"/><path d="M98 700 L140 700 L136 744 L86 744Z"/><path d="M166 700 L208 700 L212 744 L162 744Z"/>
+   <path d="M234 700 L276 700 L288 744 L238 744Z"/><path d="M302 700 L344 700 L364 744 L314 744Z"/>
+  </g>
+  <!-- 기둥(볼라드) -->
+  <g filter="url(#soft)"><rect x="112" y="566" width="16" height="66" rx="8" fill="#E9E4FF" opacity=".85"/><ellipse cx="120" cy="634" rx="18" ry="5" fill="#2A2B6E" opacity=".25"/></g>
+  <!-- 걷는 사람 (왼쪽 인도) -->
+  <g class="walk" filter="url(#soft)">
+   <ellipse cx="74" cy="512" rx="20" ry="5" fill="#2A2B6E" opacity=".25"/>
+   <circle cx="72" cy="430" r="10" fill="url(#perG)"/>
+   <path d="M63 446 Q72 440 81 446 L84 482 L60 482Z" fill="url(#perG)"/>
+   <path d="M66 480 L60 510 M78 480 L86 510" stroke="#9BE3C2" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- 킥보드 (오른쪽) -->
+  <g class="kick" filter="url(#soft)">
+   <ellipse cx="300" cy="566" rx="24" ry="5" fill="#2A2B6E" opacity=".25"/>
+   <circle cx="298" cy="488" r="9" fill="url(#kickG)"/>
+   <path d="M290 502 Q298 497 307 502 L309 532 L289 532Z" fill="url(#kickG)"/>
+   <path d="M292 532 L288 556 M305 532 L310 556" stroke="#F7C46A" stroke-width="6" stroke-linecap="round"/>
+   <path d="M276 562 L320 562 M318 562 L312 506" stroke="#FFE2A0" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="279" cy="563" r="4" fill="#FFE2A0"/><circle cx="318" cy="563" r="4" fill="#FFE2A0"/>
+  </g>
+  <!-- 다가오는 차 -->
+  <g class="car" filter="url(#soft)">
+   <ellipse cx="226" cy="560" rx="70" ry="9" fill="#2A2B6E" opacity=".3"/>
+   <path d="M170 518 Q172 492 196 488 L256 488 Q280 492 282 518 L286 548 Q286 558 276 558 L176 558 Q166 558 166 548Z" fill="url(#carG)"/>
+   <path d="M186 490 Q196 462 214 460 L238 460 Q256 462 266 490Z" fill="#FFD2B4"/>
+   <rect x="174" y="524" width="22" height="10" rx="5" fill="#FFF3D6"/><rect x="256" y="524" width="22" height="10" rx="5" fill="#FFF3D6"/>
+  </g>
+ </g>
+ <!-- 훑는 빛 -->
+ <rect class="scan" x="-20" y="0" width="430" height="70" fill="url(#beam)" filter="url(#softer)"/>
+ <!-- 찾은 물체 박스 (모서리 괄호 + 이름표) -->
+ <g class="walk"><g class="box b1" transform="translate(52 412)">
+  <path d="M0 14 V0 H14 M44 0 H58 V14 M58 86 V100 H44 M14 100 H0 V86"/>
+  <g class="chip"><rect x="0" y="-26" width="44" height="20" rx="10" fill="#fff" opacity=".92"/><text x="22" y="-12" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3B4AB8">사람</text></g>
+ </g></g>
+ <g class="kick"><g class="box b2" transform="translate(266 474)">
+  <path d="M0 14 V0 H14 M50 0 H64 V14 M64 82 V96 H50 M14 96 H0 V82"/>
+  <g class="chip"><rect x="0" y="-26" width="52" height="20" rx="10" fill="#fff" opacity=".92"/><text x="26" y="-12" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3B4AB8">킥보드</text></g>
+ </g></g>
+ <g class="box b3" transform="translate(102 556)">
+  <path d="M0 12 V0 H12 M24 0 H36 V12 M36 74 V86 H24 M12 86 H0 V74"/>
+  <g class="chip"><rect x="-6" y="-26" width="48" height="20" rx="10" fill="#fff" opacity=".92"/><text x="18" y="-12" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3B4AB8">기둥</text></g>
+ </g>
+ <g class="car"><g class="box b4" transform="translate(156 450)">
+  <path d="M0 18 V0 H18 M122 0 H140 V18 M140 102 V120 H122 M18 120 H0 V102"/>
+  <rect class="warnbox" x="0" y="0" width="140" height="120" rx="14" fill="#FF5A4E" fill-opacity=".14" stroke="#FF6A5C" stroke-width="3"/>
+  <g class="chip"><rect x="0" y="-28" width="58" height="22" rx="11" fill="#FF5A4E"/><text x="29" y="-12.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">자동차</text></g>
+  <circle class="ring" cx="70" cy="58" r="20" fill="none" stroke="#FFE1CF" stroke-width="2.5"/>
+  <circle class="ring r2" cx="70" cy="58" r="20" fill="none" stroke="#FFE1CF" stroke-width="2.5"/>
+ </g></g>
+</svg>
+<div class="hero">걷기만 하세요<br>앞은 제가 볼게요<small>위험한 건 소리로 먼저 알려 드려요</small></div>
+<div class="say"><span><svg viewBox="0 0 24 24" fill="none" stroke="#FF5A4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z" fill="#FF5A4E" fill-opacity=".2"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></svg>차가 와요, 잠깐 멈추세요</span></div>
+<div class="name"><span style="animation-delay:.9s">S</span><span style="animation-delay:.96s">a</span><span style="animation-delay:1.02s">y</span><span style="animation-delay:1.08s">E</span><span style="animation-delay:1.14s">y</span><span style="animation-delay:1.2s">e</span></div>
+<div class="tag">말해 주는 눈</div>
+</div>
+</body></html>

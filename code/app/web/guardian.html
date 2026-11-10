@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F8FF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SayEye 보호자">
+<link rel="manifest" href="manifest-guardian.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>SayEye 보호자</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{-webkit-user-select:auto;user-select:auto}
+.agent{height:min(52vh,460px)}
+.gtop{padding:0 18px 0 24px;position:relative;z-index:3}
+.gsay{padding:0 24px;position:relative;z-index:3;margin-top:clamp(8px,2.5vh,24px)}
+.gsay small{display:block;font-size:14px;font-weight:700;color:var(--blue)}
+.gsay h1{font-size:clamp(28px,8.6vw,36px);line-height:1.18;font-weight:800;letter-spacing:-.045em;margin:6px 0 0}
+.gsay p{font-size:16px;line-height:1.45;font-weight:500;color:#3A4566;margin:8px 0 0}
+.warn .gsay small,.warn .gsay h1,.warn .gsay p,.warn .top b,.warn .top .st{color:#fff}
+.off .gsay small{color:#6A7591}
+.acts{display:flex;gap:10px;padding:16px 24px 0;position:relative;z-index:3}
+.acts .btn{flex:1;background:rgba(255,255,255,.8);color:#1E3FD8;min-height:52px}
+.warn .acts .btn{background:rgba(255,255,255,.2);color:#fff}
+.views{position:absolute;left:0;right:0;top:calc(min(52vh,460px) - 70px);bottom:84px;z-index:4}
+.view{position:absolute;inset:0;overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(24px);visibility:hidden;pointer-events:none;
+  transition:opacity .35s var(--ease),transform .45s var(--ease),visibility .45s;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}.view>*{flex:none}
+.view.on{opacity:1;transform:none;visibility:visible;pointer-events:auto}.view.before{transform:translateX(-24px)}
+#v-log,#v-set{top:-170px;padding-top:0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum div{height:92px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--sub)}
+.sum b{font-size:30px;color:var(--ink);font-weight:900}.sum .u b{color:#E5484D}.sum .c b{color:#D68A00}
+.mapc{padding:14px}.mapc .h{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:0 2px 10px}.mapc small{color:var(--sub);font-weight:600}
+#map{height:190px;border-radius:16px;overflow:hidden;background:var(--pale)}
+#mapEmpty{height:190px;border-radius:16px;background:var(--pale);display:grid;place-items:center;color:var(--sub);font-weight:600;font-size:14px;text-align:center;padding:0 20px}
+.sec{display:flex;justify-content:space-between;align-items:center;font-weight:800;padding:2px 4px 0}.sec button{color:var(--blue);font-weight:800;font-size:14px}
+.ev{display:grid;grid-template-columns:6px 1fr;gap:12px;background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--shadow);animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.ev .bar{border-radius:3px;background:var(--line)}
+.ev.urgent .bar,.ev.offline .bar{background:#E5484D}.ev.caution .bar{background:#F5A623}.ev.sos .bar{background:#7B5BD6}.ev.online .bar,.ev.battery .bar{background:var(--ok)}
+.ev.unread{box-shadow:0 0 0 2px var(--blue),var(--shadow)}
+.ev b{display:block;letter-spacing:-.02em;font-size:15.5px;margin-top:3px}.ev small{color:var(--sub);font-size:12.5px}
+.ev img,.ev video{grid-column:1/-1;width:100%;max-height:280px;object-fit:cover;border-radius:14px;background:#000;margin-top:4px}
+.tag{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--pale);color:var(--blue)}
+.ev.urgent .tag,.ev.offline .tag{background:#FFECEC;color:#C8283A}.ev.caution .tag{background:#FFF4DC;color:#8A5300}
+.where{margin-left:8px;font-size:12px;font-weight:800;color:var(--blue)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips button{flex:none;padding:0 16px;min-height:40px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:14px;color:var(--sub)}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+.day{margin:6px 4px 0;color:var(--sub);font-size:12px;font-weight:800}
+#empty{color:var(--sub);text-align:center;padding:50px 0;font-weight:600}
+.set{padding:6px 18px}.set label,.set .row-set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.set label:first-child{border-top:0}
+.set select,.set input[type=time]{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--pale);color:var(--ink)}
+.set small{display:block;color:var(--sub);font-size:12.5px}
+.note{color:var(--sub);font-size:12.5px;padding:0 6px}
+.share-note{margin:0;padding:10px 14px;border-radius:14px;background:var(--pale);font-size:13px;font-weight:600;color:var(--sub);display:flex;gap:8px;align-items:flex-start}
+.share-note::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--sub);opacity:.6}
+.share-on .share-note{background:#E9F7EF;color:#17734A}.share-on .share-note::before{background:#22A06B;opacity:1;animation:breathe 1.6s ease-in-out infinite}
+.msg-card{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 16px}
+.msg-card input{flex:1;min-width:0;border:0;background:none;font-size:15px;color:var(--ink);outline:none;padding:10px 0}
+.msg-card .btn{min-height:42px;padding:0 16px;border-radius:13px}
+@media (prefers-color-scheme:dark){:root:not([data-hc="1"]) .gsay p{color:#C9D2EE}:root:not([data-hc="1"]) .acts .btn{background:rgba(255,255,255,.1);color:#fff}
+  :root:not([data-hc="1"]) .share-on .share-note{background:rgba(34,160,107,.16);color:#7BE0B0}}
+.tabs{position:absolute;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:26px;background:var(--card);box-shadow:var(--shadow)}
+.tabs button{position:relative;z-index:1;display:grid;justify-items:center;gap:2px;padding:8px 0 6px;border-radius:20px;font-size:12px;font-weight:700;color:var(--sub);min-height:54px}
+.tabs button svg{width:24px;height:24px}.tabs button[aria-selected=true]{color:var(--blue)}
+.tabs .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px - 8px)/3);border-radius:20px;background:var(--pale);transition:transform .5s var(--ease);z-index:0}
+.badge{position:absolute;top:6px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+#banner{position:fixed;top:max(10px,env(safe-area-inset-top));left:14px;right:14px;max-width:452px;margin:0 auto;z-index:60;padding:14px 16px;border-radius:20px;background:linear-gradient(120deg,#F0503C,#C8283A);color:#fff;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:drop .5s var(--ease)}
+@keyframes drop{from{transform:translateY(-120%);opacity:0}}
+#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px;max-width:480px;margin:0 auto}
+#gate .card{padding:26px 22px;text-align:center}
+#gate input{width:100%;text-align:center;font-size:26px;letter-spacing:.35em;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--pale);color:var(--ink);margin:14px 0 12px}
+#live{position:fixed;inset:0;z-index:70;background:#05081A;display:flex;flex-direction:column}
+#live img{flex:1;min-height:0;width:100%;object-fit:contain}
+#live .bar2{display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 18px 12px;color:#fff;font-weight:800}
+#live .bar2 .btn{background:rgba(255,255,255,.15);color:#fff}
+#liveMsg{color:#C9D2EE;text-align:center;padding:10px 18px max(18px,env(safe-area-inset-bottom));font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="agent" id="agent"><div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i></div></div>
+  <header class="top gtop"><b>SayEye 보호자</b><span id="conn" class="st" role="status"><i></i>연결 중</span></header>
+
+  <section id="gate" hidden>
+    <div class="card">
+      <h2 style="margin:0;font-size:22px;letter-spacing:-.04em">보행자 앱과 연결해 주세요</h2>
+      <p class="note" style="margin:8px 0 0">보행자 폰에서 "보호자 연결해줘"라고 말하거나 설정의 <b>보호자 연결</b>을 누르면 QR이 떠요. 이 폰의 카메라로 찍으면 바로 연결되고, 다음부터는 자동으로 연결돼요.</p>
+      <p class="note" style="margin:12px 0 0">QR을 못 찍는다면 확인번호를 넣어도 돼요. 보행자 앱에서 "보호자 번호 알려줘"라고 하면 읽어 줘요.</p>
+      <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••" aria-label="확인번호">
+      <button id="pinGo" class="btn primary full">확인</button>
+      <p id="pinErr" style="color:#C8283A;font-weight:700" hidden>확인번호가 달라요.</p>
+    </div>
+  </section>
+
+  <div id="main" hidden>
+    <div id="banner" role="alert" hidden></div>
+    <div class="gsay" id="gsay"><small id="psub">보행자</small><h1 id="pstate">보호자님,<br>보행자를 확인하는 중이에요</h1><p id="precent"></p></div>
+    <div class="acts"><button class="btn" id="liveBtn">실시간 영상</button><button class="btn" id="mapBtn">위치 보기</button></div>
+    <div class="views" id="views">
+      <section class="view on" id="v-home" aria-label="홈">
+        <p class="note share-note" id="shareNote">위치와 영상은 보행자가 허락하거나 도움을 요청했을 때만 볼 수 있어요.</p>
+        <div class="sum" aria-label="오늘 요약"><div class="u"><b id="nU">0</b>긴급</div><div class="c"><b id="nC">0</b>주의</div><div><b id="nS">0</b>호출</div></div>
+        <div class="card msg-card">
+          <input id="gMsg" maxlength="120" placeholder="보행자에게 음성으로 전할 말" aria-label="보행자에게 보낼 메시지">
+          <button class="btn primary" id="gMsgGo">보내기</button>
+        </div>
+        <div class="card mapc" id="mapCard"><div class="h"><span>보행자 위치</span><small id="locAt">아직 위치가 없어요</small></div>
+          <div id="map" hidden></div><div id="mapEmpty">평소에는 위치가 보이지 않아요. 긴급 · 호출 알림에는 그 순간의 위치가 붙고, "위치 보기"로 보행자에게 허락을 요청할 수 있어요.</div></div>
+        <div class="sec">최근 알림<button id="toLog">전체 보기</button></div>
+        <div id="recentList" style="display:flex;flex-direction:column;gap:12px"></div>
+      </section>
+      <section class="view" id="v-log" aria-label="기록">
+        <div class="chips" id="chips" role="group" aria-label="알림 종류">
+          <button data-f="all" aria-pressed="true">전체</button><button data-f="urgent" aria-pressed="false">긴급</button><button data-f="caution" aria-pressed="false">주의</button><button data-f="sos" aria-pressed="false">호출</button><button data-f="conn" aria-pressed="false">연결</button>
+        </div>
+        <div id="timeline" aria-live="polite" style="display:flex;flex-direction:column;gap:12px"></div>
+        <p id="empty">아직 알림이 없어요.</p>
+      </section>
+      <section class="view" id="v-set" aria-label="설정">
+        <div class="card set">
+          <label><span>보행자 정보<small id="pfNote">아직 처음 설정을 안 했어요</small></span></label>
+          <div class="row-set"><input id="gAge" type="number" inputmode="numeric" min="3" max="120" placeholder="만 나이" aria-label="보행자 만 나이" style="width:110px"><button class="btn" id="gAgeGo">나이 저장</button></div>
+          <label><span>푸시 알림<small id="pushNote">보호자 화면을 닫아도 폰 알림으로 와요</small></span><button id="pushBtn" class="btn">켜기</button></label>
+          <label><span>받을 알림</span><select id="sens"><option value="urgent">긴급만</option><option value="caution">긴급 + 주의</option><option value="all">전체</option></select></label>
+          <label><span>알림음</span><input type="checkbox" class="sw" id="sound"></label>
+          <label><span>진동</span><input type="checkbox" class="sw" id="vib"></label>
+          <label><span>조용한 시간<small>긴급 · 호출만 울려요</small></span><input type="checkbox" class="sw" id="quiet"></label>
+          <div class="row-set"><input type="time" id="qFrom" value="22:00" aria-label="조용한 시간 시작"><span>~</span><input type="time" id="qTo" value="07:00" aria-label="조용한 시간 끝"></div>
+          <div class="row-set"><a class="btn" href="/dev">개발자 화면</a><a class="btn" href="/">보행자 화면</a></div>
+        </div>
+        <p class="note">알림 · 사진 · 영상은 서버에 저장돼요. 보행자 주변이 찍혀 있으니 서버 폴더를 공유하지 마세요.</p>
+      </section>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 이동">
+      <i class="ind" id="ind"></i>
+      <button role="tab" aria-selected="true" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>홈</button>
+      <button role="tab" aria-selected="false" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>기록<span class="badge" id="badge" hidden>0</span></button>
+      <button role="tab" aria-selected="false" data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>설정</button>
+    </nav>
+  </div>
+</div>
+
+<div id="live" hidden><div class="bar2"><span>실시간 영상</span><button class="btn" id="liveClose">닫기</button></div><img id="liveImg" alt="보행자 폰이 지금 보는 화면"><p id="liveMsg">인식한 물체에 상자가 표시돼요.</p></div>
+
+<script>window.SPLASH_CAPS=["보행자의 위험을", "바로 알리고", "그 순간을 함께 봐요"];</script>
+<script src="splash.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const LV = {urgent:'긴급', caution:'주의', info:'안내', sos:'호출', offline:'끊김', online:'출발', battery:'배터리', notice:'소식'};
+const G = {pin:'', alerts:new Map(), filter:'all', ws:null, lastSeen:0, lastStatusAt:0, fps:0, loc:null, since:0,
+           o:{sens:'caution', sound:true, vib:true, quiet:false, qFrom:'22:00', qTo:'07:00'}};
+function load(){ try{ const j=JSON.parse(localStorage.getItem('sayeye-guardian')||'{}'); G.pin=j.pin||''; G.lastSeen=j.lastSeen||0; Object.assign(G.o,j.o||{}); }catch(e){} }
+function save(){ try{ localStorage.setItem('sayeye-guardian', JSON.stringify({pin:G.pin,lastSeen:G.lastSeen,o:G.o})); }catch(e){} }
+const P = () => encodeURIComponent(G.pin);
+let curV=0;
+
+/* ── 확인번호 · 연결 ── */
+function gate(show, err){ $('#gate').hidden=!show; $('#main').hidden=show; $('#pinErr').hidden=!err; $('#pinErr').textContent='확인번호가 달라요.'; }
+async function enter(pin){
+  const r = await fetch(`/api/alerts?pin=${encodeURIComponent(pin)}`).catch(()=>null);
+  if(!r){ $('#conn').lastChild.textContent='서버에 닿지 않아요'; return false; }
+  if(r.status===401){ G.pin=''; save(); gate(true, !!pin); return false; }
+  const j = await r.json(); G.pin=pin; save(); gate(false);
+  for(const a of j.alerts) G.alerts.set(a.id, a);
+  render(); connect(); pushState().catch(()=>{});
+  fetch(`/api/location?pin=${P()}`).then(r=>r.json()).then(j=>{ if(j.loc) setLoc(j.loc); }).catch(()=>{});
+  return true;
+}
+function connect(){
+  const ws = new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?role=guardian&pin=${P()}`);
+  G.ws = ws;
+  ws.onopen = ()=>{ setConn(true); resync(); };
+  ws.onclose = ()=>{ setConn(false); if(G.ws===ws && G.pin) setTimeout(connect, 2000); };   /* 번호가 바뀌어 끊긴 경우엔 다시 붙지 않고 새 번호를 기다린다 */
+  ws.onmessage = (e)=>{ try{ onMsg(JSON.parse(e.data)); }catch(err){} };
+}
+function setConn(ok){ const c=$('#conn'); c.classList.toggle('off',!ok); c.lastChild.textContent = ok ? '연결됨' : '연결 끊김'; }
+async function resync(){
+  const since = Math.max(0, ...G.alerts.keys());
+  const r = await fetch(`/api/alerts?pin=${P()}&since=${since}`).catch(()=>null);
+  if(r && r.ok){ const j = await r.json(); for(const a of j.alerts) G.alerts.set(a.id, a); render(); }
+}
+function onMsg(m){
+  if(m.type==='hello' && m.share){ onShare(m.share); if(m.profile) onProfile(m.profile); }
+  else if(m.type==='profile'){ onProfile(m); }
+  else if(m.type==='profile_denied'){ say2(m.why); }
+  else if(m.type==='share'){ onShare(m); }
+  else if(m.type==='share_denied'){ say2('보행자가 이번에는 공유를 거절했어요.'); }
+  else if(m.type==='g_msg_ok'){ say2('보행자 폰에서 메시지를 읽어 줬어요.'); }
+  else if(m.type==='auth_error'){ G.pin=''; G.ws=null; save(); gate(true,true); if(m.reason==='unpaired') $('#pinErr').textContent='보행자가 보호자 연결을 끊었어요. 다시 연결하려면 QR을 새로 찍어 주세요.'; }
+  else if(m.type==='status'){ G.fps=m.fps; G.lastStatusAt=Date.now(); presence(); }
+  else if(m.type==='loc'){ setLoc(m); }
+  else if(m.type==='alert'){ const {type, merged, clip_only, ...a} = m; G.alerts.set(a.id, a); render(); if(!clip_only) notify(a, merged); }
+}
+
+/* ── 보행자 상태 (위쪽 문구) ── */
+const hhmm = (ts)=> new Date(ts*1000).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
+function presence(){
+  const on = G.fps>0 && Date.now()-G.lastStatusAt<4000;
+  if(on && !G.since) G.since=Date.now(); if(!on) G.since=0;
+  const body=document.body;
+  body.classList.toggle('running', on); body.classList.toggle('off', !on);
+  if(body.classList.contains('warn')) return;
+  $('#psub').textContent = on ? `${new Date(G.since).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})}부터 함께 걷는 중` : '보행자';
+  $('#pstate').innerHTML = on ? '보호자님,<br>지금 보행 중이에요' : '보호자님,<br>지금은 쉬고 있어요';
+  const last=[...G.alerts.values()].filter(a=>a.level!=='online').sort((a,b)=>b.id-a.id)[0];
+  $('#precent').textContent = last ? `최근 ${LV[last.level]||''} · ${hhmm(last.last_ts||last.ts)} ${last.text}` : '아직 알림이 없어요.';
+}
+setInterval(presence, 2000);
+
+/* ── 지도 ── */
+let map=null, marker=null, circle=null;
+function setLoc(l){
+  G.loc=l; $('#locAt').textContent = `${new Date(l.ts*1000).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})} 기준 · 오차 ${Math.round(l.acc||0)}m`;
+  if(!window.L){ $('#mapEmpty').textContent=`위도 ${l.lat}, 경도 ${l.lon} (지도를 불러오지 못했어요)`; return; }
+  $('#mapEmpty').hidden=true; $('#map').hidden=false;
+  if(!map){ map=L.map('map',{zoomControl:false,attributionControl:true}).setView([l.lat,l.lon],17);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+    marker=L.circleMarker([l.lat,l.lon],{radius:9,color:'#fff',weight:3,fillColor:'#2B5BFF',fillOpacity:1}).addTo(map);
+    circle=L.circle([l.lat,l.lon],{radius:l.acc||10,color:'#2B5BFF',weight:1,fillOpacity:.12}).addTo(map); }
+  else { marker.setLatLng([l.lat,l.lon]); circle.setLatLng([l.lat,l.lon]).setRadius(l.acc||10); map.panTo([l.lat,l.lon]); }
+  setTimeout(()=>map.invalidateSize(),50);
+}
+function showAt(loc){ go('home'); setLoc(Object.assign({}, loc)); $('#mapCard').scrollIntoView({behavior:'smooth',block:'center'}); }
+
+/* ── 알림 목록 ── */
+const dayName = (ts)=>{ const d=new Date(ts*1000), t=new Date(), y=new Date(Date.now()-864e5);
+  const same=(a,b)=>a.toDateString()===b.toDateString(); return same(d,t)?'오늘':same(d,y)?'어제':d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'}); };
+function passes(a){ const f=G.filter; return f==='all' || (f==='conn' ? ['offline','online','battery'].includes(a.level) : a.level===f); }
+function card(a){
+  const el=document.createElement('article'); el.className=`ev ${a.level}`+(a.id>G.lastSeen?' unread':'');
+  const bar=document.createElement('div'); bar.className='bar';
+  const mid=document.createElement('div');
+  const tag=document.createElement('span'); tag.className='tag'; tag.textContent=LV[a.level]||a.level;
+  const b=document.createElement('b'); b.textContent=a.text;
+  const s=document.createElement('small'); s.textContent=a.count>1 ? `${hhmm(a.ts)} ~ ${hhmm(a.last_ts)} · ${a.count}번 반복` : hhmm(a.ts);
+  mid.append(tag, b, s);
+  if(a.loc){ const w=document.createElement('button'); w.className='where'; w.textContent='위치 보기'; w.onclick=()=>showAt(a.loc); mid.append(w); }
+  el.append(bar, mid);
+  if(a.snap){ const im=document.createElement('img'); im.loading='lazy'; im.alt='그 순간의 화면'; im.src=`/api/alerts/${a.id}.jpg?pin=${P()}`; el.append(im); }
+  if(a.clip){ const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='none'; v.setAttribute('aria-label','위험 구간 영상'); v.src=`/api/alerts/${a.id}.mp4?pin=${P()}`; el.append(v); }
+  return el;
+}
+function render(){
+  const all=[...G.alerts.values()].sort((a,b)=>b.id-a.id);
+  const list=all.filter(passes), box=$('#timeline'); box.innerHTML=''; let day='';
+  for(const a of list){ const d=dayName(a.ts); if(d!==day){ day=d; const h=document.createElement('div'); h.className='day'; h.textContent=d; box.append(h); } box.append(card(a)); }
+  $('#empty').hidden = list.length>0;
+  const rl=$('#recentList'); rl.innerHTML=''; all.filter(a=>a.level!=='online').slice(0,3).forEach(a=>rl.append(card(a)));
+  if(!rl.children.length){ const p=document.createElement('p'); p.className='note'; p.textContent='아직 알림이 없어요.'; rl.append(p); }
+  const today=all.filter(a=>dayName(a.ts)==='오늘');
+  $('#nU').textContent=today.filter(a=>a.level==='urgent').length;
+  $('#nC').textContent=today.filter(a=>a.level==='caution').length;
+  $('#nS').textContent=today.filter(a=>a.level==='sos').length;
+  const unread=all.filter(a=>a.id>G.lastSeen && a.level!=='online').length, bd=$('#badge');
+  bd.textContent=unread>99?'99+':unread; bd.hidden=!unread||curV===1;
+  presence();
+}
+$('#chips').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; G.filter=b.dataset.f;
+  document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed', x===b)); render(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ G.lastSeen=Math.max(0,...G.alerts.keys()); save(); } });
+
+/* ── 알림 울리기 ── */
+function wanted(a){
+  const o=G.o, strong = ['urgent','sos','offline'].includes(a.level);
+  if(o.sens==='urgent' && !strong) return false;
+  if(o.sens==='caution' && !(strong || a.level==='caution' || a.level==='battery')) return false;
+  if(o.sens==='all' && a.level==='online') return false;
+  if(o.quiet && !['urgent','sos'].includes(a.level)){
+    const n=new Date(), cur=n.getHours()*60+n.getMinutes(), [fh,fm]=o.qFrom.split(':').map(Number), [th,tm]=o.qTo.split(':').map(Number);
+    const f=fh*60+fm, t=th*60+tm; if(f<=t ? (cur>=f&&cur<t) : (cur>=f||cur<t)) return false;
+  }
+  return true;
+}
+let actx=null;
+function chime(level){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const f={urgent:[880,880,880],sos:[660,880,660,880],caution:[660,660]}[level]||[520];
+    let t=actx.currentTime; for(const hz of f){ const os=actx.createOscillator(), g=actx.createGain(); os.frequency.value=hz; g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.3,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.16); os.connect(g).connect(actx.destination); os.start(t); os.stop(t+.18); t+=.22; } }catch(e){}
+}
+let bannerT=null, hotT=null;
+function notify(a, merged){
+  if(['urgent','sos'].includes(a.level)){                 // 위쪽이 빨갛게 바뀌고 문구가 그 알림으로
+    document.body.classList.add('warn'); $('#psub').textContent=`${LV[a.level]} · ${hhmm(a.last_ts||a.ts)}`; $('#pstate').textContent=a.text;
+    clearTimeout(hotT); hotT=setTimeout(()=>{ document.body.classList.remove('warn'); presence(); }, 8000);
+  }
+  if(!wanted(a)) return;
+  if(merged && a.count>2 && a.count%3!==0) return;
+  const b=$('#banner'); b.textContent=`${hhmm(a.last_ts||a.ts)} ${LV[a.level]||''} · ${a.text}`; b.hidden=false; clearTimeout(bannerT); bannerT=setTimeout(()=>b.hidden=true, 20000);
+  if(G.o.sound) chime(a.level);
+  if(G.o.vib && navigator.vibrate) navigator.vibrate(a.level==='urgent'||a.level==='sos' ? [300,120,300,120,300] : [160]);
+}
+
+/* ── 실시간 영상 ── */
+/* ── 공유: 평소엔 막혀 있고, 보행자가 허락(10분)하거나 SOS · 넘어짐(30분)일 때만 열린다 ── */
+function say2(t){ const b=$('#banner'); b.textContent=t; b.hidden=false; clearTimeout(bannerT); bannerT=setTimeout(()=>b.hidden=true, 8000); }
+function onProfile(p){
+  $('#pfNote').textContent = p.set ? `만 ${p.age}세 · ${p.height_cm}cm · 카메라 ${p.mount_ko} (${p.cam_h}m)${p.child?' · 만 13세 미만이라 항상 볼 수 있어요':''}` : '아직 처음 설정을 안 했어요';
+  if(p.age!=null) $('#gAge').value=p.age;
+}
+$('#gAgeGo').onclick=()=>{ const a=parseInt($('#gAge').value,10); if(!(a>=3&&a<=120)){ say2('만 나이를 확인해 주세요.'); return; }
+  if(G.ws && G.ws.readyState===1){ G.ws.send(JSON.stringify({type:'profile', age:a})); say2('나이를 저장했어요.'); } else say2('연결이 끊겨서 저장하지 못했어요.'); };
+function onShare(s){
+  const was=G.share; G.share=!!s.on; G.shareUntil=s.until||0; document.body.classList.toggle('share-on', G.share);
+  const n=$('#shareNote');
+  if(s.reason==='child'){ n.textContent='만 13세 미만이라 위치와 영상을 항상 볼 수 있어요.'; if(!was && G.wantLive){ G.wantLive=false; openLive(); } return; }
+  if(G.share){ const min=Math.max(1, Math.round((G.shareUntil*1000-Date.now())/60000));
+    n.textContent = `${s.reason==='sos'?'도움 요청으로':'보행자가 허락해서'} ${min}분 동안 위치와 영상을 볼 수 있어요.`;
+    if(!was){ say2(n.textContent); if(G.wantLive){ G.wantLive=false; openLive(); } fetch(`/api/location?pin=${P()}`).then(r=>r.json()).then(j=>{ if(j.loc) setLoc(j.loc); }).catch(()=>{}); } }
+  else { n.textContent='위치와 영상은 보행자가 허락하거나 도움을 요청했을 때만 볼 수 있어요.'; if(was){ say2('위치와 영상 공유가 끝났어요.'); $('#liveClose').click(); } }
+}
+async function askShare(live){
+  if(G.share) return true;
+  G.wantLive=!!live;
+  const r=await fetch(`/api/share/request?pin=${P()}`,{method:'POST'}).catch(()=>null);
+  say2(r && r.ok ? '보행자에게 허락을 요청했어요. 보행자가 허락하면 바로 보여요.' : '요청을 보내지 못했어요.');
+  return false;
+}
+$('#gMsgGo').onclick=()=>{ const t=$('#gMsg').value.trim(); if(!t) return;
+  if(!G.ws || G.ws.readyState!==1){ say2('연결이 끊겨서 보내지 못했어요.'); return; }
+  G.ws.send(JSON.stringify({type:'g_msg', text:t})); $('#gMsg').value=''; };
+$('#gMsg').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#gMsgGo').click(); });
+function openLive(){ const im=$('#liveImg'); $('#live').hidden=false; $('#liveMsg').textContent='연결하는 중...';
+  im.onload=()=>{ $('#liveMsg').textContent='인식한 물체에 상자가 표시돼요.'; };
+  im.onerror=()=>{ $('#liveMsg').textContent='영상이 없어요. 보행자가 안내를 시작하면 보여요.'; };
+  im.src=`/api/live.mjpg?pin=${P()}&t=${Date.now()}`; }
+$('#liveBtn').onclick=async()=>{ if(await askShare(true)) openLive(); };
+$('#liveClose').onclick=()=>{ $('#liveImg').removeAttribute('src'); $('#live').hidden=true; };
+$('#mapBtn').onclick=async()=>{ if(!(await askShare(false))) return; if(G.loc) showAt(G.loc); else { go('home'); $('#mapCard').scrollIntoView({behavior:'smooth',block:'center'}); } };
+
+/* ── 푸시 알림 ── */
+const b64u=(s)=>{ const p='='.repeat((4-s.length%4)%4), r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from([...r].map(c=>c.charCodeAt(0))); };
+async function pushState(){
+  const btn=$('#pushBtn'), note=$('#pushNote');
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)){
+    btn.disabled=true; btn.textContent='지원 안 함';
+    note.textContent = /iPhone|iPad/.test(navigator.userAgent) ? '아이폰은 사파리에서 공유 → 홈 화면에 추가한 앱에서 켤 수 있어요' : '이 브라우저는 푸시 알림을 지원하지 않아요'; return; }
+  if(!window.isSecureContext){ btn.disabled=true; btn.textContent='HTTPS 필요'; note.textContent='https 주소(터널 주소)로 열어야 켤 수 있어요'; return; }
+  const reg=await navigator.serviceWorker.register('/sw.js'); const sub=await reg.pushManager.getSubscription();
+  btn.textContent = sub ? '끄기' : '켜기'; btn.classList.toggle('primary', !sub);
+  note.textContent = sub ? '켜져 있어요. 화면을 닫아도 알림이 와요' : '보호자 화면을 닫아도 폰 알림으로 와요';
+}
+$('#pushBtn').onclick=async()=>{
+  const btn=$('#pushBtn'); btn.disabled=true;
+  try{
+    const reg=await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(sub){ await fetch(`/api/push/unsubscribe?pin=${P()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}); await sub.unsubscribe(); }
+    else{
+      if(await Notification.requestPermission()!=='granted') throw new Error('알림 권한을 허용해 주세요');
+      const k=await (await fetch('/api/push/key')).json(); if(!k.ok) throw new Error('서버에서 푸시를 쓸 수 없어요 (pywebpush 설치 필요)');
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(k.key)});
+      const r=await fetch(`/api/push/subscribe?pin=${P()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(), sens:G.o.sens})});
+      if(!r.ok) throw new Error('서버에 등록하지 못했어요');
+    }
+  }catch(e){ $('#pushNote').textContent=String(e.message||e); }
+  btn.disabled=false; pushState().catch(()=>{});
+};
+
+/* ── 설정 ── */
+function applyOpts(){ const o=G.o; $('#sens').value=o.sens; $('#sound').checked=o.sound; $('#vib').checked=o.vib; $('#quiet').checked=o.quiet; $('#qFrom').value=o.qFrom; $('#qTo').value=o.qTo; }
+for(const [id,key] of [['sens','sens'],['sound','sound'],['vib','vib'],['quiet','quiet'],['qFrom','qFrom'],['qTo','qTo']])
+  $('#'+id).addEventListener('input',async e=>{ G.o[key]= e.target.type==='checkbox'? e.target.checked : e.target.value; save();
+    if(key==='sens' && 'serviceWorker' in navigator){ const reg=await navigator.serviceWorker.getRegistration('/'); const sub=reg && await reg.pushManager.getSubscription();
+      if(sub) fetch(`/api/push/subscribe?pin=${P()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(), sens:G.o.sens})}); } });
+$('#pinGo').onclick = ()=> enter($('#pin').value.trim());
+$('#pin').addEventListener('keydown',e=>{ if(e.key==='Enter') enter($('#pin').value.trim()); });
+
+/* ── 탭 전환 ── */
+const VIEWS=['home','log','set'];
+function go(v){ const n=VIEWS.indexOf(v); if(n<0||n===curV) return;
+  VIEWS.forEach((k,i)=>{ const el=document.getElementById('v-'+k); el.classList.toggle('on',i===n); el.classList.toggle('before',i<n); });
+  document.querySelectorAll('.tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===n));
+  $('#ind').style.transform=`translateX(${n*100}%)`; curV=n;
+  $('.gsay').style.visibility = $('.acts').style.visibility = n===0 ? '' : 'hidden';
+  if(v==='log'){ G.lastSeen=Math.max(0,...G.alerts.keys()); save(); render(); }
+  if(v==='home' && map) setTimeout(()=>map.invalidateSize(),300); }
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+$('#toLog').onclick=()=>go('log');
+
+addEventListener('splashdone', ()=>document.body.classList.add('enter'));
+/* 절전: 화면을 닫거나 다른 앱으로 가면 5분 뒤 서버 연결을 끊어 GPU 가 혼자 돌지 않게 한다. 돌아오면 다시 연결.
+   (보호자 알림은 푸시로 오므로 연결이 없어도 받는다) */
+let hideT=null;
+document.addEventListener('visibilitychange', ()=>{
+  clearTimeout(hideT);
+  if(document.hidden){ hideT=setTimeout(()=>{ const ws=G.ws; G.ws=null; try{ ws && ws.close(); }catch(e){} $('#liveClose').click(); }, 300000); }
+  else if(G.pin && (!G.ws || G.ws.readyState>1)){ connect(); resync(); }
+});
+load(); applyOpts();
+const qpin = new URLSearchParams(location.search).get('pin');
+const qpair = new URLSearchParams(location.search).get('pair');
+async function pairWith(code){   /* QR · 공유 링크: 1회용 코드를 이 기기의 연결 토큰으로 바꿔 저장 → 다음부터 자동 연결 */
+  history.replaceState(null,'','/guardian');
+  const r = await fetch(`/api/pair?code=${encodeURIComponent(code)}`, {method:'POST'}).catch(()=>null);
+  if(r && r.ok){ const j = await r.json(); if(await enter(j.token)) return; }
+  if(G.pin && await enter(G.pin)) return;      // 이미 연결된 기기가 같은 QR 을 다시 찍은 경우
+  gate(true,true); $('#pinErr').textContent = r ? '연결 QR이 만료됐거나 이미 쓰였어요. 보행자 앱에서 새로 띄워 주세요.' : '서버에 닿지 않아요.';
+}
+if(qpair){ pairWith(qpair); } else if(qpin){ history.replaceState(null,'','/guardian'); enter(qpin); } else if(G.pin){ enter(G.pin); } else gate(true,false);
+window.__guardian = {G, wanted, onMsg, setLoc, notify};
+</script>
+</body>
+</html>
