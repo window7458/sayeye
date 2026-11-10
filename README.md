@@ -88,6 +88,7 @@
 | 보호자 메시지 | 보호자가 보낸 글을 음성으로 읽어 줌 |
 | 안내 멈춤 알림 | 결과가 4초 넘게 안 오면 "안내가 잠시 멈췄어요. 주변을 조심하세요" |
 | 절전 | 안내 중이 아니고 5분 동안 아무것도 안 하면 서버 연결을 끊음(GPU 요금 방지), 누르거나 말하면 다시 연결 |
+| 스마트폰 전용 | 라즈베리파이 카메라는 뺐다 (11/10). 카메라 · 센서 모두 폰 |
 | 접근성 | 고대비(검정/노랑), 터치 안내(한 번 누르면 읽고 두 번 누르면 실행), 스크린리더 라벨, 음성 속도 · 크기, 다크 모드 |
 | 센서 기록 | GPS · 자이로 · 가속도 · 방향을 Sensor Logger 형식 CSV로 저장(`sessions/`) |
 
@@ -114,7 +115,7 @@
 | `alerts.py` | 보호자 알림 센터 (분류 · 묶기 · 사진 · 영상 · 30일 보관 · 공유 시간) |
 | `push.py` | 보호자 푸시 |
 | `face_blur.py` | 나가는 영상 · 사진의 얼굴 가리기 (인식은 원본으로 먼저 끝냄) |
-| `sources.py` | 폰 프레임(SEF1 시각 헤더) · 카메라 URL |
+| `sources.py` | 폰 프레임(SEF1 시각 헤더) |
 | `sensors.py` | 센서 CSV 기록 |
 | `web/` | 보행자 · 보호자 · 개발자 화면, Pretendard 서브셋 글꼴(OFL), 로딩 화면 |
 
@@ -201,7 +202,8 @@ SJ `docs/앱_연동_가이드.md` 기준 연결 계획(진행 중):
   → answer 를 Zephyr 음성으로 읽기. "더 자세히" · "간판에 뭐라고 써 있어?" 는 같은 사진으로 이어서, "그만" 이면 멈춤
   → 읽는 중 위험 경고가 오면 끊고 경고 먼저
 ```
-- 풍경 서버는 GPU 한 장(24 GB)을 거의 다 써서 **경고 서버와 따로** 둔다(Cloud Run L4 한 대 더, 안 쓰면 0대). 보행자가 "시작"하면 미리 깨운다.
+- 풍경 서버는 GPU 한 장(24 GB)을 거의 다 써서 **경고 서버와 따로** 둔다(Cloud Run L4 한 대 더, 안 쓰면 0대).
+- **보행 시작하면 같이 깨운다:** 앱 서버에 `SCENE_URL`(풍경 서버 주소)을 넣으면, 보행자가 시작할 때 `/api/health`를 불러 깨우고 걷는 동안 4분마다 다시 불러 잠들지 않게 한다 (`tests/scene_wake_test.py`).
 - 폰이 이미 말을 글로 바꾸므로 풍경 서버의 Whisper는 쓰지 않는다(`/api/text`).
 - `code/runtime/vlm_worker.py` · `code/p0/` · `vlm/code/vlm_describe/` 는 SJ 6주차 경고-VLM 코드로, 최종 앱에서는 쓰지 않는다(기록용).
 
@@ -256,7 +258,7 @@ python server.py --host 127.0.0.1 --device cpu --key <접속키>
 .\deploy\deploy_gpu.ps1 -Project <프로젝트ID> -Key <접속키>
 ```
 
-시험 (`code/app/tests/`): `pairing_test` · `privacy_test` · `profile_test` · `imu_test` · `guardian_flow` · `alerts_rules_test` · `sensor_pi_flow` · `clip_test` · `smoke_test`(실제 YOLO).
+시험 (`code/app/tests/`): `pairing_test` · `privacy_test` · `profile_test` · `imu_test` · `guardian_flow` · `alerts_rules_test` · `sensor_flow` · `scene_wake_test` · `clip_test` · `smoke_test`(실제 YOLO).
 
 ---
 
