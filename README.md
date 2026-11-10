@@ -67,7 +67,7 @@
 | `deploy/`, `Dockerfile`, `.gcloudignore` | Cloud Run 배포(CPU · GPU), 이미지 빌드 | 앱 저장소 |
 | `detection/` | **모델 학습 전체 기록과 코드**: `ped_signal_kickboard/`(보행신호등 · 킥보드 데이터 구축 · 이어 학습), `model_training/`(데이터 파이프라인 · 단일 모델 만들기 · 평가 스크립트), `final_model/`(최종 모델 사용법 · 독립 시험 결과), `HANDOVER.md` · `docs/report/report.pdf`(5주차 seg10 학습) | `detection` 브랜치 `80ac0de` + 학습 PC 코드 폴더 |
 | `vlm/code/` | VLM · TTS 실행 서버: `vlm_describe/`(vLLM 서버 · 설명), `gpu_server_setup/`(A5000 서버 설치 · `start_servers.sh`), `voice_demo/`(말로 듣는 풍경), `scene_describe/` | `SJ` 브랜치 `fb08855` (박상준) |
-| `docs/` | `로컬실행_앱연결.md`(실행 · 폰 연결 전 과정), `트리거_v12.1_규칙정리.md`(태규 규칙 전체 정리), 디자인 시안, 작업 인계 문서 | 이번 정리 |
+| `docs/` | `로컬실행_앱연결.md`(실행 · 폰 연결 전 과정), `트리거_v12.1_규칙정리.md`(태규 규칙 전체 정리), 디자인(로딩 화면 · 화면 시안), 작업 인계 문서 | 이번 정리 |
 
 > 키 · 비밀번호 · 접속 키 · 사람이 찍힌 사진 · 원본 데이터는 넣지 않았다. 학습 코드의 API 키는 각자 PC의 파일에서 읽는다(`~/.roboflow_key`, `aihub_apikey.txt`, 저장소에 없음).
 
@@ -282,7 +282,6 @@ python server.py --host 127.0.0.1 --device cpu --vlm none --key <접속키>
 - **바닥 분할:** Mask2Former(인도 · 차도 · 횡단보도)를 넣으면 꺼져 있는 트리거 규칙("도로 위 차는 무시" 등)이 살아난다. GPU 속도 측정이 남았다.
 - **VLM:** Cloud Run 판엔 VLM이 꺼져 있다. 말로 듣는 풍경(SJ)도 앱에 연결해야 한다.
 - **백그라운드:** 웹앱은 화면을 켜 둬야 카메라가 돈다. 갤럭시는 안드로이드 앱으로 감싸면 백그라운드 동작이 가능하다. 아이폰은 애플 정책상 카메라 백그라운드가 불가능하다.
-- **로딩 화면:** 지금 앱의 로딩 화면(`web/splash.js`)은 외부 이미지를 참고한 그림이라 새 시안(`docs/design/로딩화면_새시안.*`)으로 바꿀 예정이다.
 - **다른 갈래:** 웹 Claude Code 세션이 만든 다른 갈래(앱 저장소 `wip/phone-only-handoff`, GCE 상시 서버 + A5000 작업 서버 구성)는 이 최종본에 합치지 않았다.
 
 ---
