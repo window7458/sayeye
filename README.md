@@ -25,6 +25,23 @@
 
 ---
 
+## 앱 SayEye 실행 · 연결 (11/10, 최종)
+
+최종 앱은 팀 저장소 **`final` 브랜치**에 모두 모았다 → 전체 설명은 `final` 브랜치 `README.md`.
+
+노트북(로컬)에서 서버를 띄워 폰을 연결하는 과정과 Cloud Run(GPU) 상시 배포 과정은 **[docs/로컬실행_앱연결.md](docs/로컬실행_앱연결.md)** 에 정리했다.
+
+| 방식 | 서버 | 폰 연결 |
+|---|---|---|
+| 노트북 | `python server.py --host 127.0.0.1 --device cpu --vlm none --key <접속키>` + `cloudflared tunnel --url http://localhost:8080` | `https://<터널 주소>/?k=<접속키>` |
+| Cloud Run GPU | `deploy/deploy_gpu.ps1 -Project <프로젝트> -Key <접속키>` (L4, 싱가포르, 안 쓰면 0대) | `https://sayeye-gpu-….a.run.app/?k=<접속키>` |
+
+- 보호자: 보행자 폰에서 "보호자 연결해줘" → QR을 보호자 폰으로 찍기
+- 폰 카메라 · 센서 · 푸시는 HTTPS에서만 켜진다. 공개 주소라 접속 키를 꼭 건다.
+- 프레임에 찍은 시각을 붙여 보내고(SEF1), 센서와 시간을 맞춰 트리거의 지평선 · 흔들림 · 보행 속도에 넣는다.
+
+---
+
 ## 7주차 (2026-10-13 ~ )
 
 > 상세: [`trigger_hitbox/README.md`](trigger_hitbox/README.md) · 버전별 변경: [`trigger_hitbox/CHANGELOG.md`](trigger_hitbox/CHANGELOG.md) · 결과 JSON: [`trigger_hitbox/eval_results/`](trigger_hitbox/eval_results/)
