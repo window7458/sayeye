@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말로 듣는 풍경</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 왼쪽 사진(카메라 · 예시 · 올리기), 오른쪽 말하기 버튼과 대화 기록. 폰에서는 위아래로 */
+:root{
+  color-scheme:light;
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#16201D; --muted:#56635F; --line:#D3DCD8;
+  --accent:#0C7A64; --accent-soft:#DDF0EA; --rec:#C2412D; --rec-soft:#F7E1DC; --warn:#A65A17; --warn-soft:#F6E6D6;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;
+  --bg:#101514;--surface:#18201E;--ink:#E5ECE9;--muted:#9AA8A3;--line:#2B3532;--accent:#3CC29F;--accent-soft:#163A31;--rec:#F07560;--rec-soft:#3D1F1A;--warn:#E3A266;--warn-soft:#3A2919;}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--accent);border-color:var(--accent)} .pill.bad{color:var(--rec);border-color:var(--rec)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h2{margin:0;font-size:15px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:14px;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:6px 10px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view{position:relative;width:100%;aspect-ratio:4/3;background:#0b0f0e;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.view video,.view img{width:100%;height:100%;object-fit:contain;display:block}
+.view .empty{color:#9AA8A3;font-size:14px;padding:16px;text-align:center}
+.samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;max-height:260px;overflow:auto}
+.samples button{padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.samples button[aria-pressed="true"]{border-color:var(--accent)}
+.samples img{width:100%;height:100%;object-fit:cover;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:13px;color:var(--muted)}
+/* 말하기 */
+.talk{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.mic{width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:var(--surface);font:inherit;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;box-shadow:0 0 0 0 var(--accent-soft);transition:box-shadow .15s}
+.mic.rec{background:var(--rec);box-shadow:0 0 0 10px var(--rec-soft)}
+.mic.busy{background:var(--muted)}
+.mic svg{width:30px;height:30px}
+.state{font-weight:700;font-size:17px}
+.meter{width:100%;height:28px;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+form.type{display:flex;gap:8px}
+form.type input{flex:1;min-width:0;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 10px}
+.settings{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.settings label{display:flex;gap:6px;align-items:center}
+/* 대화 기록 */
+.log{display:flex;flex-direction:column;gap:12px}
+.turn{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:28px 1fr;gap:8px 10px;background:var(--surface)}
+.turn .k{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.turn .v{min-width:0}
+.heard{font-size:17px;font-weight:500}
+.heard .w{border-bottom:2px solid transparent}
+.heard .w.mid{border-bottom-color:var(--warn)}
+.heard .w.low{border-bottom-color:var(--rec);color:var(--rec)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.intent{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 9px;background:var(--accent-soft);color:var(--accent)}
+.intent.unknown,.intent.stop{background:var(--warn-soft);color:var(--warn)}
+.thumb{width:120px;border-radius:6px;display:block}
+.answer{font-size:16px;max-width:68ch}
+.lvl{font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:0 6px;margin-left:6px}
+.total{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;flex:1;min-width:120px;background:var(--bg)}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.c-asr{background:#5B8DB8}.c-int{background:#B08A3E}.c-vlm{background:var(--accent)}
+.empty-log{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>말로 듣는 풍경</h1>
+      <p class="sub">버튼을 누르고 “풍경 묘사해줘”라고 말해 보세요. 말이 끝나면 저절로 멈추고, 들은 말 → 이해한 요청 → 답 순서로 보여 준 뒤 읽어 줍니다. 이어서 “더 자세히”, “간판에 뭐라고 써 있어?”처럼 물어볼 수 있습니다.</p>
+    </div>
+    <div class="pills" aria-live="polite"><span class="pill" id="p-vlm">Qwen 확인 중</span><span class="pill" id="p-asr">음성 인식</span><span class="pill" id="p-mic">마이크</span></div>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-label="사진">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="t-cam" aria-selected="false">카메라</button>
+        <button class="tab" role="tab" id="t-sam" aria-selected="true">예시 사진</button>
+        <button class="tab" role="tab" id="t-up" aria-selected="false">사진 올리기</button>
+      </div>
+      <div class="view" id="view"><div class="empty" id="view-empty">사진을 고르거나 카메라를 켜 주세요</div><video id="video" autoplay playsinline muted hidden></video><img id="photo" alt="지금 쓰는 사진" hidden></div>
+      <div id="pane-cam" hidden class="row"><button class="btn primary" id="cam-on">카메라 켜기</button><span class="note">켜 두면 “풍경 묘사해줘”라고 말할 때마다 그 순간을 찍습니다.</span></div>
+      <div id="pane-sam">
+        <div class="row" style="margin-bottom:8px"><label class="note" for="scene">장면</label><select id="scene"><option value="">전체</option><option value="outdoor_urban">도시 실외</option><option value="indoor">실내</option></select><span class="note">DOCCI 사진 150장</span></div>
+        <div class="samples" id="samples"></div>
+      </div>
+      <div id="pane-up" hidden class="row"><input type="file" id="file" accept="image/*" capture="environment"><span class="note">폰에서는 바로 찍을 수 있습니다.</span></div>
+    </section>
+
+    <section class="panel" aria-label="말하기">
+      <div class="talk">
+        <button class="mic" id="mic" aria-label="말하기 시작"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg><span id="mic-l">말하기</span></button>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+          <div class="state" id="state" aria-live="polite">버튼을 누르거나 스페이스바를 누른 채 말하세요</div>
+          <canvas class="meter" id="meter" aria-hidden="true"></canvas>
+          <div class="note">말이 끝나고 1초 조용하면 저절로 멈춥니다. 가장 긴 말은 10초.</div>
+        </div>
+      </div>
+      <div class="chips" aria-label="예시 말">
+        <button class="chip">풍경 묘사해줘</button><button class="chip">더 자세히 알려줘</button><button class="chip">간판에 뭐라고 써 있어?</button>
+        <button class="chip">왼쪽에 뭐 있어?</button><button class="chip">짧게 말해줘</button><button class="chip">다시 찍어줘</button>
+      </div>
+      <form class="type" id="type"><input id="typed" placeholder="마이크 대신 글로 입력해도 됩니다" aria-label="글로 입력"><button class="btn" type="submit">보내기</button></form>
+      <div class="settings">
+        <label><input type="checkbox" id="auto-say" checked> 답을 바로 읽기</label>
+        <label>읽는 빠르기 <input type="range" id="rate" min="0.7" max="1.6" step="0.1" value="1.1"><span id="rate-v" class="meta">1.1</span></label>
+        <button class="btn" id="reset">새로 시작</button>
+      </div>
+      <h2>대화</h2>
+      <div class="legend"><span><i class="c-asr"></i>음성 인식</span><span><i class="c-int"></i>요청 구분</span><span><i class="c-vlm"></i>Qwen 답</span></div>
+      <div class="log" id="log"><div class="empty-log" id="log-empty">아직 대화가 없습니다. 사진을 고른 뒤 “풍경 묘사해줘”라고 말해 보세요.</div></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const h = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='class') e.className=v; else if (v!=null) e.setAttribute(k,v); } for (const c of kids.flat()) if (c!=null) e.append(c.nodeType?c:document.createTextNode(c)); return e; };
+let SID = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2);
+const INTENT = {describe:'풍경 묘사', more:'더 자세히', shorter:'더 짧게', question:'질문', retake:'다시 찍기', stop:'그만', unknown:'못 알아들음'};
+const LEVEL = {short:'짧게', medium:'보통', long:'자세히'};
+
+/* ---------- 상태 표시 ---------- */
+fetch('api/health').then(r=>r.json()).then(j=>{ const p=$('#p-vlm'); p.textContent = j.vlm ? 'Qwen 연결됨' : 'Qwen 연결 안 됨'; p.className='pill '+(j.vlm?'ok':'bad'); $('#p-asr').textContent='음성 인식 · '+j.whisper.split('/').pop()+' ('+j.device+')'; $('#p-asr').className='pill ok'; }).catch(()=>{ $('#p-vlm').textContent='서버 연결 안 됨'; $('#p-vlm').className='pill bad'; });
+const setState = t => $('#state').textContent = t;
+
+/* ---------- 사진 ---------- */
+let photoBlob = null, camStream = null, mode = 'sam';
+function showPhoto(url){ $('#photo').src=url; $('#photo').hidden=false; $('#video').hidden=true; $('#view-empty').hidden=true; }
+function tab(k){ mode=k; [['cam','#t-cam','#pane-cam'],['sam','#t-sam','#pane-sam'],['up','#t-up','#pane-up']].forEach(([n,t,p])=>{ $(t).setAttribute('aria-selected', n===k); $(p).hidden = n!==k; });
+  if (k==='cam' && camStream){ $('#video').hidden=false; $('#photo').hidden=true; $('#view-empty').hidden=true; } else if (k!=='cam' && photoBlob){ showPhoto(URL.createObjectURL(photoBlob)); } }
+$('#t-cam').onclick=()=>tab('cam'); $('#t-sam').onclick=()=>tab('sam'); $('#t-up').onclick=()=>tab('up');
+async function sendImage(blob){ photoBlob = blob; const f=new FormData(); f.append('session',SID); f.append('image',blob,'p.jpg'); await fetch('api/image',{method:'POST',body:f}); }
+let SAMPLES = [];
+function drawSamples(){ const sc=$('#scene').value; const box=$('#samples'); box.replaceChildren(...SAMPLES.filter(s=>!sc||s.scene===sc).map(s=>{
+  const b=h('button',{'aria-pressed':'false','aria-label':(s.scene==='indoor'?'실내':'도시 실외')+' 사진 '+s.name}, h('img',{src:'api/sample/'+s.name+'?w=200',loading:'lazy',alt:''}));
+  b.onclick=async()=>{ box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+    const blob=await (await fetch('api/sample/'+s.name)).blob(); await sendImage(blob); showPhoto(URL.createObjectURL(blob)); setState('사진을 골랐어요. “풍경 묘사해줘”라고 말해 보세요.'); };
+  return b; })); }
+fetch('api/samples').then(r=>r.json()).then(j=>{ SAMPLES=j; drawSamples(); });
+$('#scene').onchange=drawSamples;
+$('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; await sendImage(f); showPhoto(URL.createObjectURL(f)); setState('사진을 올렸어요.'); };
+$('#cam-on').onclick=async()=>{
+  if (camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; $('#cam-on').textContent='카메라 켜기'; $('#video').hidden=true; return; }
+  try{ camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}}); $('#video').srcObject=camStream; $('#video').hidden=false; $('#photo').hidden=true; $('#view-empty').hidden=true; $('#cam-on').textContent='카메라 끄기'; }
+  catch(e){ setState('카메라를 쓸 수 없어요: '+e.message); }
+};
+function grabFrame(){ return new Promise(res=>{ const v=$('#video'); if(!camStream||!v.videoWidth) return res(null); const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); c.toBlob(b=>res(b),'image/jpeg',0.9); }); }
+
+/* ---------- 읽기 ---------- */
+let koVoice=null; function pickVoice(){ koVoice = speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko')) || null; }
+try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }catch(e){}
+function say(text){ try{ speechSynthesis.cancel(); if(!text) return; const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; if(koVoice) u.voice=koVoice; u.rate=+$('#rate').value; u.onend=()=>{ if(!rec) setState('다시 말하려면 버튼을 누르세요'); }; setState('읽는 중… (말하기 버튼을 누르면 멈춰요)'); speechSynthesis.speak(u); }catch(e){} }
+$('#rate').oninput=e=>$('#rate-v').textContent=e.target.value;
+
+/* ---------- 녹음 + 말 끝 자동 감지 ---------- */
+let ac, an, src, stream, rec=null, chunks=[], vad={};
+const meter=$('#meter'), mg=meter.getContext('2d');
+async function ensureMic(){ if (stream) return; stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  ac = new (window.AudioContext||window.webkitAudioContext)(); src=ac.createMediaStreamSource(stream); an=ac.createAnalyser(); an.fftSize=1024; src.connect(an);
+  $('#p-mic').textContent='마이크 켜짐'; $('#p-mic').className='pill ok'; loop(); }
+function rms(){ const d=new Float32Array(an.fftSize); an.getFloatTimeDomainData(d); let s=0; for(const x of d) s+=x*x; return Math.sqrt(s/d.length); }
+function loop(){ const r=rms(), W=meter.clientWidth, H=meter.clientHeight, dpr=devicePixelRatio||1; if(meter.width!==W*dpr){ meter.width=W*dpr; meter.height=H*dpr; }
+  mg.setTransform(dpr,0,0,dpr,0,0); mg.clearRect(0,0,W,H); const lv=Math.min(1,r*12);
+  mg.fillStyle=getComputedStyle(document.body).getPropertyValue(rec?'--rec':'--line').trim(); mg.fillRect(0,H/2-5,W*lv,10);
+  mg.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted').trim(); mg.fillRect(W*Math.min(1,vad.thr*12||0),H/2-9,2,18);
+  if (rec){ const now=performance.now(); if (r>vad.thr){ vad.heard=true; vad.last=now; }
+    if (vad.heard && now-vad.last>1000) stopRec(); else if (!vad.heard && now-vad.t0>6000) stopRec(true); else if (now-vad.t0>10000) stopRec(); }
+  requestAnimationFrame(loop); }
+async function startRec(){ try{ speechSynthesis.cancel(); }catch(e){}
+  try{ await ensureMic(); }catch(e){ setState('마이크를 쓸 수 없어요: '+e.message+' (주소가 http://localhost 인지 확인)'); $('#p-mic').className='pill bad'; return; }
+  if (ac.state==='suspended') await ac.resume();
+  let base=0; for(let i=0;i<5;i++) base=Math.max(base,rms()); vad={t0:performance.now(), heard:false, last:0, thr:Math.max(0.015, base*2.5)};
+  const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m)) || '';
+  chunks=[]; rec=new MediaRecorder(stream, mime?{mimeType:mime}:{}); rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{ const r=rec; rec=null; $('#mic').classList.remove('rec'); $('#mic-l').textContent='말하기'; if (r._cancel){ setState('말소리가 들리지 않았어요. 다시 눌러 주세요.'); return; } send(new Blob(chunks,{type:r.mimeType||'audio/webm'})); };
+  rec.start(); $('#mic').classList.add('rec'); $('#mic-l').textContent='듣는 중'; setState('듣는 중… 말해 보세요');
+}
+function stopRec(cancel){ if(!rec||rec.state!=='recording') return; rec._cancel=!!cancel; rec.stop(); }
+$('#mic').onclick=()=>{ if (busy) return; rec ? stopRec() : startRec(); };
+let spaceDown=false;
+addEventListener('keydown',e=>{ if(e.code==='Space'&&!spaceDown&&document.activeElement.tagName!=='INPUT'){ e.preventDefault(); spaceDown=true; if(!rec&&!busy) startRec(); } });
+addEventListener('keyup',e=>{ if(e.code==='Space'&&spaceDown){ spaceDown=false; e.preventDefault(); } });
+
+/* ---------- 서버로 보내기 ---------- */
+let busy=false;
+async function send(audio, text){
+  busy=true; $('#mic').classList.add('busy'); setState(audio?'알아듣는 중…':'생각하는 중…');
+  const f=new FormData(); f.append('session',SID);
+  if (audio) f.append('audio',audio,'a.webm'); else f.append('text',text);
+  const frame = (mode==='cam') ? await grabFrame() : null; if (frame) f.append('image',frame,'cam.jpg');
+  const t=performance.now();
+  try{ const r=await fetch(audio?'api/voice':'api/text',{method:'POST',body:f}); if(!r.ok) throw new Error('서버 오류 '+r.status); const j=await r.json(); j.timing.round_ms=Math.round(performance.now()-t); addTurn(j);
+    if (j.intent.intent==='stop'){ try{speechSynthesis.cancel();}catch(e){} setState('멈췄어요.'); }
+    else if ($('#auto-say').checked) say(j.answer); else setState('답이 왔어요.'); }
+  catch(e){ setState('문제가 생겼어요: '+e.message); }
+  busy=false; $('#mic').classList.remove('busy');
+}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if(!busy) send(null,c.textContent); });
+$('#type').onsubmit=e=>{ e.preventDefault(); const v=$('#typed').value.trim(); if(v&&!busy){ send(null,v); $('#typed').value=''; } };
+$('#reset').onclick=()=>{ SID = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2); $('#log').replaceChildren(h('div',{class:'empty-log'},'새로 시작했어요. 사진을 고른 뒤 말해 보세요.')); if(photoBlob) sendImage(photoBlob); try{speechSynthesis.cancel();}catch(e){} };
+
+function addTurn(j){
+  { const e0=$('#log').querySelector('.empty-log'); if(e0) e0.remove(); }
+  const a=j.asr, T=j.timing, it=j.intent;
+  const heard = a.words && a.words.length ? h('div',{class:'heard'}, ...a.words.map(w=>h('span',{class:'w '+(w.p<0.5?'low':w.p<0.8?'mid':''),title:`확신 ${Math.round(w.p*100)}% · ${w.s}–${w.e}초`}, w.w)))
+                                          : h('div',{class:'heard'}, a.text || '(들린 말 없음)');
+  const asrMeta = a.typed ? '직접 입력' : `녹음 ${a.duration}초 · 말소리 ${a.speech}초 · 인식 ${T.asr_ms} ms · 말 없음 확률 ${Math.round((a.no_speech||0)*100)}%`;
+  const total = T.asr_ms + T.intent_ms + T.vlm_ms || 1;
+  const bar = h('div',{class:'bar',title:'걸린 시간 비율'}, h('span',{class:'c-asr',style:`width:${T.asr_ms/total*100}%`}), h('span',{class:'c-int',style:`width:${T.intent_ms/total*100}%`}), h('span',{class:'c-vlm',style:`width:${T.vlm_ms/total*100}%`}));
+  const replay = h('button',{class:'btn'},'다시 듣기'); replay.onclick=()=>say(j.answer);
+  const card = h('article',{class:'turn'},
+    h('div',{class:'k'},'① 들음'), h('div',{class:'v'}, heard, h('div',{class:'meta'}, asrMeta)),
+    h('div',{class:'k'},'② 이해'), h('div',{class:'v'}, h('span',{class:'intent '+it.intent}, INTENT[it.intent]||it.intent), ' ', h('span',{class:'meta'}, `${it.by==='rule'?'규칙':'Qwen'} · ${T.intent_ms} ms`), it.question ? h('div',{class:'note'}, '질문: '+it.question) : null),
+    j.image ? h('div',{class:'k'},'③ 사진') : null, j.image ? h('div',{class:'v'}, h('img',{class:'thumb',src:j.image,alt:'이번에 본 사진'})) : null,
+    h('div',{class:'k'},'④ 답'), h('div',{class:'v'}, h('div',{class:'answer'}, j.answer || '(멈춤)', j.level ? h('span',{class:'lvl'}, LEVEL[j.level]) : null), h('div',{class:'meta'}, `Qwen ${T.vlm_ms} ms`)),
+    h('div',{class:'total'}, h('span',{class:'meta'}, `전체 ${(T.total_ms/1000).toFixed(1)}초 (서버) · ${(T.round_ms/1000).toFixed(1)}초 (왕복)`), bar, j.answer ? replay : null));
+  $('#log').prepend(card);
+}
+</script>
+</body>
+</html>
