@@ -39,7 +39,7 @@
                                                   ④ 문장: "1시 방향, 이동 중인 차량에 유의하세요."
  경고 음성 (Zephyr MP3) ◀─── /api/tts ───────  ⑤ 음성: Google TTS Zephyr, 경고 206문장 미리 합성
  화면 색: 파랑(평소) 노랑(주의) 빨강(위험)        ⑥ 보호자 알림: 분류·묶기·사진(얼굴 가림)·영상 ───────▶  알림 · 푸시 · (공유 시) 지도 · 실시간 영상
-                                                  ⑦ (선택) VLM 설명: vLLM Qwen2.5-VL (GPU 서버)
+                                                  ⑦ (요청 때만) "주변 설명해줘" → 풍경 서버 묘사
 ```
 
 | 부분 | 최종 선택 |
@@ -50,7 +50,7 @@
 | 음성 | Google Cloud TTS `ko-KR-Chirp3-HD-Zephyr` (여자 목소리). 경고 206문장 미리 합성 |
 | 앱 | 폰 브라우저 웹앱(PWA) + FastAPI 서버. 보행자 · 보호자 · 개발자 화면 |
 | 서버 | Google Cloud Run GPU(L4, 싱가포르), 안 쓰면 0대 → 요금 없음 |
-| VLM | vLLM Qwen2.5-VL-7B (박상준 SJ 코드). 코드는 연결돼 있고, Cloud Run 판은 꺼 둠(경고만) |
+| VLM | 경고엔 안 씀. "주변 설명해줘" 요청 때만 SJ "말로 듣는 풍경" 서버(Qwen3.5-9B)로 묘사 — 연결 진행 중 |
 
 ---
 
@@ -114,7 +114,6 @@
 | `alerts.py` | 보호자 알림 센터 (분류 · 묶기 · 사진 · 영상 · 30일 보관 · 공유 시간) |
 | `push.py` | 보호자 푸시 |
 | `face_blur.py` | 나가는 영상 · 사진의 얼굴 가리기 (인식은 원본으로 먼저 끝냄) |
-| `scene.py` | 특별 장면(불꽃놀이 · 벚꽃길) VLM 묘사 |
 | `sources.py` | 폰 프레임(SEF1 시각 헤더) · 카메라 URL |
 | `sensors.py` | 센서 CSV 기록 |
 | `web/` | 보행자 · 보호자 · 개발자 화면, Pretendard 서브셋 글꼴(OFL), 로딩 화면 |
@@ -192,20 +191,19 @@
 
 ## 8. VLM 연결 방식
 
+**경고에는 VLM을 쓰지 않는다.** 경고는 트리거 문장만 바로 말한다(VLM 때문에 늦어지지 않게). 예전에 있던 "경고 뒤 VLM 설명"과 "5초마다 특별 장면 묻기"는 11/10에 뺐다.
+
+VLM은 보행자가 **"주변 설명해줘 · 풍경 묘사해줘 · 여기 어때 · 뭐가 보여"** 라고 할 때만 쓴다 — 박상준 SJ 브랜치의 **"말로 듣는 풍경"** 서버(`vlm/code/voice_demo/`, Qwen3.5-9B).
+SJ `docs/앱_연동_가이드.md` 기준 연결 계획(진행 중):
 ```
-트리거 경고(주의 · 위험) ──▶ code/runtime/vlm_worker.py ── OpenAI 호환 API ──▶ vLLM (Qwen2.5-VL-7B)
-                              (그 순간 사진 + 상자 그린 이미지,                    vlm/code/vlm_describe/serve_vllm.py
-                               한국어 짧은 설명 지시문)                            (= code/p0/serve_vllm.py)
-5초마다 ─────────────────▶ code/app/scene.py ── 같은 서버 ── "특별한 장면?" (불꽃놀이 · 벚꽃길 …)
+보행자 "주변 설명해줘" → 앱: "주변을 보고 있어요" (기다림 안내)
+  → 그 순간 사진 + 알아들은 말 → SayEye 서버 → 풍경 서버 POST /api/text (session, text, image)
+  → answer 를 Zephyr 음성으로 읽기. "더 자세히" · "간판에 뭐라고 써 있어?" 는 같은 사진으로 이어서, "그만" 이면 멈춤
+  → 읽는 중 위험 경고가 오면 끊고 경고 먼저
 ```
-- **실행:** GPU 서버에서 `python serve_vllm.py qwen2_5-vl-7b --gpu-util 0.80` → 앱 서버를 `--vlm-url http://<서버>:8000/v1` 로 켠다.
-- **문장:** 경고 문장은 트리거가 이미 방향 · 대상 · 움직임을 말하므로, VLM 설명은 그 뒤에 덧붙는 보조다(급한 경고를 늦추지 않음).
-- **서버 꺼짐:** VLM 서버가 꺼져 있으면 경고만 낸다.
-- **Cloud Run:** 최종 Cloud Run 판은 `--vlm none`이다. VLM 서버를 함께 띄우려면 GPU 메모리와 비용이 더 든다.
-- **SJ 브랜치의 다른 기능:**
-  - **말로 듣는 풍경** (`vlm/code/voice_demo/`): Whisper large-v3-turbo + Qwen3.5-9B, RTX 3090. "풍경 묘사해줘"라고 하면 사진 한 장으로 설명하고 질문에 답한다.
-  - **A5000 서버 구성** (`vlm/code/gpu_server_setup/start_servers.sh`): vLLM + Supertonic TTS
-  - 앱 연동은 SJ `docs/앱_연동_가이드.md` 기준으로 준비 단계다. 이 최종 앱에는 아직 연결되지 않았다.
+- 풍경 서버는 GPU 한 장(24 GB)을 거의 다 써서 **경고 서버와 따로** 둔다(Cloud Run L4 한 대 더, 안 쓰면 0대). 보행자가 "시작"하면 미리 깨운다.
+- 폰이 이미 말을 글로 바꾸므로 풍경 서버의 Whisper는 쓰지 않는다(`/api/text`).
+- `code/runtime/vlm_worker.py` · `code/p0/` · `vlm/code/vlm_describe/` 는 SJ 6주차 경고-VLM 코드로, 최종 앱에서는 쓰지 않는다(기록용).
 
 ---
 
@@ -250,7 +248,7 @@
 ```powershell
 # 노트북
 cd code\app; pip install -r requirements.txt
-python server.py --host 127.0.0.1 --device cpu --vlm none --key <접속키>
+python server.py --host 127.0.0.1 --device cpu --key <접속키>
 & "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://localhost:8080   # 다른 창
 # 폰: https://<터널 주소>/?k=<접속키>   보호자: 보행자 폰에서 "보호자 연결해줘" → QR
 
@@ -258,7 +256,7 @@ python server.py --host 127.0.0.1 --device cpu --vlm none --key <접속키>
 .\deploy\deploy_gpu.ps1 -Project <프로젝트ID> -Key <접속키>
 ```
 
-시험 (`code/app/tests/`): `pairing_test` · `privacy_test` · `profile_test` · `imu_test` · `guardian_flow` · `alerts_rules_test` · `vlm_wiring_test` · `sensor_pi_flow` · `clip_test` · `smoke_test`(실제 YOLO).
+시험 (`code/app/tests/`): `pairing_test` · `privacy_test` · `profile_test` · `imu_test` · `guardian_flow` · `alerts_rules_test` · `sensor_pi_flow` · `clip_test` · `smoke_test`(실제 YOLO).
 
 ---
 
@@ -280,7 +278,7 @@ python server.py --host 127.0.0.1 --device cpu --vlm none --key <접속키>
 - **실제 폰 확인:** 처음 설정 · QR 연결 · 공유 허락 · 넘어짐 · 절전 · 새 음성 · 센서 넣기를 갤럭시에서 끝까지 확인해야 한다(테스트는 모두 통과).
 - **센서 효과:** 센서를 넣었을 때 정확도가 얼마나 좋아지는지는 갤럭시 실기 기록(영상 + 센서)으로 비교해야 한다.
 - **바닥 분할:** Mask2Former(인도 · 차도 · 횡단보도)를 넣으면 꺼져 있는 트리거 규칙("도로 위 차는 무시" 등)이 살아난다. GPU 속도 측정이 남았다.
-- **VLM:** Cloud Run 판엔 VLM이 꺼져 있다. 말로 듣는 풍경(SJ)도 앱에 연결해야 한다.
+- **VLM:** "주변 설명해줘" → 말로 듣는 풍경(SJ) 연결과 풍경 서버 배포가 남았다.
 - **백그라운드:** 웹앱은 화면을 켜 둬야 카메라가 돈다. 갤럭시는 안드로이드 앱으로 감싸면 백그라운드 동작이 가능하다. 아이폰은 애플 정책상 카메라 백그라운드가 불가능하다.
 - **다른 갈래:** 웹 Claude Code 세션이 만든 다른 갈래(앱 저장소 `wip/phone-only-handoff`, GCE 상시 서버 + A5000 작업 서버 구성)는 이 최종본에 합치지 않았다.
 
