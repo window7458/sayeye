@@ -33,7 +33,7 @@
 
 | 방식 | 서버 | 폰 연결 |
 |---|---|---|
-| 노트북 | `python server.py --host 127.0.0.1 --device cpu --vlm none --key <접속키>` + `cloudflared tunnel --url http://localhost:8080` | `https://<터널 주소>/?k=<접속키>` |
+| 노트북 | `python server.py --host 127.0.0.1 --device cpu --key <접속키>` + `cloudflared tunnel --url http://localhost:8080` | `https://<터널 주소>/?k=<접속키>` |
 | Cloud Run GPU | `deploy/deploy_gpu.ps1 -Project <프로젝트> -Key <접속키>` (L4, 싱가포르, 안 쓰면 0대) | `https://sayeye-gpu-….a.run.app/?k=<접속키>` |
 
 - 보호자: 보행자 폰에서 "보호자 연결해줘" → QR을 보호자 폰으로 찍기
