@@ -52,7 +52,7 @@
 | 앱 | 폰 브라우저 웹앱(PWA) + FastAPI 서버. 보행자 · 보호자 · 개발자 화면 |
 | 서버 | Google Cloud Run GPU(L4, 싱가포르), 안 쓰면 0대 → 요금 없음 |
 | 길 안내 · 교통 | TMAP 도보 길 안내(계단 제외 · 휘는 길), 버스 도착(TAGO · 서울), 지하철 엘리베이터 · 다음 열차 · 승강장 가는 길(KRIC) — 물어볼 때만 |
-| VLM | 경고엔 안 씀. "주변 설명해줘" 요청 때만 SJ "말로 듣는 풍경" 서버(Qwen3.5-9B)로 묘사 — 연결 진행 중 |
+| VLM | 경고엔 안 씀. "주변 설명해줘" 요청 때만 SJ "말로 듣는 풍경" 서버(Qwen3.5-9B, Cloud Run L4 따로)로 묘사 |
 
 ---
 
@@ -279,16 +279,23 @@
 **경고에는 VLM을 쓰지 않는다.** 경고는 트리거 문장만 바로 말한다(VLM 때문에 늦어지지 않게). 예전에 있던 "경고 뒤 VLM 설명"과 "5초마다 특별 장면 묻기"는 11/10에 뺐다.
 
 VLM은 보행자가 **"주변 설명해줘 · 풍경 묘사해줘 · 여기 어때 · 뭐가 보여"** 라고 할 때만 쓴다 — 박상준 SJ 브랜치의 **"말로 듣는 풍경"** 서버(`vlm/code/voice_demo/`, Qwen3.5-9B).
-SJ `docs/앱_연동_가이드.md` 기준 연결 계획(진행 중):
+SJ `docs/앱_연동_가이드.md` 기준으로 연결했다:
 ```
-보행자 "주변 설명해줘" → 앱: "주변을 보고 있어요" (기다림 안내)
-  → 그 순간 사진 + 알아들은 말 → SayEye 서버 → 풍경 서버 POST /api/text (session, text, image)
-  → answer 를 Zephyr 음성으로 읽기. "더 자세히" · "간판에 뭐라고 써 있어?" 는 같은 사진으로 이어서, "그만" 이면 멈춤
+보행자 "주변 설명해줘" → 앱: "주변을 보고 있어요" (기다림 안내, 답은 최대 7초 기다림)
+  → 그 순간 사진 + 알아들은 말 → SayEye 서버 POST /api/scene → 풍경 서버 POST /api/text (session, text, image)
+  → answer 를 Zephyr 음성으로 읽기. "더 자세히" · "간판에 뭐라고 써 있어?" 는 같은 사진 · 같은 대화로 이어서, "그만" 이면 멈춤
   → 읽는 중 위험 경고가 오면 끊고 경고 먼저
 ```
-- 풍경 서버는 GPU 한 장(24 GB)을 거의 다 써서 **경고 서버와 따로** 둔다(Cloud Run L4 한 대 더, 안 쓰면 0대).
-- **보행 시작하면 같이 깨운다:** 앱 서버에 `SCENE_URL`(풍경 서버 주소)을 넣으면, 보행자가 시작할 때 `/api/health`를 불러 깨우고 걷는 동안 4분마다 다시 불러 잠들지 않게 한다 (`tests/scene_wake_test.py`).
-- 폰이 이미 말을 글로 바꾸므로 풍경 서버의 Whisper는 쓰지 않는다(`/api/text`).
+| 항목 | 내용 |
+|---|---|
+| 풍경 서버 | Cloud Run `sayeye-scene` (싱가포르 L4 1장, CPU 4 · 메모리 16 GB, 안 쓰면 0대). 이미지: `scene_server/` (`vllm/vllm-openai:v0.32.0` + SJ `voice_demo`, Whisper 는 tiny · CPU) |
+| 모델 | Qwen3.5-9B (17.6 GB). Cloud Run 디스크는 메모리라 받아 두면 메모리 한도를 넘는다 → **저장 버킷에 한 번만 넣고**(`scene_server/model_to_bucket.yaml`, Cloud Build) `/data/models/Qwen3.5-9B` 로 붙여 읽는다 |
+| 보안 | 풍경 서버는 공개하지 않는다(IAM 호출 검사). 앱 서버 계정에만 `run.invoker` 를 주고, 앱 서버가 메타데이터 서버에서 받은 ID 토큰을 붙여 부른다 → 밖에서 아무나 GPU 를 쓸 수 없다 |
+| 깨우기 | 앱 서버에 `SCENE_URL` 이 있으면 보행자가 "시작"할 때 `/api/health` 로 깨우고, 걷는 동안 4분마다 다시 불러 잠들지 않게 한다. 켜지는 데 몇 분 걸려서 미리 깨운다 (`tests/scene_wake_test.py`) |
+| 실패할 때 | 풍경 서버가 없거나 아직 켜지는 중이면 "주변 설명을 받지 못했어요"라고 말하고 경고는 그대로 돈다 (`tests/scene_proxy_test.py`) |
+
+- 폰이 이미 말을 글로 바꾸므로 풍경 서버의 Whisper 는 쓰지 않는다(`/api/text`).
+- SJ 코드(`voice_demo/` · `scene_describe/`)는 공개 앱 저장소에는 올리지 않고 이 브랜치(`scene_server/`, `vlm/code/`)에만 둔다.
 - `code/runtime/vlm_worker.py` · `code/p0/` · `vlm/code/vlm_describe/` 는 SJ 6주차 경고-VLM 코드로, 최종 앱에서는 쓰지 않는다(기록용).
 
 ---
@@ -316,6 +323,8 @@ SJ `docs/앱_연동_가이드.md` 기준 연결 계획(진행 중):
 | 쓴 서버 · 서비스 | 용도 | 시기 |
 |---|---|---|
 | **Google Cloud Run `sayeye-gpu`** (L4, 싱가포르) | **최종 앱 서버** | 11/10~ |
+| **Google Cloud Run `sayeye-scene`** (L4, 싱가포르, 비공개) | 풍경 서버 ("주변 설명해줘") | 11/11~ |
+| TMAP · 공공데이터포털 · 레일포털 API | 길 안내 · 버스 · 지하철 (4장) | 11/11~ |
 | Google Cloud Run `sayeye` (CPU, 서울) | 첫 배포 (CPU라 느려서 GPU로) | 11/10 |
 | Cloud Storage 버킷 · Artifact Registry · Cloud Build · Text-to-Speech API | 데이터 · 이미지 · 빌드 · 음성 | 11/10~ |
 | 노트북 + cloudflared 빠른 터널 | 개발 · 실내 시험 (HTTPS 주소) | 11/1~ |
@@ -323,7 +332,61 @@ SJ `docs/앱_연동_가이드.md` 기준 연결 계획(진행 중):
 | RTX 3090 | SJ 말로 듣는 풍경 | 10/31~ |
 | Google Colab (T4) | 일반화 실험 노트북, 실시간 서버 시험 | 11/1 |
 
-배포 방법과 처음 배포 때 겪은 문제 · 해결: **[docs/로컬실행_앱연결.md](docs/로컬실행_앱연결.md)** B장.
+### 클라우드 구성 (Google Cloud, 프로젝트 하나)
+| 자원 | 설정 | 하는 일 |
+|---|---|---|
+| Cloud Run `sayeye-gpu` | 싱가포르 `asia-southeast1` · L4 1장 · CPU 4 · 메모리 16 GB · 최대 1대 · 동시 20 · 세션 고정 · 공개(앱 접속 키로 보호) | 앱 서버 (인식 · 판단 · 음성 · 보호자 · 길 안내 · 교통) |
+| Cloud Run `sayeye-scene` | 싱가포르 · L4 1장 · CPU 4 · 메모리 16 GB · 최대 1대 · 비공개 | 풍경 서버 ("주변 설명해줘") |
+| Cloud Storage `<프로젝트>-sayeye-data` | 두 서버의 `/data` 로 붙임 (`DATA_DIR`) | 보호자 연결 토큰 · 처음 설정 · 알림 기록(30일) · 음성 캐시 · 지하철 응답 저장 · VLM 모델 |
+| Artifact Registry `asia-southeast1/sayeye` | | 이미지 (`sayeye-gpu` 약 3 GB · `sayeye-scene`) |
+| Cloud Build | `deploy/cloudbuild-gpu.yaml`, E2_HIGHCPU_8 | 이미지 빌드 · 모델을 버킷에 넣기 |
+| Text-to-Speech API | Chirp3-HD-Zephyr | 음성 |
+
+- **L4 지역:** 싱가포르 · 유럽(벨기에 · 네덜란드) · 미국만 된다. 도쿄 · 서울은 안 됨.
+- **한도(싱가포르):** 메모리 40 GiB · CPU 20 · L4 3장. 두 서버(16 + 16 GB)는 들어가지만, 바꿀 때 새 판이 잠깐 같이 떠서 **동시에 바꾸면 넘친다** → `deploy_all.ps1` 이 차례로 올린다.
+- **요금:** 접속이 없으면 0대 → GPU 요금 없음. 마지막 연결 뒤 몇 분은 켜진 채 기다린다. 처음 접속 때 켜지는 데 약 13~24초.
+
+### 여러 명 · 속도 · 연결 끊김 막기 (`server.py`)
+| 문제 | 한 일 |
+|---|---|
+| 한 명이 쓰면 모두 같은 화면 · 같은 경고 | **사용자마다 따로:** 폰이 처음 열 때 ID 를 만들어(`localStorage`) 웹소켓 주소 `?u=` 로 보낸다. 서버는 사람마다 판단 장치(트리거 · 추적) · 센서 · 처음 설정 · 보호자 연결 · 알림 · 푸시를 따로 둔다. 동시에 판단을 돌리는 사람은 8명까지(`MAX_USERS`), 넘으면 "지금 사용하는 사람이 많아요" |
+| 폰이 옛 화면(ID 없는 판)을 계속 씀 | HTML · JS · CSS 에 캐시 금지 헤더, 접속 키도 새로 바꿔 옛 주소를 막음 |
+| 처음 접속이 느리고 그사이 끊김 | 접속하면 **바로 인사(hello)** 를 보내고 모델 준비는 뒤에서 한 뒤 "ready" 를 보낸다(그전 명령은 줄 세워 둠). 서버가 켜질 때 GPU 를 한 번 미리 돌려 둔다(첫 장이 느리지 않게) |
+| 쓰지 않는데 GPU 가 계속 돎 | 앱: 안내 중이 아니면 5분 뒤 연결을 끊음(보호자 화면은 숨긴 뒤 5분). 서버: 10분 동안 보행자 연결이 없으면 그 사람의 판단 장치를 내림 |
+| 음성이 두 번 나옴 | 서버 음성 실패 → 폰 음성으로 넘어가는 길이 두 군데라 겹침 → 한 번만 넘어가게 막음 |
+| 시끄러우면 "시작"을 못 알아들음 | 음성 인식 후보 3개를 모두 보고 명령을 찾음. "세이아이" 하고 부른 뒤 말해도 됨 |
+
+### 배포 (PowerShell, 코드 바꿨을 때만)
+```powershell
+gcloud auth login                       # 처음 한 번
+cd C:\Users\<나>\pedapp               # 또는 이 브랜치 폴더
+.\deploy\deploy_all.ps1                 # 시연 날: .\deploy\deploy_all.ps1 -MinInstances 1
+```
+값은 저장소 밖 `~/.sayeye_deploy.txt` 에서 읽는다 (한 줄에 하나):
+```
+Project=<프로젝트ID>
+Key=<앱 접속 키>
+DATA_GO_KR_KEY=<공공데이터포털 키>
+TMAP_KEY=<TMAP 앱 키>
+KRIC_KEY=<레일포털 키>
+```
+`deploy_all.ps1` 이 하는 일: ① 준비 안 된(실패한) 풍경 서버가 메모리를 잡고 있으면 지움 → ② 앱 서버(`deploy_gpu.ps1`: API 켜기 · 버킷 · 이미지 빌드 · 배포, 키는 `--update-env-vars` 로 넣어 다른 설정을 안 지움) → ③ 풍경 서버(`deploy_scene.ps1`: 모델을 버킷에(처음 한 번 15~30분) · 이미지 빌드 · 비공개 배포 · 앱 서버에 호출 권한 · 앱 서버에 `SCENE_URL`) → 보행자 앱 주소 출력.
+
+배포 뒤 확인: 앱 주소 `https://sayeye-gpu-….a.run.app/?k=<접속키>` 를 폰으로 열기 → "시작" → 경고 음성 / "주변 설명해줘" / "인하대역 가자" / "버스 언제 와" / "지하철 언제 와".
+
+### 배포하며 겪은 문제와 해결
+| 증상 | 원인 · 해결 |
+|---|---|
+| `storage.objects.get access … denied` | 새 프로젝트 기본 계정에 빌드 권한 없음 → 기본 계정(`<번호>-compute@…`)에 `roles/run.builder` |
+| 주소를 열면 403 | 조직 정책 때문에 allUsers 권한이 안 붙음 → `--no-invoker-iam-check` (앱 접속 키로 막음) |
+| `GPU … nvidia-l4 is only supported in regions …` | 도쿄 불가 → 싱가포르. 이미지도 싱가포르 저장소로 옮김(Cloud Build 에서 crane 복사) |
+| 풍경 서버 `Quota exceeded for total allowable memory` | 모델을 컨테이너에 받으려고 32 GB 를 잡아 앱 서버(16 GB)와 합쳐 한도 초과 → 16 GB + 모델은 버킷에서 읽기, 실패한 서비스는 지우고 다시 |
+| 앱 서버를 다시 올리면 `SCENE_URL` 이 사라짐 | `--set-env-vars` 는 다른 값을 지움 → `--update-env-vars` |
+| PowerShell 스크립트 한글 깨짐 · `param` 문법 오류 | PowerShell 5.1 은 UTF-8 BOM 이 필요(딱 하나). 두 번 들어가면 오류 |
+| CPU 판이 너무 느림 (경고 안 남) | 한 장 0.5~0.75초 → 트리거가 같은 물체를 짧은 간격으로 여러 번 봐야 해서 경고가 거의 안 남 → GPU 로 |
+
+로컬(노트북) 실행과 폰 연결: **[docs/로컬실행_앱연결.md](docs/로컬실행_앱연결.md)**.
+
 
 ---
 
@@ -342,7 +405,7 @@ python server.py --host 127.0.0.1 --device cpu --key <접속키>
 .\deploy\deploy_all.ps1            # 시연 날은 -MinInstances 1 (미리 켜 둠)
 ```
 
-시험 (`code/app/tests/`): `multi_user_test` · `nav_curve_test` · `elevator_test` · `pairing_test` · `privacy_test` · `profile_test` · `imu_test` · `guardian_flow` · `alerts_rules_test` · `sensor_flow` · `scene_wake_test` · `clip_test` · `smoke_test`(실제 YOLO).
+시험 (`code/app/tests/`): `multi_user_test` · `nav_curve_test` · `elevator_test` · `pairing_test` · `privacy_test` · `profile_test` · `imu_test` · `guardian_flow` · `alerts_rules_test` · `sensor_flow` · `scene_wake_test` · `scene_proxy_test` · `ws_inprocess` · `clip_test` · `smoke_test`(실제 YOLO, 서버가 ready 를 보낼 때까지 기다림). 테스트는 클라우드 음성을 부르지 않는다(`TTS_OFF=1`).
 
 ---
 
@@ -364,7 +427,8 @@ python server.py --host 127.0.0.1 --device cpu --key <접속키>
 - **실제 폰 확인:** 처음 설정 · QR 연결 · 공유 허락 · 넘어짐 · 절전 · 새 음성 · 센서 넣기를 갤럭시에서 끝까지 확인해야 한다(테스트는 모두 통과).
 - **센서 효과:** 센서를 넣었을 때 정확도가 얼마나 좋아지는지는 갤럭시 실기 기록(영상 + 센서)으로 비교해야 한다.
 - **바닥 분할:** Mask2Former(인도 · 차도 · 횡단보도)를 넣으면 꺼져 있는 트리거 규칙("도로 위 차는 무시" 등)이 살아난다. GPU 속도 측정이 남았다.
-- **VLM:** "주변 설명해줘" → 말로 듣는 풍경(SJ) 연결과 풍경 서버 배포가 남았다.
+- **배포:** 이번 기능(여러 명 · 속도 · 길 안내 · 교통 · 풍경 서버)은 `deploy_all.ps1` 한 번으로 올린다. 풍경 서버는 처음 배포가 메모리 한도로 실패해 16 GB · 버킷 모델로 바꿨고, 다시 올려 확인해야 한다.
+- **계단 · 턱:** 팀 모델에 계단 클래스는 있지만, 계단 · 에스컬레이터를 따로 찾는 기능(YOLO-World 등)과 턱(단차) 찾기는 기능이 너무 많아지지 않게 넣지 않았다(지팡이로 확인).
 - **백그라운드:** 웹앱은 화면을 켜 둬야 카메라가 돈다. 갤럭시는 안드로이드 앱으로 감싸면 백그라운드 동작이 가능하다. 아이폰은 애플 정책상 카메라 백그라운드가 불가능하다.
 - **교통 정보:** 서울 버스는 공공데이터포털 15000303 활용신청 뒤 확인. 지하철은 시간표 기준이라 실제 지연은 반영 안 됨. 길 안내 · 버스 · 지하철을 실제로 걸으며 확인해야 한다.
 - **다른 갈래:** 웹 Claude Code 세션이 만든 다른 갈래(앱 저장소 `wip/phone-only-handoff`, GCE 상시 서버 + A5000 작업 서버 구성)는 이 최종본에 합치지 않았다.
