@@ -67,7 +67,8 @@
 | `code/app/navigation_trigger/` | **임태규 v12.1 트리거** 원본 | `taegyu` `e3473c0` 그대로. `run_single.py`만 가중치 경로 옵션(`--weights`) 추가, 규칙 코드는 무수정 |
 | `code/app/weights/` | `final_10class_best.pt`(팀 모델) · `face_yunet.onnx`(얼굴 가리기, OpenCV Zoo) · `yolo11n_tactile.pt`(점자블록, GuideTWSI MIT) · `stairs_escalator_best.pt`(계단 · 에스컬레이터, 5-1) | 박주영 학습 / OpenCV / GuideTWSI |
 | `code/app/tactile_feature/` · `web/tactile.js` · `web/tactile.css` | **점자블록 찾기 V6** (검출 · 목표 고르기 · 방향 안내 · 자동 반복) | `taegyu` `0f6539f` `tactile_paving/install.py` 로 설치 (임태규) |
-| `code/app/stt.py` | 서버 음성 인식 (Whisper large-v3-turbo) | 이번 정리 |
+| `code/app/stt.py` | 서버 음성 인식 (Whisper large-v3-turbo, 예비) | 이번 정리 |
+| `code/app/onnx_yolo.py` · `lite_shims.py` · `tools/export_onnx.py` · `Dockerfile.lite` | 가벼운 서버판 (ONNX Runtime GPU) | 이번 정리 |
 | `code/runtime/` | 실행 코어: `core.py`(Det · Event · Frame), `vlm_worker.py`(VLM 호출), `dispatcher.py`, `perception.py` | SJ `code/warning_system` 기반 (박상준), 앱에 맞게 이식 |
 | `code/p0/` | VLM 호출 · 한국어 문장 틀(`ko_template.py`) · 설정 · `serve_vllm.py` | SJ `code/vlm_describe` 의 옛 이름(`p0`) 판 |
 | `code/common.py` | 클래스 이름 · 경로 공통값 | 팀 공통 |
@@ -412,6 +413,13 @@ SJ `docs/앱_연동_가이드.md` 기준으로 연결했다:
 | 음성이 두 번 나옴 | 서버 음성 실패 → 폰 음성으로 넘어가는 길이 두 군데라 겹침 → 한 번만 넘어가게 막음 |
 | **40초마다 끊김** (11/24) | 서버 기록에서 연결이 딱 40.00초에 여러 번 끊김 = 웹소켓 확인(20초 묻고 20초 기다림) 실패. 센서 CSV 를 2초마다 버킷(`/data`, 서울 버킷을 싱가포르에서 붙임)에 쓰면서 처리 고리가 멈췄다 → Cloud Run 에선 서버 임시 폴더에 쓰고(`SENSOR_LOG_DATA=1` 이면 버킷), 확인은 25초마다 묻고 90초까지 기다림. 폰은 보낼 게 80 KB 넘게 밀리면 그 장을 건너뛰고, 끊기면 0.3초(최대 3초)에 조용히 다시 붙으며 5초 넘을 때만 "끊겼어요" |
 | 시끄러우면 "시작"을 못 알아들음 | 음성 인식 후보 3개를 모두 보고 명령을 찾음. "세이아이" 하고 부른 뒤 말해도 됨 |
+
+### 가벼운 서버판 (lite, 11/24) — ONNX Runtime GPU
+PyTorch · ultralytics · Whisper 없이 같은 모델을 ONNX 로 돌린다. 이미지(압축) **4.99 GB → 2.30 GB**, 서버가 더 빨리 깨어난다.
+- `tools/export_onnx.py` 로 `.pt` → `.onnx`(팀 모델 · COCO · 점자블록), `onnx_yolo.py` 가 ultralytics 의 전처리 · NMS · 마스크를 같게 흉내, `lite_shims.py` 가 `INFER=onnx` 일 때 torch · ultralytics 대신 대역을 넣는다 → 팀원 코드(트리거 · 점자블록) 무수정.
+- 같은지 확인(`tests/onnx_parity_test.py`, 이미지 14장): 박스 100% 일치 · 신뢰도 차이 0 · 마스크 IoU 1.00(팀 모델) / 0.93(점자블록). 이 PC CPU 기준 3~7배 빠름. `INFER=onnx` 로 서버 시험 전부 통과(실제 torch 를 한 번도 안 올림).
+- 서버 음성 인식(Whisper)은 lite 에서 끔 — 크롬 · 사파리 음성 인식이 기본.
+- 배포: `.\deploy\deploy_lite.ps1` → 기존 `sayeye-gpu` 와 따로 `sayeye-lite`. GPU 에서 실제로 CUDA 로 도는지는 서버 기록의 `[lite] ONNX Runtime 로 추론: [...CUDAExecutionProvider...]` 로 확인.
 
 ### 배포 (PowerShell, 코드 바꿨을 때만)
 ```powershell
