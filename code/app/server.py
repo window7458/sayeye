@@ -43,6 +43,8 @@ from subway import Subway  # noqa: E402
 from nav import Nav  # noqa: E402
 from imu_fusion import ImuBuffer  # noqa: E402
 from push import Push  # noqa: E402
+import stt  # noqa: E402
+STT_ON = os.environ.get("STT", "1") != "0"   # 서버 음성 인식 (Whisper). STT=0 이면 폰 브라우저 인식만
 from sensors import SensorLog  # noqa: E402
 from pipeline import Config, LivePipeline  # noqa: E402
 from sources import SourceManager  # noqa: E402
@@ -441,6 +443,10 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
             try:
                 await asyncio.to_thread(user.start_pipe)
                 p = user.pipe
+                # SAYEYE_TACTILE_V2: a menu request can precede model startup.
+                pending_tactile = user.state.pop("pending_tactile", None)
+                if pending_tactile:
+                    p.tactile.command(*pending_tactile)
                 if user.state.pop("want_source", None) == "phone":
                     await asyncio.to_thread(user.src.use_phone)
                 user.hub.broadcast({"type": "ready", "perception": p.perception.name, "trigger": getattr(p.trigger, "name", "?")})
@@ -478,6 +484,8 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
             for _ in range(2):
                 m.predict(np.zeros((960, 540, 3), np.uint8), imgsz=960, device=cfg.device, verbose=False)
             print("[warm] GPU 준비 끝", flush=True)
+            if STT_ON:
+                stt.load()                                  # 음성 인식 모델도 미리 (약 1.6 GB)
         except Exception as e:
             print(f"[warm] 건너뜀: {e!r}", flush=True)
 
@@ -652,6 +660,24 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
         if p is None:
             raise HTTPException(503, "음성을 만들 수 없어요")
         return FileResponse(p, media_type="audio/mpeg", headers={"Cache-Control": "private, max-age=31536000, immutable"})
+
+    @app.get("/api/stt")
+    async def api_stt_state():
+        """폰이 처음에 묻는다: 서버 음성 인식을 쓸 수 있나 (GPU 서버 · 모델 있음). 아니면 브라우저 음성 인식으로."""
+        return {"on": STT_ON and gpu_ok(), "ready": STT_ON and stt.ready()}
+
+    @app.post("/api/stt")
+    async def api_stt(request: Request):
+        """말한 구간(16 kHz 모노 int16 PCM, 최대 15초) → 글자. Whisper large-v3-turbo (stt.py)."""
+        if not (STT_ON and gpu_ok()):
+            raise HTTPException(503, "서버 음성 인식을 쓸 수 없어요")
+        body = await request.body()
+        if len(body) > 16000 * 2 * 16:
+            raise HTTPException(413, "너무 길어요")
+        try:
+            return await asyncio.to_thread(stt.transcribe, body)
+        except Exception as e:
+            raise HTTPException(503, f"음성 인식 실패 ({type(e).__name__})")
 
     @app.post("/api/scene")
     async def api_scene(request: Request):
@@ -909,6 +935,22 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
                                 pass
                         user.gws.clear()
                         await ws.send_text(json.dumps({"type": "unpaired"}))
+                    elif t == "tactile" and role == "pedestrian":
+                        action, session = cmd.get("action"), cmd.get("session")
+                        import re as _tactile_re
+                        if action not in ("start", "pause", "stop", "confirm") or not isinstance(session, str) or not _tactile_re.fullmatch(r"[A-Za-z0-9_-]{1,80}", session):
+                            continue
+                        if user.pipe is not None:
+                            accepted = user.pipe.tactile.command(action, session)
+                            if not accepted and action == "confirm":
+                                await ws.send_text(json.dumps({"type":"tactile", "session":session, "control":True,
+                                    "state":"confirm_wait", "text":"현재 영상에서 가까움을 다시 확인하고 있어요."}, ensure_ascii=False))
+                        elif action == "start":
+                            user.state["pending_tactile"] = (action, session)
+                        elif action in ("pause", "stop"):
+                            user.state.pop("pending_tactile", None)
+                            await ws.send_text(json.dumps({"type":"tactile", "session":session, "control":True,
+                                "state":"off" if action == "stop" else "paused", "text":"찾기를 중지했어요."}, ensure_ascii=False))
                     elif t == "indoor" and role == "pedestrian":
                         user.state["indoor"] = bool(cmd.get("on"))
                         if user.pipe is not None and hasattr(user.pipe.perception, "indoor"):
@@ -923,6 +965,10 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
             user.gws.discard(ws)
             if role != "guardian":
                 user.ped = max(0, user.ped - 1)
+                if user.ped == 0:
+                    user.state.pop("pending_tactile", None)
+                    if user.pipe is not None:
+                        user.pipe.tactile.cancel()
                 user.last_ped = time.time()
 
     @app.get("/")
