@@ -1,0 +1,20 @@
+{
+  "version": 6,
+  "mode": "automatic",
+  "normal_guide_interval_after_result_ms": 3000,
+  "search_interval_ms": 1000,
+  "near_check_interval_ms": 500,
+  "speech_completion_required": false,
+  "periodic_stop_or_user_restart_required": false,
+  "temporary_response_timeout_ms": 8000,
+  "response_timeout_action": "automatic new session retry",
+  "freshness_limit_ms": 3000,
+  "single_inflight_request": true,
+  "reconnect_and_foreground_resume_automatic_if_user_active": true,
+  "explicit_user_stop_is_respected": true,
+  "automatic_flow_tests": 18,
+  "installer_tests": 4,
+  "guide_logic_unchanged_except_direction_wording": true,
+  "normal_trigger_and_detector_unchanged": true,
+  "real_phone_or_field_validation": false
+}
