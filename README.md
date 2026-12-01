@@ -1,11 +1,11 @@
-# SayEye — 시각장애인 보행 보조 AI (Team Insight 최종본, `final` 브랜치)
+# SayEye — 시각장애인 보행 보조 AI (Team Insight 최종본)
 
 > **A Proactive Egocentric Streaming Video Assistant for Blind Navigation** · 인공지능종합설계 캡스톤
 >
 > 스마트폰 카메라로 앞을 보고, 위험한 것이 다가오면 **먼저 소리로 알려 주는** 보행 보조 앱이다.
 > 보호자는 따로 연결해 알림을 받고, 꼭 필요할 때만 위치와 화면을 본다.
 
-이 브랜치는 **최종 시연에 실제로 쓴 코드 · 모델 · 서버 설정 · 문서**를 팀원 브랜치(`detection` · `taegyu` · `SJ`)와 앱 저장소에서 모두 모아 한곳에 둔 것이다.
+`main`은 **최종 시연에 실제로 쓴 코드 · 모델 · 서버 설정 · 문서**를 팀원 브랜치(`detection` · `taegyu` · `SJ`)와 앱 저장소에서 모두 모아 한곳에 둔 것이다.
 조금이라도 최종본에 쓰인 부분은 넣었고, 쓰지 않은 실험 코드는 각 브랜치에 남겨 두었다.
 
 ---
