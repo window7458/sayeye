@@ -65,7 +65,7 @@ async def main():
     await pg.evaluate("""()=>{ window.__played=[]; say('지하철은 3분 뒤에 도착해요.');
       setTimeout(()=>{ const R=window.__rec; const a=[{transcript:'지하철은 3분 뒤에'}]; a.isFinal=false; R.onresult({resultIndex:0, results:[a]}); }, 300); }""")
     await asyncio.sleep(2); p6 = await pg.evaluate("window.__played"); print('case6', p6); assert p6 == ['지하철은 3분 뒤에 도착해요.'], p6
-    # 7) 짧은 경고: 위험 "멈추세요. 1시 킥보드." · 화면 큰 글씨 '멈추세요'
+    # 7) 짧은 경고: 위험 "위험해요. 1시 킥보드." · 화면 큰 글씨 '위험해요' (11/29)
     await pg.evaluate("()=>{ window.__played=[]; window.__insight.handle({type:'warn', text:'1시 방향, 킥보드에 유의하세요.', prio:3}); }")
     await asyncio.sleep(1.2); print('case7', await pg.evaluate("window.__played"), await pg.evaluate("document.querySelector('#sayH').textContent + ' / ' + document.querySelector('#sayP').textContent"))
     await asyncio.sleep(1.6); await pg.evaluate("Wake.close()")
@@ -82,7 +82,12 @@ async def main():
     await pg.evaluate("Wake.close()")
     await pg.evaluate("()=>{ window.__played=[]; }"); await pg.evaluate(f"({fin})('세이 아이 다시 말해줘')"); await asyncio.sleep(2.5)
     p8c = await pg.evaluate("window.__played"); print('case8c', p8c); assert len(p8c) == 1, p8c
-    n9 = await pg.evaluate("warnClips().length"); print('case9', n9); assert n9 == 408, n9
+    n9 = await pg.evaluate("warnClips().length"); print('case9', n9); assert n9 == 552, n9   # 11/30: 다가오는 사람 · 앞에 가는 사람, 12/6: 자전거 · 킥보드 · 오토바이 탄 사람 · 빠르게 다가오는 사람
+    # 10) 11/29: 설명하는 중 "세이아이" — 앱 목소리와 섞여 들려도(메아리처럼 보여도) 바로 멈춤
+    await asyncio.sleep(1); await pg.evaluate("Wake.close()")
+    await pg.evaluate("""()=>{ window.__played=[]; speech.push('desc', '앞에 횡단보도가 있고 신호등은 빨간불이에요. 오른쪽에는 편의점이 있어요.');
+      setTimeout(()=>{ const R=window.__rec; const a=[{transcript:'앞에 횡단보도가 있고 세이아이'}]; a.isFinal=false; R.onresult({resultIndex:0, results:[a]}); }, 300); }""")
+    await asyncio.sleep(1.5); p10 = await pg.evaluate("window.__played"); print('case10', p10); assert p10 and p10[0].startswith('[끊김]'), p10
     print('speech order ok')
     await b.close()
 asyncio.run(main())

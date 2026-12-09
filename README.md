@@ -63,7 +63,7 @@
 
 | 폴더 | 내용 | 출처 |
 |---|---|---|
-| `code/app/` | **SayEye 서버 + 폰 화면** (FastAPI · 웹소켓 · 보호자 · 음성 · 센서 · 사생활) | 앱 저장소 `window7458/pedapp` 브랜치 `wip/cloudrun-2026-11-10` (`375d064` 이후) |
+| `code/app/` | **SayEye 서버 + 폰 화면** (FastAPI · 웹소켓 · 보호자 · 음성 · 센서 · 사생활) | 앱 저장소 `window7458/pedapp` 브랜치 `wip/cloudrun-2026-11-10` 최종 `b43ca1a` (12/06, rev00056 배포본) |
 | `code/app/navigation_trigger/` | **임태규 v12.1 트리거** 원본 | `taegyu` `e3473c0` 그대로. `run_single.py`만 가중치 경로 옵션(`--weights`) 추가, 규칙 코드는 무수정 |
 | `code/app/weights/` | `final_10class_best.pt`(팀 모델) · `face_yunet.onnx`(얼굴 가리기, OpenCV Zoo) · `yolo11n_tactile.pt`(점자블록, GuideTWSI MIT) · `stairs_escalator_best.pt`(계단 · 에스컬레이터, 5-1) | 박주영 학습 / OpenCV / GuideTWSI |
 | `code/app/tactile_scout.py` | **점자블록 찾기 · 따라 안내** (평소 화면에서, 왼쪽 · 정면 · 오른쪽 · 꺾임) | 이번 정리 (모델은 임태규 V6 것) |
@@ -77,10 +77,11 @@
 | `code/app/tests/web/` | 화면 시험 (크롬 · Playwright): 말 순서, 걷는 방향 화살표, 서버 음성 인식 끝까지 | 이번 정리 |
 | `deploy/`, `Dockerfile`, `.gcloudignore` | Cloud Run 배포(CPU · GPU), 이미지 빌드 | 앱 저장소 |
 | `detection/` | **모델 학습 전체 기록과 코드**: `ped_signal_kickboard/`(보행신호등 · 킥보드 데이터 구축 · 이어 학습), `model_training/`(데이터 파이프라인 · 단일 모델 만들기 · 평가 스크립트), `final_model/`(최종 모델 사용법 · 독립 시험 결과), `HANDOVER.md` · `docs/report/report.pdf`(5주차 seg10 학습) | `detection` 브랜치 `80ac0de` + 학습 PC 코드 폴더 |
+| `segmentation/` | **인공지능 종합설계 파일럿**: YOLO11s-seg에 비전 파운데이션 모델(SigLIP2 · DINOv3 · RADIO) 표현을 학습 때만 증류해 teacher 고르기 | 저장소 `window7458/AI-Comprehensive-Design` `main` |
 | `vlm/code/` | VLM · TTS 실행 서버: `vlm_describe/`(vLLM 서버 · 설명), `gpu_server_setup/`(A5000 서버 설치 · `start_servers.sh`), `voice_demo/`(말로 듣는 풍경), `scene_describe/` | `SJ` 브랜치 `fb08855` (박상준) |
 | `docs/` | `로컬실행_앱연결.md`(실행 · 폰 연결 전 과정), `트리거_v12.1_규칙정리.md`(태규 규칙 전체 정리), 디자인(로딩 화면 · 화면 시안), 작업 인계 문서 | 이번 정리 |
 
-> 키 · 비밀번호 · 접속 키 · 사람이 찍힌 사진 · 원본 데이터는 넣지 않았다. 학습 코드의 API 키는 각자 PC의 파일에서 읽는다(`~/.roboflow_key`, `aihub_apikey.txt`, 저장소에 없음).
+> 키 · 비밀번호 · 접속 키 · 사람이 찍힌 사진 · 원본 데이터 · 데이터셋(AI Hub · Roboflow) 예시 사진은 넣지 않았다. 데이터 품질은 사진 대신 수치(개수 · mAP)로 적었다. 학습 코드의 API 키는 각자 PC의 파일에서 읽는다(`~/.roboflow_key`, `aihub_apikey.txt`, 저장소에 없음).
 
 ---
 

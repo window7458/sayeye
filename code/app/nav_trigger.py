@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -147,7 +148,7 @@ def _scenario(e: dict) -> str:
 def _prio(e: dict) -> int:
     """폰 화면 단계: 3 빨강(위험) · 2 노랑(주의) · 1 안내만. 트리거의 priority 를 그대로 옮긴다."""
     if e["event"].startswith("light_"):
-        return 1
+        return 2 if e.get("color") == "red" else 1     # 빨간불 = 멈추세요 (주의, 화면 노랑 · 진동)
     if e.get("priority") == "urgent":
         return 3
     return 2
@@ -202,6 +203,212 @@ class StairsWatch:
                 "priority": "urgent" if kind == "down" else "normal", "track_id": -1, "rule_group": "stairs"}
 
 
+def _guard_walking_direction():
+    """11/29: 서버(OpenCV 5.1)에서 걷는 방향 계산 cv2.findEssentialMat 이 가끔 solvePoly 오류를 낸다.
+    그 오류가 프레임 전체를 실패시켜 그 장의 탐지 · 경고가 통째로 버려졌다 (rev00037 로그: 수십 초씩 연달아 → 경고 16초 늦음).
+    원본은 고치지 않고, 이 계산만 실패하면 '방향 모름'(None, 원래 있는 경우)으로 넘긴다."""
+    wd = sys.modules.get("walking_direction")
+    if wd is None or getattr(wd.recover_direction, "_guarded", False):
+        return
+    orig = wd.recover_direction
+
+    def recover_direction(p, q, k):
+        try:
+            return orig(p, q, k)
+        except Exception:
+            return None
+    recover_direction._guarded = True
+    wd.recover_direction = recover_direction
+
+
+class RiderFuse:
+    """12/6 사용자: "자전거 · 킥보드 타고 다가오는 사람을 그냥 다가오는 사람이라고 함".
+    원인: 태규 코드 single_model.py 가 세로로 긴 사람 상자가 자전거 · 킥보드 · 오토바이 상자를 80% 넘게 덮으면 탈것 상자를 버린다
+    (veto='overlapping_person_hypothesis'). 탄 사람은 거의 늘 탈것을 덮으니 사람 경고만 남고, 얼굴이 보이면 "다가오는 사람"이 됐다.
+    고침(태규 코드는 그대로): 버려진 것까지 포함한 이번 장 검출에서, 사람 경고 상자의 아래쪽과 겹치는 탈것이 있으면
+    "자전거 탄 사람" · "킥보드 탄 사람" · "오토바이 탄 사람"으로 바꾸고 적어도 주의(2). 한 번 탄 사람으로 본 추적 번호는 2초 기억.
+    탈것을 못 잡았어도 정면으로 빠르게 다가오는 사람(fast_frontal_approach)은 "빠르게 다가오는 사람"."""
+    KIND = {"bicycle": "자전거", "scooter": "킥보드", "e_scooter": "킥보드", "kickboard": "킥보드", "motorcycle": "오토바이"}
+    MEMO_S = 2.0
+
+    def __init__(self):
+        self.seen = {}                      # track_id → (탈것 이름, 시각)
+
+    @staticmethod
+    def rider_of(pbox, wheels):
+        """사람 상자 pbox 와 탈것 상자들 → 탄 것이면 그 탈것 이름."""
+        x1, y1, x2, y2 = pbox
+        pw, ph = max(1.0, x2 - x1), max(1.0, y2 - y1)
+        best = None
+        for name, b in wheels:
+            ix = max(0.0, min(x2, b[2]) - max(x1, b[0]))
+            iy = max(0.0, min(y2, b[3]) - max(y1, b[1]))
+            wa = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+            cover = ix * iy / wa                                   # 탈것이 사람 상자 안에 든 비율
+            cx_ok = abs((b[0] + b[2]) / 2 - (x1 + x2) / 2) < 0.6 * max(pw, b[2] - b[0])
+            low = b[3] >= y1 + 0.6 * ph and b[1] >= y1 + 0.2 * ph    # 탈것은 사람의 아래쪽 (머리 위 간판 · 옆 자전거 제외)
+            near_bottom = abs(b[3] - y2) < 0.3 * ph                 # 바닥 높이가 비슷 (뒤에 세워 둔 자전거 제외)
+            if cx_ok and low and near_bottom and (cover >= 0.35 or ix >= 0.5 * min(pw, b[2] - b[0])):
+                if best is None or cover > best[0]:
+                    best = (cover, name)
+        return best[1] if best else None
+
+    def step(self, t, events, dets):
+        wheels = [(self.KIND[d.get("class")], d["box"]) for d in dets or []
+                  if d.get("class") in self.KIND and float(d.get("confidence", 0)) >= 0.25]
+        for e in events:
+            if e.get("class_id") != 0 or e.get("box") is None or str(e.get("event", "")).startswith("light_"):
+                continue
+            tid = e.get("track_id")
+            kind = self.rider_of(e["box"], wheels) if wheels else None
+            if kind:
+                self.seen[tid] = (kind, t)
+            elif tid in self.seen and t - self.seen[tid][1] <= self.MEMO_S:
+                kind = self.seen[tid][0]
+            msg = e.get("message") or ""
+            if kind:
+                e["message"] = re.sub(r"사람", f"{kind} 탄 사람", msg, count=1)
+                e["rider"] = kind
+            elif (e.get("rule_group") or e.get("event")) == "fast_frontal_approach":
+                e["message"] = re.sub(r"(?<!다가오는 )사람", "빠르게 다가오는 사람", msg, count=1)
+                e["rider"] = "fast"
+        if len(self.seen) > 200:
+            self.seen = {k: v for k, v in self.seen.items() if t - v[1] <= self.MEMO_S}
+        return events
+
+
+class Repeat:
+    """12/1 사용자: "말했던 거 계속 반복하고 이미 지나갔는데도". 팀 트리거는 물체(추적 번호)마다 한 번 경고하는데,
+    길가에 선 차들은 추적 번호가 자주 바뀌어 같은 차를 계속 새 물체로 경고했다 (광주 1분에 차량 경고 최대 20번).
+    같은 종류(사람 · 탈것 · 장애물 …)가 같은 방향(시계 ±1)에서 6초 안에 또 나오면 말하지 않는다.
+    위험(urgent)은 앞서 같은 쪽이 주의였을 때(가까워짐)만 통과, 위험 다음 위험은 3초 안에 다시 말하지 않는다."""
+    KEEP, KEEP_URGENT = 6.0, 3.0
+
+    def __init__(self):
+        self.said = []              # (t, label, clock, urgent)
+
+    def step(self, t, events):
+        self.said = [s for s in self.said if t - s[0] <= self.KEEP]
+        out = []
+        for e in events:
+            ev = e.get("event", "")
+            if ev.startswith("light_") or e.get("rule_group") == "stairs" or e.get("clock") is None:
+                out.append(e)
+                continue
+            label = _label_of(e.get("message")) or str(e.get("class_id"))
+            ck, urgent = int(e["clock"]), e.get("priority") == "urgent"
+            near = [s for s in self.said if s[1] == label and min((s[2] - ck) % 12, (ck - s[2]) % 12) <= 1]
+            if urgent:
+                if any(s[3] and t - s[0] <= self.KEEP_URGENT for s in near):
+                    continue
+            elif near:
+                continue
+            self.said.append((t, label, ck, urgent))
+            out.append(e)
+        return out
+
+
+class LightSay:
+    """11/30 실사용: "신호등이 가깝거나 멀어도 인식 자체가 안 됨". 팀 LightRule 은 색이 '바뀌는 순간'만 알려서,
+    이미 빨간불(초록불)인 신호등 앞에 서면 아무 말도 없었다. 같은 신호등 색이 안정적으로 보이면(LightRule 의 initial · unchanged)
+    정면 쪽 신호등만 지금 색을 한 번 알린다. 같은 색은 25초, 무엇이든 10초 간격."""
+    COLOR_COOL, ANY_COOL, BAND = 25.0, 10.0, (0.2, 0.8)
+    # 11/30 사용자: "횡단보도 앞이라는 말을 해줘야 일단 멈춘다" → 정면 보행 신호등 = 횡단보도 앞. 빨간불은 '멈추세요'까지 (주의 단계)
+    SAY = {"red": "횡단보도 앞이에요. 빨간불이니 멈추세요.", "green": "횡단보도 앞이에요. 초록불이에요. 주위를 살피고 건너세요."}
+
+    def __init__(self):
+        self.said, self.any_t = {}, -1e9
+
+    def step(self, t, events, diags, W):
+        if any(str(e.get("event", "")).startswith("light_") for e in events):
+            self.any_t = t                               # 바뀐 순간을 이미 말함
+            for e in events:
+                if str(e.get("event", "")).startswith("light_") and e.get("color"):
+                    self.said[e["color"]] = t
+            return []
+        if t - self.any_t < self.ANY_COOL:
+            return []
+        best = None
+        for d in diags or []:
+            c = d.get("color")
+            if c not in self.SAY or d.get("reason") not in ("initial_color", "unchanged_color") or not d.get("box"):
+                continue
+            x1, _, x2, _ = d["box"]
+            cx = (x1 + x2) / 2 / max(1.0, W)
+            if not (self.BAND[0] <= cx <= self.BAND[1]):
+                continue
+            if t - self.said.get(c, -1e9) < self.COLOR_COOL:
+                continue
+            area = (x2 - x1) * (d["box"][3] - d["box"][1])
+            if best is None or area > best[0]:
+                best = (area, d, c)
+        if best is None:
+            return []
+        _, d, c = best
+        self.said[c], self.any_t = t, t
+        return [{"event": "light_state", "class": "traffic_light", "class_id": 9, "track_id": d.get("track_id"),
+                 "box": list(d["box"]), "color": c, "message": self.SAY[c]}]
+
+
+class Escalate:
+    """11/29 사용자: "한 번 주의 줬는데도 안 피하고 위험할 만큼 가까이 다가가면 알림을 또 띄워야 한다".
+    팀 트리거는 한 물체에 한 번만 경고하고, 'urgent'(위험)는 갑자기 끼어듦 한 경우뿐이라 아무리 가까워도 위험이 안 떴다.
+    트리거 규칙은 그대로 두고 그 위에 한 단계만 더한다:
+    - 위험 거리: 물체 아랫변이 화면 아래 12 % 안(발 앞)까지 오고, 키가 화면 30 % 이상, 걷는 방향 가운데 띠(가로 25~75 %)에 걸침
+      (팀 simple_trigger 의 urgent 기준 bottom .9 · height .3 과 같은 크기)
+    - 새 경고가 이미 위험 거리면 → 바로 위험(urgent)
+    - 주의를 준 물체가 15초 안에 위험 거리로 2장 이어 들어오면 → 위험으로 한 번 더 알림 (같은 물체엔 위험 한 번만)"""
+    BOTTOM, HEIGHT, BAND, NEED, KEEP = 0.88, 0.30, (0.25, 0.75), 2, 15.0
+
+    def __init__(self):
+        self.warned = {}            # track_id → dict(t, box, cid, msg, urgent, n)
+
+    def near(self, box, W, H):
+        x1, y1, x2, y2 = box
+        return y2 >= self.BOTTOM * H and (y2 - y1) >= self.HEIGHT * H and             min(x2, self.BAND[1] * W) - max(x1, self.BAND[0] * W) > 0
+
+    def step(self, t, events, dets, W, H, focal):
+        from simple_trigger import clock_direction
+        for e in events:
+            if e.get("event", "").startswith("light_") or e.get("box") is None or e.get("rule_group") == "stairs":
+                continue
+            if self.near(e["box"], W, H):
+                e["priority"] = "urgent"
+            self.warned[e.get("track_id")] = dict(t=t, box=list(e["box"]), cid=e.get("class_id"), label=_label_of(e.get("message")),
+                                                 urgent=e.get("priority") == "urgent", n=0)
+        out = []
+        for tid, w in list(self.warned.items()):
+            if t - w["t"] > self.KEEP:
+                del self.warned[tid]
+                continue
+            if w["urgent"]:
+                continue
+            d = next((d for d in dets if d.get("track_id") == tid), None) or                 next((d for d in dets if d.get("class_id") == w["cid"] and _iou(d["box"], w["box"]) > 0.3), None)
+            if d is None:
+                continue
+            w["box"] = list(d["box"])
+            w["n"] = w["n"] + 1 if self.near(d["box"], W, H) else 0
+            if w["n"] >= self.NEED and w["label"]:
+                w["urgent"] = True
+                clock = clock_direction(d["box"], W, focal or W)
+                out.append({"event": "approach", "rule_group": "escalate_near", "class_id": w["cid"], "class": d.get("class"),
+                            "track_id": tid, "box": list(d["box"]), "clock": clock, "priority": "urgent",
+                            "message": f"{clock}시 방향, {w['label']}에 유의하세요."})
+        return out
+
+
+def _label_of(msg):
+    import re
+    m = re.match(r"^\d{1,2}시 방향, (.+?)에 유의하세요", msg or "")
+    return m.group(1) if m else None
+
+
+def _iou(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy
+    return ix * iy / u if u > 0 else 0.0
+
+
 class NavTrigger:
     name = "nav_v12.1"
     is_trigger = True           # pipeline: 이 객체가 인식기이자 트리거
@@ -216,6 +423,7 @@ class NavTrigger:
             imgsz = 640 if dev == "cpu" else 960            # 원본 기본 960. 노트북 CPU 에서는 640 이어야 실시간에 가깝다
         self.log = log
         self.p = Pipeline(str(weights), device=dev, camera_mode="egocentric", imgsz=imgsz, crop=crop)
+        _guard_walking_direction()
         # ── 빠르게 (11/29, 트리거 규칙 코드는 그대로) ──
         # 서버 측정: 한 장 약 137 ms 중 대부분이 CPU 의 움직임 계산(영상 움직임 56 ms + 바닥 흐름 Farneback 44 ms, 이 PC 기준).
         # ① 바닥 흐름은 사진만 있으면 되므로 YOLO · 영상 움직임과 동시에 따로 돌린다 (결과 · 순서는 같음). NAV_PAR_FLOW=0 이면 끔
@@ -267,6 +475,10 @@ class NavTrigger:
         self._err_t = -1e9
         self.stairs = StairsWatch()
         self._stairs_t = -1e9
+        self.escalate = Escalate()
+        self.lightsay = LightSay()
+        self.repeat = Repeat()
+        self.rider = RiderFuse()                 # 자전거 · 킥보드 탄 사람 (12/6)
         self._lock = threading.Lock()
         self.preview_overlay = None
         self.info = {"imgsz": imgsz, "crop": crop}
@@ -363,14 +575,36 @@ class NavTrigger:
                     except Exception:
                         pass
                     sf.__dict__.pop("step", None)
-            try:                                          # ③ 계단 따로 알림 (트리거의 '장애물' 경고와 겹치지 않게)
-                hz = float(debug.get("context", {}).get("horizon") or 0) or None
-                st = self.stairs.update(t, debug.get("detections", []), image.shape[1], image.shape[0], hz)
-                if st:
-                    self._stairs_t = t
-                    events = [e for e in events if e.get("class_id") != 8] + [st]
-                elif t - self._stairs_t < 5.0:
-                    events = [e for e in events if e.get("class_id") != 8]
+            # ③ 계단 알림 없음 (12/5 결정): 계단은 아예 말하지 않는다. 팀 트리거가 계단(class 8)으로 낸 경고도 버린다.
+            #    예전 StairsWatch 알림을 되살리려면 STAIRS_ALERT=1
+            try:
+                if os.environ.get("STAIRS_ALERT", "0") == "1":
+                    hz = float(debug.get("context", {}).get("horizon") or 0) or None
+                    st = self.stairs.update(t, debug.get("detections", []), image.shape[1], image.shape[0], hz)
+                    if st:
+                        self._stairs_t = t
+                        events = [e for e in events if e.get("class_id") != 8] + [st]
+                    elif t - self._stairs_t < 5.0:
+                        events = [e for e in events if e.get("class_id") != 8]
+                else:
+                    events = [e for e in events if e.get("class_id") != 8 and e.get("class") != "stairs"]
+            except Exception:
+                pass
+            try:                                          # ④ 주의 준 물체가 위험 거리까지 오면 위험으로 한 번 더 (11/29)
+                ctx = debug.get("context", {}) or {}
+                events = events + self.escalate.step(t, events, debug.get("detections", []), image.shape[1], image.shape[0], ctx.get("focal_px"))
+            except Exception:
+                pass
+            try:                                          # ⑤ 신호등 지금 색 (바뀔 때만 말하던 것 보완, 11/30)
+                events = events + self.lightsay.step(t, events, debug.get("light_decisions", []), image.shape[1])
+            except Exception:
+                pass
+            try:                                          # ⑤-2 자전거 · 킥보드 탄 사람 (12/6) — 버려진(veto) 탈것 상자도 본다
+                events = self.rider.step(t, events, debug.get("detections", []))
+            except Exception:
+                pass
+            try:                                          # ⑥ 같은 종류 · 같은 방향 6초 안 반복 경고 거르기 (12/1)
+                events = self.repeat.step(t, events)
             except Exception:
                 pass
             self._pending = events
@@ -404,6 +638,6 @@ class NavTrigger:
             out.append(Event(fr.t, cls, _scenario(e), e.get("track_id"), box, fr.W, fr.H,
                              extra=dict(text=e["message"], prio=_prio(e),
                                         level="danger" if e.get("priority") == "urgent" else "warn",
-                                        motion=e.get("motion_state"), rule=e.get("rule_group") or e["event"],
+                                        motion=e.get("motion_state"), rule=e.get("rule_group") or e["event"], rider=e.get("rider"),
                                         state=("GO" if e.get("color") == "green" else "STOP") if e.get("color") else None)))
         return out

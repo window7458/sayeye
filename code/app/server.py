@@ -416,6 +416,8 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
                 req = urllib.request.Request(scene_url + "/api/health", headers=scene_headers())
                 with urllib.request.urlopen(req, timeout=600) as r:
                     shared["scene_ready"] = json.loads(r.read() or b"{}").get("vlm", True)
+                if shared["scene_ready"]:
+                    shared.pop("scene_down_since", None)
             except Exception as e:
                 shared["scene_ready"] = False
                 print(f"[풍경 서버] 깨우기 실패: {e!r}")
@@ -686,6 +688,25 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
         except Exception as e:
             raise HTTPException(503, f"음성 인식 실패 ({type(e).__name__})")
 
+    def scene_fail(why):
+        """풍경 서버가 답을 못 할 때. 처음 실패한 뒤 12분이 지나도 그대로면 "준비 중" 대신 못 켰다고 말한다 (11/29: 끝없이 "준비 중")."""
+        now = time.time()
+        since = shared.setdefault("scene_down_since", now)
+        asyncio.get_running_loop().create_task(wake_scene(force=True))
+        if now - since > 720:
+            raise HTTPException(503, f"주변 설명 서버를 켜지 못했어요. 지금은 쓸 수 없어요. 경고와 길 안내는 그대로 돼요 ({why})")
+        raise HTTPException(503, f"풍경 서버가 준비 중이에요. 처음 켜는 데 6~7분쯤 걸려요 ({why})")
+
+    def short_answer(ans: str, asked: str) -> str:
+        """11/29 사용자: 설명이 너무 길다 → "자세히 · 더 · 전부" 라고 묻지 않으면 앞 두 문장(최대 120자)만. 풍경 서버 코드는 그대로."""
+        if re.search(r"자세히|자세하게|더 말해|더 알려|전부|다 말해|길게", asked):
+            return ans
+        parts = re.split(r"(?<=[.!?요다])\s+", ans.strip())
+        out = " ".join(parts[:2]).strip()
+        if len(out) > 120:
+            out = out[:120].rsplit(" ", 1)[0].rstrip(",") + "."
+        return out
+
     @app.post("/api/scene")
     async def api_scene(request: Request):
         """"주변 설명해줘" — 보행자 폰이 알아들은 말 + 그 순간 사진을 보내면 풍경 서버(SJ 말로 듣는 풍경)의 /api/text 로 넘긴다.
@@ -708,24 +729,52 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
                 r = await cl.post(scene_url + "/api/text", headers=await asyncio.to_thread(scene_headers),
                                   data={"session": sid, "text": text, "want_image": "false"}, files=files or None)
         except Exception as e:
-            asyncio.get_running_loop().create_task(wake_scene(force=True))
-            raise HTTPException(503, f"풍경 서버가 준비 중이에요 ({type(e).__name__})")
+            scene_fail(f"{type(e).__name__}")
         if r.status_code != 200:
-            asyncio.get_running_loop().create_task(wake_scene(force=True))
-            raise HTTPException(503, f"풍경 서버가 준비 중이에요 ({r.status_code})")
+            scene_fail(str(r.status_code))
+        shared.pop("scene_down_since", None)
         j = r.json()
-        return {"answer": j.get("answer") or "", "intent": (j.get("intent") or {}).get("intent"),
+        return {"answer": short_answer(j.get("answer") or "", text), "intent": (j.get("intent") or {}).get("intent"),
                 "level": j.get("level"), "timing": j.get("timing")}
 
     @app.get("/api/nav")
     async def api_nav(q: str, lat: float, lon: float):
         """"인하대역 가자" — 장소를 찾아 걷는 길(갈림길 · 횡단보도 안내)을 돌려준다."""
         try:
-            return await asyncio.to_thread(nav.plan, q[:60], lat, lon)
+            return await asyncio.to_thread(_plan_elev, q[:60], lat, lon)
         except LookupError as e:
             raise HTTPException(404, str(e))
         except Exception as e:
             raise HTTPException(502, f"길을 찾지 못했어요 ({type(e).__name__})")
+
+    def _plan_elev(q, lat, lon):
+        """버스 · 지하철 길에서 처음 타는 게 지하철이면, 역까지 걷는 길을 엘리베이터 있는 출구로 바꾼다 (12/6).
+        역 안에서는 엘리베이터를 찾기 어려워서, 지상에서 엘리베이터 출구로 들어가게."""
+        out = nav.plan(q, lat, lon)
+        try:
+            t = out.get("trip") or {}
+            legs = t.get("legs") or []
+            if out.get("mode") == "transit" and len(legs) > 1 and legs[0]["mode"] == "WALK" and legs[1]["mode"] == "SUBWAY":
+                ex = subway.elevator_exit(legs[1]["start"]["name"], lat, lon)
+                if ex:
+                    w = nav.route(lat, lon, ex["lat"], ex["lon"], ex["name"])
+                    legs[0]["end"] = dict(name=ex["name"], lat=ex["lat"], lon=ex["lon"])
+                    out.update(steps=w["steps"], line=w["line"], distance=w["distance"], minutes=w["minutes"], first=w["first"],
+                               elev_exit=ex)
+                    out["intro"] += f" 역에는 엘리베이터가 있는 {ex['exit']}번 출구로 안내할게요."
+        except Exception:
+            pass
+        return out
+
+    @app.get("/api/elev_exit")
+    async def api_elev_exit(q: str, lat: float, lon: float):
+        """"인하대역 가자" 전에: 그 역에서 밖으로 나가는 엘리베이터가 있는 출구 중 가장 가까운 것 (없으면 404)."""
+        def run():
+            r = subway.elevator_exit(q[:40], lat, lon)
+            if not r:
+                raise LookupError("엘리베이터 출구 없음")
+            return r
+        return await asyncio.to_thread(_kric, run)
 
     @app.get("/api/place")
     async def api_place(q: str, lat: float = 37.4505, lon: float = 126.6566):
@@ -736,6 +785,16 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
             raise HTTPException(404, str(e))
         except Exception as e:
             raise HTTPException(502, f"주소를 찾지 못했어요 ({type(e).__name__})")
+
+    @app.get("/api/where")
+    async def api_where(lat: float, lon: float):
+        """"여기 어디야" → 지금 자리 (도로명 · 동 · 건물)."""
+        try:
+            return await asyncio.to_thread(nav.where, lat, lon)
+        except LookupError as e:
+            raise HTTPException(404, str(e))
+        except Exception as e:
+            raise HTTPException(502, f"위치를 찾지 못했어요 ({type(e).__name__})")
 
     @app.get("/api/indoor")
     async def api_indoor(lat: float, lon: float):
@@ -763,10 +822,12 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
             raise HTTPException(502, f"버스 정보를 받지 못했어요 ({type(e).__name__})")
 
     @app.get("/api/elevator")
-    async def api_elevator(q: str | None = None, lat: float | None = None, lon: float | None = None):
-        """"인하대역 엘리베이터 어디야" · (역 이름 없이) "엘리베이터 어디 있어" → 가장 가까운 역 (KRIC 편의정보)."""
+    async def api_elevator(q: str | None = None, lat: float | None = None, lon: float | None = None, exit: str | None = None,
+                           kind: str | None = None):
+        """"인하대역 엘리베이터 어디야" · (역 이름 없이) "엘리베이터 어디 있어" → 가장 가까운 역 (KRIC 편의정보).
+        exit: "4번 출구 쪽이야"라고 했으면 그 출구에 있는지 · 가장 가까운 엘리베이터까지 대략 몇 미터 (12/6)."""
         try:
-            return await asyncio.to_thread(subway.elevators, q, lat, lon)
+            return await asyncio.to_thread(subway.elevators, q, lat, lon, exit, kind if kind in ("in", "out") else None)
         except PermissionError as e:
             raise HTTPException(503, str(e))
         except LookupError as e:
@@ -785,9 +846,63 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
             raise HTTPException(502, f"지하철 정보를 받지 못했어요 ({type(e).__name__})")
 
     @app.get("/api/train")
-    async def api_train(q: str | None = None, lat: float | None = None, lon: float | None = None):
-        """"인하대역 지하철 언제 와" · "지하철 언제 와"(가장 가까운 역) → 시간표 기준 방향별 다음 열차."""
-        return await asyncio.to_thread(_kric, subway.trains, q, lat, lon)
+    async def api_train(q: str | None = None, lat: float | None = None, lon: float | None = None,
+                        toward: str | None = None, line: str | None = None):
+        """"인하대역 지하철 언제 와" · "지하철 언제 와"(가장 가까운 역) → 시간표 기준 방향별 다음 열차.
+        toward(목적지 역 · 방면 · 다음 역) · line 이 있으면 탈 열차만 (12/6)."""
+        return await asyncio.to_thread(_kric, subway.trains, q, lat, lon, None, toward, line)
+
+    def _ride(q: str, lat, lon, frm):
+        """목적지를 말하면 '탈 것' 하나만: TMAP 대중교통 첫 탈 구간 → 버스면 그 정류장 그 번호 도착, 지하철이면 그 방향 시간표 (12/6)."""
+        if frm:                                     # 지하라 GPS 가 없어도 "나 지금 인하대역이야"라고 했으면 그 역에서
+            o = nav._tmap_search(re.sub(r"역$", "", frm) + "역", lat or 37.5, lon or 127.0) if nav.key else None
+            if o:
+                lat, lon = o["lat"], o["lon"]
+        if lat is None or lon is None:
+            raise LookupError("지금 위치를 몰라요")
+        sq = q if q.endswith("역") or not subway.stations(q) else q + "역"   # '송도' → 송도역 (다른 도시 '송도'로 가지 않게)
+        dest = (nav._tmap_search(sq, lat, lon) if nav.key else None) or nav._osm_search(sq, lat, lon)
+        if not dest:
+            raise LookupError(f"'{q}'을 찾지 못했어요")
+        dest = dict(dest, name=re.sub(r"\[.*?\]|\(.*?\)", "", dest["name"]).strip())   # '송도역[수인분당선]' → '송도역'
+        t = nav.transit(lat, lon, dest["lat"], dest["lon"])
+        rides = [x for x in (t or {}).get("legs", []) if x["mode"] != "WALK"]
+        if not rides:
+            raise LookupError("탈 버스나 지하철을 찾지 못했어요")
+        L = rides[0]
+        lead = ""
+        if t["legs"][0]["mode"] == "WALK" and t["legs"][0]["meters"] >= 60:
+            lead = f" 타는 곳까지 약 {t['legs'][0]['minutes']}분 걸어요."
+        rest = f" 모두 약 {t['minutes']}분" + (f", 환승 {t['transfers']}번이에요." if t["transfers"] else "이에요.")
+        if L["mode"] == "BUS":
+            head = f"{dest['name']}에 가려면 {L['start']['name']} 정류장에서 {L['num']}번 버스를 타요."
+            try:
+                b = bus.near(L["start"]["lat"], L["start"]["lon"], L["num"])
+                info = b["sentence"]
+            except Exception:
+                info = f"{L['num']}번 도착 정보는 지금 받을 수 없어요."
+        else:
+            to = L.get("toward") or ""
+            rname = re.sub(r"\((급행|일반)\)", r" \1", L["route"])
+            head = f"{dest['name']}에 가려면 {L['start']['name']}역에서 {rname}{' ' + to + ' 방향' if to else ''} 열차를 타요."
+            try:
+                info = subway.trains(L["start"]["name"], None, None, None, to or None, L["route"])["sentence"]
+            except Exception:
+                info = "열차 시간표는 지금 받을 수 없어요."
+        return dict(dest=dest, leg=L, sentence=f"{head}{lead} {info}{rest}")
+
+    @app.get("/api/station")
+    async def api_station(q: str | None = None, lat: float | None = None, lon: float | None = None):
+        """"나 지금 인하역 도착했어" → 어느 역인지만 (말 속 역 이름 → 없으면 가장 가까운 역). KRIC 호출 없음."""
+        def run():
+            st, rows = subway._resolve(q, lat, lon)
+            return dict(station=st, lines=[r["LN_NM"] for r in rows])
+        return await asyncio.to_thread(_kric, run)
+
+    @app.get("/api/ride")
+    async def api_ride(q: str, lat: float | None = None, lon: float | None = None, frm: str | None = None):
+        """"부평역 가는 버스 언제 와" · "송도 가려면 뭐 타" → 탈 버스 · 열차 하나와 그 도착 시간."""
+        return await asyncio.to_thread(_kric, _ride, q[:60], lat, lon, (frm or "")[:30] or None)
 
     @app.get("/api/platform")
     async def api_platform(q: str | None = None, exit: str | None = None, dir: str | None = None,
@@ -929,7 +1044,7 @@ def build_app(cfg: Config, source: str | None = None, pin: str = "000000", alert
                         proto = ws.headers.get("x-forwarded-proto") or ("https" if ws.url.scheme == "wss" else "http")
                         url = f"{proto}://{ws.headers.get('host')}/guardian?pair={user.pairing.new_code()}" + (f"&k={key}" if key else "")
                         buf = io.BytesIO()
-                        segno.make(url, error="m").save(buf, kind="svg", scale=8, border=3, dark="#000", light="#fff")
+                        segno.make(url, error="m").save(buf, kind="svg", scale=8, border=4, dark="#000", light="#fff", omitsize=True)  # viewBox 만 → 화면 폭에 맞게 줄어듦(잘림 방지)
                         await ws.send_text(json.dumps({"type": "pair_link", "url": url, "ttl": Pairing.TTL,
                                                        "qr": buf.getvalue().decode()}))
                     elif t == "unpair_all" and role == "pedestrian":

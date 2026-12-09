@@ -45,6 +45,15 @@ a{color:var(--blue);font-weight:700}
 .gear{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.72);display:grid;place-items:center;color:#101A3A}
 .gear svg{width:21px;height:21px}
 .say{position:relative;margin-top:clamp(12px,4vh,40px);padding-right:6px}
+/* 12/6: 글이 길면 아래 버튼에 가려지던 것 — 위 영역 밖으로 넘치지 않게, 길면 글씨를 줄이고 그래도 넘치면 이 상자만 스크롤 */
+.upper{overflow:hidden}
+.upper>.top,.upper>#stage,.upper>#notice,.upper>#pinBox,.upper>.ear{flex:none}
+.say{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:8px}
+.say::-webkit-scrollbar{display:none}
+.say.more{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}   /* 더 있음 (밀어서 보기) */
+.say h1.long{font-size:clamp(24px,7.4vw,31px);line-height:1.2}
+.say h1.xlong{font-size:clamp(20px,6vw,25px);line-height:1.25;letter-spacing:-.03em}
+.say p.long{font-size:16px;line-height:1.4}
 .say small{display:block;font-size:14px;font-weight:700;color:var(--blue)}
 .say h1{font-size:clamp(30px,9.4vw,40px);line-height:1.16;font-weight:800;letter-spacing:-.045em;margin:6px 0 0}
 .say p{font-size:18px;line-height:1.45;font-weight:500;color:#3A4566;margin:10px 0 0;max-width:30ch}

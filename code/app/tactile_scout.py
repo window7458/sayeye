@@ -19,8 +19,13 @@ import time
 import numpy as np
 
 SCOUT_EVERY_S, FOLLOW_EVERY_S = 2.0, 0.6
-NEED, MIN_AREA = 2, 0.01
-LOST_S, MANUAL_GIVEUP_S = 4.0, 15.0
+# 11/29 팀 결정(태규 · 상준): 2초마다 혼자 찾는 것 끔. 평소엔 트리거 모델만, "점자블록 찾아줘"(메뉴 · 음성) 했을 때만 점자블록 모델.
+# 따라가다 안 보이거나 못 찾으면 꺼지고, 다시 부를 때까지 안 돈다. TACTILE_AUTO=1 이면 예전처럼 혼자 찾기.
+AUTO_SCOUT = os.environ.get("TACTILE_AUTO", "0") == "1"
+# 12/1 팀원 실사용: "제대로 잘 못 찾는다" → 신뢰도 0.5 → 0.35, 4초만 안 보여도 꺼지던 것 7초, 처음 찾기 15 → 25초
+NEED, MIN_AREA = 2, 0.006
+CONF = float(os.environ.get("TACTILE_CONF", "0.35"))
+LOST_S, MANUAL_GIVEUP_S = 7.0, 25.0
 COOL_LOST_S, COOL_STOP_S = 20.0, 180.0
 REPEAT_S = 12.0                     # 같은 방향을 오래 유지하면 가끔 다시 확인해 준다 (정면은 말하지 않음)
 
@@ -109,6 +114,7 @@ class TactileScout:
                     return self._say("already", state="on")
                 self._off()
                 self.following, self.manual_at, self.seen_at, self.cool_until = True, now, now, 0.0
+                self.log("[tactile] 찾기 시작")
                 return self._say("search", state="on")
             if action == "stop":
                 was = self.following
@@ -123,6 +129,8 @@ class TactileScout:
 
     def _say(self, key, **kw):
         self.said_at = time.monotonic()
+        if key in ("found", "lost", "giveup", "stop"):
+            self.log(f"[tactile] {key} dir={kw.get('dir')}")
         self.emit({"type": "tactile_follow", "say": SAY[key], "key": key, **kw})
 
     # ── 판단 고리가 매 장 부른다 ──
@@ -131,8 +139,8 @@ class TactileScout:
         every = FOLLOW_EVERY_S if self.following else SCOUT_EVERY_S
         if not self.on or self.busy or now - self.at < every:
             return
-        if not self.following and now < self.cool_until:
-            return
+        if not self.following and (not AUTO_SCOUT or now < self.cool_until):
+            return                                     # 11/29 팀: 평소엔 점자블록 모델을 안 돌린다 ("점자블록 찾아줘" 했을 때만)
         self.busy, self.at = True, now
         threading.Thread(target=self._look, args=(image.copy(), capture_ms), daemon=True).start()
 
@@ -146,7 +154,7 @@ class TactileScout:
                 w = Path(runtime.__file__).resolve().parents[1] / "weights" / "yolo11n_tactile.pt"
                 runtime._MODELS[self.device] = TactileSegmenter(weights=w, device=self.device, threads=2)
             model = runtime._MODELS[self.device]
-            r = model.predict(Image.fromarray(np.ascontiguousarray(image[:, :, ::-1])), imgsz=640, conf=0.5, mode="single")
+            r = model.predict(Image.fromarray(np.ascontiguousarray(image[:, :, ::-1])), imgsz=640, conf=CONF, mode="single")
         return np.asarray(r.get("mask"), dtype=bool)
 
     def _look(self, image, capture_ms):

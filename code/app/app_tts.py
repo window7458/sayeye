@@ -29,15 +29,25 @@ NAV = Path(__file__).resolve().parent / "navigation_trigger"
 API = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 
+_HOURS = {1: "한", 2: "두", 3: "세", 4: "네", 5: "다섯", 6: "여섯", 7: "일곱", 8: "여덟", 9: "아홉", 10: "열", 11: "열한", 12: "열두"}
+
+
+def clock_words(text: str) -> str:
+    """'12시' → '열두 시'. 트리거 규칙은 '12시 방향'만 바꿔서, 짧은 경고 '위험해요. 12시 차량.'은 숫자 그대로 음성 합성에 들어가
+    "12 위험해요 시 차량"처럼 뭉개지거나 순서가 꼬여 들렸다 (12/1 광주 영상). 숫자 시는 모두 고유어로 읽게 한다."""
+    import re
+    return re.sub(r"(?<![\d:])(1[0-2]|[1-9])\s*시(?![\d각])", lambda m: _HOURS[int(m[1])] + " 시", text)
+
+
 def _speak_text():
-    """트리거 tts.py 의 읽기 규칙. 불러오지 못하면 그대로 읽는다."""
+    """트리거 tts.py 의 읽기 규칙 + 숫자 시 고유어로. 불러오지 못하면 숫자 시만 바꾼다."""
     try:
         spec = importlib.util.spec_from_file_location("nav_tts", NAV / "tts.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        return mod.speak_text
+        return lambda t: clock_words(mod.speak_text(t))
     except Exception:
-        return lambda t: t
+        return clock_words
 
 
 class _Token:
@@ -74,11 +84,11 @@ class _Token:
 
 # 트리거가 내는 문장 전부 (navigation_trigger 의 risk_message.py · single_model.py 형식과 같게). 206개, 4355자.
 # 문구가 바뀌면 여기만 고치면 된다 — 없는 문장은 처음 한 번만 0.8초쯤 걸리고 그 뒤로는 저장본을 쓴다.
-_LABELS = ["사람", "장애물"] + [p + v for v in ["자전거", "킥보드", "오토바이"] for p in ("", "세워진 ", "이동 중인 ")]           + [p + v for v in ["차량", "버스"] for p in ("", "멈춰 있는 ", "이동 중인 ")]
+_LABELS = ["사람", "다가오는 사람", "앞에 가는 사람", "장애물", "자전거 탄 사람", "킥보드 탄 사람", "오토바이 탄 사람", "빠르게 다가오는 사람"] + [p + v for v in ["자전거", "킥보드", "오토바이"] for p in ("", "세워진 ", "이동 중인 ")]           + [p + v for v in ["차량", "버스"] for p in ("", "멈춰 있는 ", "이동 중인 ")]
 TRIGGER_SENTENCES = [f"{c}시 방향, {l}에 유의하세요." for c in (12, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6) for l in _LABELS]                     + ["신호가 초록불로 바뀌었습니다.", "신호가 빨간불로 바뀌었습니다."]
 
-# 앱이 줄여 말하는 경고 (web/index.html shortWarn): 위험 "멈추세요. 1시 킥보드." · 주의 "1시 킥보드 조심."
-SHORT_SENTENCES = [f"멈추세요. {c}시 {l}." for c in (12, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6) for l in _LABELS] + [f"{c}시 {l} 조심." for c in (12, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6) for l in _LABELS]
+# 앱이 줄여 말하는 경고 (web/index.html shortWarn): 위험 "위험해요. 1시 킥보드." · 주의 "1시 킥보드 조심하세요."
+SHORT_SENTENCES = [f"위험해요. {c}시 {l}." for c in (12, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6) for l in _LABELS] + [f"{c}시 {l} 조심하세요." for c in (12, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 6) for l in _LABELS]
 
 
 class AppTTS:
