@@ -5,7 +5,7 @@
         def step(self, frame: core.Frame) -> list[core.Event]: ...
 
 frame에는 영상 시각 · 이미지 · 이 프레임의 트랙(Det 목록)이 들어 있다. 트리거는 상태(이력 · 배경 움직임 등)를
-스스로 들고 있고, '지금 말해야 할 것'만 Event로 돌려준다. 임태규 최종 규칙 코드는 이 모양으로 감싸서 TRIGGERS에 추가.
+스스로 들고 있고, '지금 말해야 할 것'만 Event로 돌려준다. 팀원 최종 규칙 코드는 이 모양으로 감싸서 TRIGGERS에 추가.
 
 B0Trigger     : 1차 규칙(baseline_rule.py)을 프레임 단위로 옮긴 것. 오프라인 결과와 같은지 test_b0_stream.py로 확인
 ReplayTrigger : 미리 만든 이벤트 파일(results/events/<이름>/<clip>.json)을 시각에 맞춰 내보냄 (다른 트리거 비교용)

@@ -1,6 +1,6 @@
 """SayEye 서버 — 노트북(또는 GPU 서버)에서 돌리고, 보행자 · 보호자는 폰 브라우저로 접속한다.
 
-    python server.py --device 0                 # GPU: weights/ 의 팀 가중치 + 임태규 v12.1 트리거
+    python server.py --device 0                 # GPU: weights/ 의 팀 가중치 + 팀원 v12.1 트리거
     python server.py --device cpu               # GPU 없는 노트북
 
 카메라는 보행자 폰 카메라(스마트폰 전용). 폰 카메라는 HTTPS 주소가 필요하다
@@ -1127,7 +1127,7 @@ def main():
     ap.add_argument("--https", action="store_true", help="자체 서명 HTTPS (터널 없이 같은 와이파이에서 폰 카메라를 쓸 때)")
     ap.add_argument("--weights", default="auto", help="auto(weights/ 폴더에서 찾기) 또는 .pt 경로")
     ap.add_argument("--device", default=os.environ.get("DEVICE", "cpu"), help="cpu 또는 GPU 번호(0)")
-    ap.add_argument("--trigger", default="nav", help="nav(임태규 v12.1, 기본) | b0")
+    ap.add_argument("--trigger", default="nav", help="nav(팀원 v12.1, 기본) | b0")
     ap.add_argument("--conf", type=float, default=None, help="YOLO 신뢰도 (b0 만. nav 는 자체 기준)")
     ap.add_argument("--imgsz", type=int, default=None, choices=[640, 960, 1280], help="nav YOLO 입력 크기 (기본 CPU 640 · GPU 960)")
     ap.add_argument("--no-crop", action="store_true", help="nav 의 잘라 보기(추가 추론)를 끈다 — 느린 CPU 에서")

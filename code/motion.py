@@ -1,4 +1,4 @@
-"""배경 움직임 (카메라 ego-motion의 2D 근사) — 임태규 노트북 BackgroundMotion 이식.
+"""배경 움직임 (카메라 ego-motion의 2D 근사) — 팀원 노트북 BackgroundMotion 이식.
 
 검출 박스를 가린 배경 특징점 → LK 광류(정·역 검사) → RANSAC 유사변환 (회전·확대·이동).
   · B0(1차 규칙)의 박스 중심 보정에 그대로 쓰고

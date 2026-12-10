@@ -1,4 +1,4 @@
-"""B0 — 1차 규칙 트리거 (임태규 노트북 'Untitled3', taegyu 브랜치) 를 같은 E0 트랙 위에서 재현.
+"""B0 — 1차 규칙 트리거 (팀원 노트북 'Untitled3', taegyu 브랜치) 를 같은 E0 트랙 위에서 재현.
 
   접근: 배경 움직임 보정한 박스 중심이 거의 안 움직이고(≤0.03 화면/s) 면적이 ×1.10 이상 커지는 상태가 연속 → 1회 발화
   신호: HSV 빨강/초록 판정이 3회 연속 같으면 안정 색, 안정 색이 바뀌면 발화
@@ -19,7 +19,7 @@ from common import CLIPS, OUT, clip_info, iter_frames
 
 
 def hsv_scores(crop_bgr: np.ndarray) -> tuple[float, float]:
-    """빨강·초록 램프 픽셀 비율 (임태규 노트북 기준값)."""
+    """빨강·초록 램프 픽셀 비율 (팀원 노트북 기준값)."""
     import cv2
     hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
     h, s, v = cv2.split(hsv)

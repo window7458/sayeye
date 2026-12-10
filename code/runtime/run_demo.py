@@ -8,7 +8,7 @@
   # 서버 (A5000): YOLO 실시간 + vLLM + TTS 서버
   python run_demo.py --clip c09_bike_on_tactile --perception yolo --device 0 \
                      --vlm server --base-url http://localhost:8000/v1 --tts server --tts-url http://localhost:8880/v1
-  # 다른 트리거 결과로 같은 실험 (예: 임태규 규칙을 오프라인으로 돌린 결과)
+  # 다른 트리거 결과로 같은 실험 (예: 팀원 규칙을 오프라인으로 돌린 결과)
   python run_demo.py --clip c09_bike_on_tactile --trigger replay:b0_E0
 
 출력 results/runtime/<run>/<clip>/ : log.jsonl (모든 단계 시각) · timeline.json (재생 · 폐기) · summary.json

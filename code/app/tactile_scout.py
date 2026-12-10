@@ -19,7 +19,7 @@ import time
 import numpy as np
 
 SCOUT_EVERY_S, FOLLOW_EVERY_S = 2.0, 0.6
-# 11/29 팀 결정(태규 · 상준): 2초마다 혼자 찾는 것 끔. 평소엔 트리거 모델만, "점자블록 찾아줘"(메뉴 · 음성) 했을 때만 점자블록 모델.
+# 11/29 팀 결정(팀원 · 상준): 2초마다 혼자 찾는 것 끔. 평소엔 트리거 모델만, "점자블록 찾아줘"(메뉴 · 음성) 했을 때만 점자블록 모델.
 # 따라가다 안 보이거나 못 찾으면 꺼지고, 다시 부를 때까지 안 돈다. TACTILE_AUTO=1 이면 예전처럼 혼자 찾기.
 AUTO_SCOUT = os.environ.get("TACTILE_AUTO", "0") == "1"
 # 12/1 팀원 실사용: "제대로 잘 못 찾는다" → 신뢰도 0.5 → 0.35, 4초만 안 보여도 꺼지던 것 7초, 처음 찾기 15 → 25초
@@ -72,7 +72,7 @@ def shape_of(comp):
 def direction_of(mask):
     """점자블록이 지금 어디 있는지 + 앞으로 어떻게 이어지는지.
     반환 (안내 키, target): 옆으로 치우쳤으면 left · right, 정면이면 모양(straight · curve_left · curve_right, 모르면 center).
-    덩어리 고르기는 임태규 guide.components 그대로."""
+    덩어리 고르기는 팀원 guide.components 그대로."""
     from tactile_feature.guide import components
     choices = components(mask)
     if not choices:

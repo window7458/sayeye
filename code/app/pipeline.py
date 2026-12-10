@@ -42,7 +42,7 @@ class Config:
     weights: str = "auto"               # auto(weights/ 폴더에서 찾기) 또는 .pt 파일 경로
     device: str = "cpu"
     conf: float | None = None           # YOLO 신뢰도 (b0 등 앱 YoloTracker 를 쓰는 트리거만. nav 는 자체 기준)
-    trigger: str = "nav"                # nav(임태규 v12.1) | b0 | none | 모듈경로:클래스  (step(frame) -> [Event] 를 가진 것)
+    trigger: str = "nav"                # nav(팀원 v12.1) | b0 | none | 모듈경로:클래스  (step(frame) -> [Event] 를 가진 것)
     nav_imgsz: int | None = None        # nav YOLO 입력 크기. 비우면 CPU 640 · GPU 960
     nav_crop: bool = True               # nav 의 0.4 s 마다 잘라 보기 (작은 신호등 · 먼 물체)
     max_fps: float = 15.0

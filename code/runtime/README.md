@@ -6,7 +6,7 @@
 프레임 (15 fps, 실제 속도)
   │
   ├─ ① perception.py   저장된 E0 트랙 재생 (노트북) | YOLO-seg + ByteTrack 실시간 (서버)
-  ├─ ② triggers.py     step(frame) → [Event]   ← 트리거 교체 지점 (B0 · 저장된 이벤트 · 임태규 최종 코드)
+  ├─ ② triggers.py     step(frame) → [Event]   ← 트리거 교체 지점 (B0 · 저장된 이벤트 · 팀원 최종 코드)
   ├─ ③ dispatcher.py   같은 트랙 4 s · 같은 문장 3 s 안 중복 금지
   │      ├─▶ ④ 즉시 경고 "왼쪽 오토바이" (미리 합성한 wav, VLM 안 기다림)
   │      └─▶ ⑤ vlm_worker.py  트리거 순간의 과거 8프레임 + 빨간 박스 → VLM (별도 스레드, 밀리면 최신 것만)
@@ -39,7 +39,7 @@ python run_demo.py --clip c09_bike_on_tactile --perception yolo --device 0 \
 | `--tts` | `sapi` (Windows Heami, 임시) · `server` (OpenAI 호환 TTS 서버, 예: `supertonic serve`) |
 | `--no-hybrid` · `--vlm-filter` | 하이브리드 끄기 · VLM이 위험 아님이라 답하면 설명 생략 (10/9부터 기본은 항상 설명, 위험 판단은 트리거) |
 
-## 트리거 끼우기 (임태규 최종 코드)
+## 트리거 끼우기 (팀원 최종 코드)
 
 ```python
 # triggers.py 에 추가하고 make_trigger 에 이름 등록

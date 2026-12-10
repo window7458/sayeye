@@ -1,4 +1,4 @@
-"""임태규 v12.1 보행 트리거 (taegyu 브랜치 navigation_trigger) — 웹앱 연결 (`--trigger nav`, 기본값).
+"""팀원 v12.1 보행 트리거 (taegyu 브랜치 navigation_trigger) — 웹앱 연결 (`--trigger nav`, 기본값).
 
 규칙 코드는 navigation_trigger/trigger/ 를 그대로 가져왔다 (고치지 않음). 모델은 같은 팀 10클래스 가중치
 (weights/final_10class_best.pt — taegyu 의 trigger/models/ 와 해시가 같음).
@@ -32,19 +32,19 @@ if str(NAV / "trigger") not in sys.path:
 NAME_FIX = {"traffic light": "traffic_light", "e_scooter": "scooter", "kickboard": "scooter"}
 
 # ── 폰 센서(자이로 · 가속도) 넣기 ─────────────────────────────────────────
-# 태규 코드는 고치지 않는다. 그 코드의 두 함수(EgoMotion.step, SceneContext.step)가 돌려주는 값 위에
+# 팀원 코드는 고치지 않는다. 그 코드의 두 함수(EgoMotion.step, SceneContext.step)가 돌려주는 값 위에
 # 센서로 구한 값을 덮어쓰는 포장만 씌운다. 이번 프레임의 센서 추정은 _IMU_NOW 에 둔다(없으면 원래 값 그대로).
 #   · 지평선: 중력 기울기로 계산 (원래는 영상 확장 중심 → 화면 20~70% 로 제한) → 거리 · 보행 통로가 정확해진다
 #   · 카메라 흔들림: 직전 프레임 뒤 12° 넘게 돌았거나 순간 150°/s 넘으면 흔들림으로 (원래 판정에 더하기만)
 #   · 보행 속도 · 멈춤: 걸음 빈도 × 보폭으로 (원래는 바닥 광류, 실패하면 1.2 m/s 가정)
 _IMU_NOW: dict | None = None
-# 여러 보행자가 서버 하나를 같이 쓸 때: 태규 코드의 모듈 값(ego_motion.CAM_H)과 _IMU_NOW 는 하나뿐이라,
+# 여러 보행자가 서버 하나를 같이 쓸 때: 팀원 코드의 모듈 값(ego_motion.CAM_H)과 _IMU_NOW 는 하나뿐이라,
 # 한 사람의 프레임을 처리하는 동안은 다른 사람이 끼어들지 못하게 한 번에 한 명씩 돌린다 (GPU 추론도 어차피 하나씩).
 _STEP_LOCK = threading.Lock()
 
 # ── 실내 모드 (시연용, 기본 꺼짐) ─────────────────────────────────────────
 # 팀 모델은 실외 물체로 배워서 책상 · 의자를 잘 못 잡는다. 실내 모드를 켠 사람만, 공개 COCO 모델(yolo11n)이 찾은
-# 가구를 '장애물'(class 7)로 같은 프레임 검출에 더해 태규 트리거에 넣는다. 꺼져 있으면 지금과 완전히 같다.
+# 가구를 '장애물'(class 7)로 같은 프레임 검출에 더해 팀원 트리거에 넣는다. 꺼져 있으면 지금과 완전히 같다.
 INDOOR_COCO = {56: "chair", 57: "couch", 59: "bed", 60: "dining table", 13: "bench", 58: "potted plant",
                61: "toilet", 62: "tv", 72: "refrigerator", 28: "suitcase"}
 _COCO = None
@@ -223,9 +223,9 @@ def _guard_walking_direction():
 
 class RiderFuse:
     """12/6 사용자: "자전거 · 킥보드 타고 다가오는 사람을 그냥 다가오는 사람이라고 함".
-    원인: 태규 코드 single_model.py 가 세로로 긴 사람 상자가 자전거 · 킥보드 · 오토바이 상자를 80% 넘게 덮으면 탈것 상자를 버린다
+    원인: 팀원 코드 single_model.py 가 세로로 긴 사람 상자가 자전거 · 킥보드 · 오토바이 상자를 80% 넘게 덮으면 탈것 상자를 버린다
     (veto='overlapping_person_hypothesis'). 탄 사람은 거의 늘 탈것을 덮으니 사람 경고만 남고, 얼굴이 보이면 "다가오는 사람"이 됐다.
-    고침(태규 코드는 그대로): 버려진 것까지 포함한 이번 장 검출에서, 사람 경고 상자의 아래쪽과 겹치는 탈것이 있으면
+    고침(팀원 코드는 그대로): 버려진 것까지 포함한 이번 장 검출에서, 사람 경고 상자의 아래쪽과 겹치는 탈것이 있으면
     "자전거 탄 사람" · "킥보드 탄 사람" · "오토바이 탄 사람"으로 바꾸고 적어도 주의(2). 한 번 탄 사람으로 본 추적 번호는 2초 기억.
     탈것을 못 잡았어도 정면으로 빠르게 다가오는 사람(fast_frontal_approach)은 "빠르게 다가오는 사람"."""
     KIND = {"bicycle": "자전거", "scooter": "킥보드", "e_scooter": "킥보드", "kickboard": "킥보드", "motorcycle": "오토바이"}

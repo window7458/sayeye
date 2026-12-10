@@ -1,4 +1,4 @@
-"""폰 센서 → 트리거: 기울기 → 지평선, 자이로 → 흔들림, 걸음 → 속도 · 멈춤, 프레임 시각 헤더. 태규 코드의 EgoMotion · SceneContext 결과가 바뀌는지까지."""
+"""폰 센서 → 트리거: 기울기 → 지평선, 자이로 → 흔들림, 걸음 → 속도 · 멈춤, 프레임 시각 헤더. 팀원 코드의 EgoMotion · SceneContext 결과가 바뀌는지까지."""
 import math, os, struct, sys
 from pathlib import Path
 import numpy as np
@@ -36,7 +36,7 @@ assert b.estimate(2900 + 1000) is None
 cap, jpg = split_stamp(b"SEF1" + struct.pack("!d", 1234.5) + b"\xff\xd8xx"); assert cap == 1234.5 and jpg == b"\xff\xd8xx"
 assert split_stamp(b"\xff\xd8yy") == (None, b"\xff\xd8yy")
 
-# 6) 태규 코드의 결과 위에 덮어쓰기 (코드는 그대로)
+# 6) 팀원 코드의 결과 위에 덮어쓰기 (코드는 그대로)
 import nav_trigger
 nav_trigger._install_imu_hooks()
 import ego_motion, scene_context
