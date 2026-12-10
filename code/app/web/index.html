@@ -34,6 +34,24 @@
 .armed .start,.armed.tile{box-shadow:0 0 0 4px rgba(43,91,255,.35)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tiles .tile{height:clamp(130px,24vh,216px)}
+/* 12/10: 큰(검정) 글씨는 다 보이게, 회색 설명 글씨는 두 줄만 보이고 나머지는 그 칸 안에서 밀어서(아래가 흐려짐).
+   전에는 글 상자 하나가 통째로 스크롤돼서 큰 글씨가 길면 회색 글씨가 아예 안 보였음.
+   버튼 크기는 그대로. 자리가 모자라면 "말하는 중" 줄을 숨기고(.tight), 그래도 모자라면 큰 글씨를 조금씩 줄이고(18px까지), 그래도 안 되면 큰 글씨 칸도 스크롤(.tight3) */
+.say{display:flex;flex-direction:column;overflow:hidden}
+.say>small{flex:none}
+#sayH,#sayP{min-height:0;overscroll-behavior:contain;scrollbar-width:none}
+#sayH::-webkit-scrollbar,#sayP::-webkit-scrollbar{display:none}
+#sayH{flex:none}
+#sayP{flex:none;max-height:2.9em;overflow-y:auto}
+#sayP.long{max-height:2.8em}
+#sayP[hidden]{display:none}
+#sayH.more,#sayP.more{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.say.more{-webkit-mask-image:none;mask-image:none}
+.tight .ear{display:none}
+.tight3 #sayH{flex:0 1 auto;min-height:1.3em;overflow-y:auto}
+.tight3 #sayH.more{-webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent);mask-image:linear-gradient(to bottom,#000 75%,transparent)}
+/* 12/10: 카메라 미리보기 옆에 있는 줄만 비움(fitGap), 그 아래는 화면 너비를 다 씀 */
+.hasvideo .say{padding-right:6px}
 #sos{color:#C8283A}
 :root[data-hc="1"] .start{background:#000;border:3px solid #FFD400;color:#FFD400}
 @media (prefers-color-scheme:dark){:root:not([data-hc="1"]) .tile{color:#fff}}
@@ -220,22 +238,34 @@ const S = {showBoxes:/[?&]boxes=1\b/.test(location.search) /* 검출 상자: 보
 function load(){ try{ Object.assign(S, JSON.parse(localStorage.getItem('sayeye')||'{}')); }catch(e){} S.running=false; S.mode='phone'; }   /* 스마트폰 전용 */
 function save(){ try{ localStorage.setItem('sayeye', JSON.stringify({saver:S.saver,indoor:S.indoor,fall:S.fall,caution:S.caution,lights:S.lights,navDir:S.navDir,rate:S.rate,vol:S.vol,guide:S.guide,beep:S.beep,vib:S.vib,hc:S.hc,prev:S.prev,
   mode:S.mode,seen:S.seen,listen:S.listen,gps:S.gps,auto:S.auto,home:S.home})); }catch(e){} }
-function notice(t){ const n=$('#notice'); n.textContent=t||''; n.hidden=!t; }
+function notice(t){ const n=$('#notice'); n.textContent=t||''; n.hidden=!t; if(typeof fitGap==='function'){ fitGap(); fitSay(); } }
 
 /* ── 화면 문구 (위쪽 에이전트 영역) ── */
 const esc = (t) => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function fitGap(){ const on=document.body.classList.contains('hasvideo'), st=$('#stage'), sb=st.getBoundingClientRect().bottom, w=st.offsetWidth+8;
+  for(const el of [$('#sayLab'),$('#sayH'),$('#sayP')]){ el.style.paddingRight=''; if(on && !el.hidden && el.getBoundingClientRect().top<sb) el.style.paddingRight=w+'px'; } }
+const sayOver=el=>!el.hidden && el.scrollHeight>el.clientHeight+2;
+const sayMore=el=>el.classList.toggle('more', sayOver(el) && el.scrollTop+el.clientHeight<el.scrollHeight-2);
+function fitSay(){ const h=$('#sayH'), p=$('#sayP'), b=$('#say'), cl=document.body.classList; if(!h) return;
+  const cut=()=>{ const sb=b.getBoundingClientRect().bottom+1; return h.getBoundingClientRect().bottom>sb || (!p.hidden && p.getBoundingClientRect().bottom>sb); };   /* 글 상자 밖으로 잘림 */
+  cl.remove('tight','tight3'); h.style.fontSize=''; fitGap();
+  if(cut()){ cl.add('tight'); fitGap(); }    /* '말하는 중' 줄을 숨겨 글씨 자리를 늘림 (버튼은 그대로) */
+  for(let fs=parseFloat(getComputedStyle(h).fontSize)-1; cut() && fs>=18; fs-=1){ h.style.fontSize=fs+'px'; fitGap(); }   /* 큰 글씨를 조금씩 줄여서 다 보이게 */
+  if(cut()){ cl.add('tight3'); fitGap(); }   /* 그래도 모자라면(아주 작은 화면) 큰 글씨 칸도 밀어서 보기 */
+  sayMore(h); sayMore(p); }
+addEventListener('resize', ()=>{ fitGap(); fitSay(); });
 function say3(lab, h, p){
   const changed = $('#sayH').innerHTML!==h;
   $('#sayLab').textContent=lab; $('#sayH').innerHTML=h; $('#sayP').textContent=p||''; $('#sayP').hidden=!p;
   { const n=String(h||'').replace(/<[^>]+>/g,'').length, m=String(p||'').length;   /* 12/6: 길면 글씨 줄이기 (버튼에 가려지지 않게) */
     $('#sayH').classList.toggle('long', n>14 && n<=30); $('#sayH').classList.toggle('xlong', n>30); $('#sayP').classList.toggle('long', m>60);
-    if(changed) $('#say').scrollTop=0;
-    requestAnimationFrame(()=>{ const b=$('#say'); b.classList.toggle('more', b.scrollHeight>b.clientHeight+2 && b.scrollTop+b.clientHeight<b.scrollHeight-2); }); }
+    if(changed){ $('#sayH').scrollTop=0; $('#sayP').scrollTop=0; } fitGap();
+    requestAnimationFrame(fitSay); }
   if(changed && !matchMedia('(prefers-reduced-motion:reduce)').matches)
     for(const el of [$('#sayH'),$('#sayP')]) el.animate([{opacity:0,transform:'translateY(8px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
 }
 addEventListener('splashdone', ()=>document.body.classList.add('enter'));
-$('#say').addEventListener('scroll', e=>{ const b=e.currentTarget; b.classList.toggle('more', b.scrollTop+b.clientHeight<b.scrollHeight-2); }, {passive:true});   /* 로딩 화면이 걷히면 화면 요소가 차례로 떠오른다 */
+for(const el of [$('#sayH'),$('#sayP')]) el.addEventListener('scroll', ()=>sayMore(el), {passive:true});   /* 로딩 화면이 걷히면 화면 요소가 차례로 떠오른다 */
 function minutes(){ return Math.max(1, Math.round((performance.now()-S.t0)/60000)); }
 /* 역 안 승강장 가는 길 한 단계씩 (12/6) — calmView 가 처음 불리기 전에 있어야 해서 여기 둔다 */
 const STEP={on:false, st:'', steps:[], i:0, end:'', t:null, view:null};
@@ -1172,7 +1202,7 @@ function setGo(){
   $('#goSub').textContent = S.guide ? (S.running ? '두 번 누르면 안내를 멈춰요' : '두 번 누르면 안내가 시작돼요') : (S.running ? '누르면 안내를 멈춰요' : '누르면 안내가 시작돼요');
   b.setAttribute('aria-label', S.running?'중지':'시작');
   body.classList.toggle('running', S.running);
-  const vid = S.running && S.prev && !S.saver; body.classList.toggle('hasvideo', vid); $('#stage').hidden=!vid;
+  const vid = S.running && S.prev && !S.saver; body.classList.toggle('hasvideo', vid); $('#stage').hidden=!vid; fitGap(); fitSay();
   setConn(S.wsOk);
 }
 function startSending(){
